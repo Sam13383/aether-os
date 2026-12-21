@@ -1,0 +1,53 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# Image wird veröffentlicht unter: ghcr.io/<github-user>/aether-os
+name: aether-os
+description: Aether OS – Minimalistisches Bazzite-Derivat mit System-AI-Agent
+
+# Reines KDE Plasma 6 Desktop-Image mit offenen NVIDIA-Kernelmodulen (ohne Gaming-Mode-UI)
+base-image: ghcr.io/ublue-os/bazzite-nvidia-open
+image-version: stable
+
+modules:
+  # 1. System-Konfigurationen, Policies, udev-Regeln und On-Demand-Systemd-Units kopieren
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  # 2. Zusätzliche Systempakete für Wayland-Automation, Clipboard und D-Bus-Integration
+  # Hinweis zu OpenRazer: Bazzite bringt den kmod-openrazer-Kerneltreiber bereits im Basis-Image mit.
+  # openrazer-meta (DKMS) darf auf Fedora Atomic / Bazzite NICHT per dnf gelayert werden (%posttrans-Fehler).
+  # Stattdessen ist Polychromatic unten als Flatpak enthalten; der Userspace-Daemon wird nach dem ersten Boot
+  # sauber via "ujust install-openrazer" aktiviert.
+  - type: dnf
+    install:
+      packages:
+        - ydotool
+        - wl-clipboard
+        - python3-dbus
+
+  # 3. Standard-Flatpaks (System-Scope; Steam ist bereits in Bazzite vorinstalliert)
+  - type: default-flatpaks
+    configurations:
+      - notify: true
+        scope: system
+        install:
+          - com.github.tchx84.Flatseal
+          - com.brave.Browser
+          - com.bitwarden.desktop
+          - org.keepassxc.KeePassXC
+          - app.polychromatic.controller
+      - scope: user
+
+  # 4. Systemd-Units aktivieren
+  # Wichtig: Nur llama-server.socket (reiner On-Demand-Betrieb, 0 VRAM im Leerlauf),
+  # NIEMALS llama-server.service beim Boot starten.
+  - type: systemd
+    system:
+      enabled:
+        - llama-server.socket
+        - ydotool.service
+
+  # 5. Cosign-Signierung für verifizierte OCI-Images einrichten
+  - type: signing

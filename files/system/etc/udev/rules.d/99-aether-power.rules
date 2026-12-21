@@ -1,0 +1,2 @@
+# Aether OS – Automatischer AC-/Akku-Wechsel (Power-Profil, 60 Hz, llama-server-Stopp)
+SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ACTION=="change", RUN+="/usr/libexec/aether-power-switch"

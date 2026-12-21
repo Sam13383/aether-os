@@ -1,0 +1,29 @@
+[Unit]
+Description=Aether AI – Lokaler llama.cpp Inferenz-Server (On-Demand)
+Documentation=https://github.com/ggml-org/llama.cpp
+Requires=llama-server.socket
+After=network.target
+# Startet nur auf Abruf über llama-server.socket (0 VRAM im Leerlauf, RTX 3070 bleibt im RTD3-Tiefschlaf).
+# Hinweis für Phase 2: Sobald das llama-server-Binary und der Aether-AI-Daemon integriert sind,
+# kann bei Bedarf ein leichter Idle-Watchdog (oder systemd-socket-proxyd) den Dienst nach
+# kurzer Inaktivität automatisch wieder stoppen, um VRAM und GPU-Strom freizugeben.
+
+[Service]
+Type=simple
+# Modellpfad für das lokale GGUF-Standardmodell (z. B. Qwen/MiMo-Destillat für >50 tok/s auf RTX 3070 8 GB)
+Environment="AETHER_MODEL_PATH=/var/lib/aether-ai/models/default.gguf"
+Environment="AETHER_LLAMA_HOST=127.0.0.1"
+Environment="AETHER_LLAMA_PORT=11435"
+ConditionPathExists=/usr/local/bin/llama-server
+ConditionPathExists=/var/lib/aether-ai/models/default.gguf
+ExecStart=/usr/local/bin/llama-server \
+  --model ${AETHER_MODEL_PATH} \
+  --host ${AETHER_LLAMA_HOST} \
+  --port ${AETHER_LLAMA_PORT} \
+  --n-gpu-layers 99 \
+  --ctx-size 8192 \
+  --flash-attn on
+Restart=no
+# Sicherheit & Ressourcenschonung
+NoNewPrivileges=true
+PrivateTmp=true

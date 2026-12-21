@@ -1,0 +1,59 @@
+name: Build Aether OS VM Test ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "OCI-Image-Tag auf ghcr.io (z. B. latest oder stable)"
+        required: true
+        default: "latest"
+      iso_name:
+        description: "Dateiname der erzeugten ISO"
+        required: true
+        default: "aether-os.iso"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  build-iso:
+    name: Generate Bootable ISO
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space on runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android
+          df -h
+
+      - name: Install BlueBuild CLI
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/blue-build/cli/main/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Generate bootable ISO from ghcr.io image
+        env:
+          IMAGE_REF: ghcr.io/${{ github.repository_owner }}/aether-os:${{ inputs.image_tag }}
+          ISO_NAME: ${{ inputs.iso_name }}
+        run: |
+          mkdir -p out
+          sudo "$HOME/.local/bin/bluebuild" generate-iso \
+            --iso-name "out/${ISO_NAME}" \
+            image "${IMAGE_REF}"
+          sha256sum "out/${ISO_NAME}" > "out/${ISO_NAME}.sha256"
+          ls -lh out/
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aether-os-iso-${{ inputs.image_tag }}
+          path: |
+            out/${{ inputs.iso_name }}
+            out/${{ inputs.iso_name }}.sha256
+          retention-days: 7

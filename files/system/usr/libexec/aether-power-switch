@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# Aether OS – Automatischer Power-Switch für Netzbetrieb (AC) vs. Akkubetrieb
+# Wird von /etc/udev/rules.d/99-aether-power.rules bei AC-Steckwechsel ausgelöst.
+# Alle Schritte sind fehlertolerant, sodass das Skript auch in VMs sauber durchläuft.
+
+set -u
+
+detect_ac_state() {
+  local ps type online
+  for ps in /sys/class/power_supply/*; do
+    [[ -d "$ps" ]] || continue
+    [[ -r "$ps/type" && -r "$ps/online" ]] || continue
+    type="$(cat "$ps/type" 2>/dev/null || true)"
+    if [[ "$type" == "Mains" ]]; then
+      online="$(cat "$ps/online" 2>/dev/null || true)"
+      if [[ "$online" == "1" ]]; then
+        echo "ac"
+        return 0
+      elif [[ "$online" == "0" ]]; then
+        echo "battery"
+        return 0
+      fi
+    fi
+  done
+  echo "unknown"
+  return 0
+}
+
+apply_kscreen_refresh() {
+  local target_mode="$1" # "ac" oder "battery"
+  command -v kscreen-doctor >/dev/null 2>&1 || return 0
+  command -v loginctl >/dev/null 2>&1 || return 0
+
+  local session_id uid user runtime_dir wayland_sock output_name mode_id
+  while read -r session_id uid user _; do
+    [[ -n "$session_id" && -n "$uid" && -n "$user" ]] || continue
+    [[ "$uid" -ge 1000 ]] || continue
+    runtime_dir="/run/user/${uid}"
+    [[ -d "$runtime_dir" ]] || continue
+
+    wayland_sock="$(find "$runtime_dir" -maxdepth 1 -type s -name 'wayland-*' -printf '%f
+' 2>/dev/null | head -n 1)"
+    [[ -n "$wayland_sock" ]] || continue
+
+    # Internes Laptop-Panel (eDP-*) ermitteln
+    output_name="$(
+      su - "$user" -s /bin/sh -c "XDG_RUNTIME_DIR='${runtime_dir}' WAYLAND_DISPLAY='${wayland_sock}' kscreen-doctor -o 2>/dev/null"         | sed -r 's/[[0-9;]*[mK]//g'         | awk '/Output:/ && /eDP/ {print $3; exit}'
+    )"
+    [[ -n "$output_name" ]] || continue
+
+    if [[ "$target_mode" == "battery" ]]; then
+      # Niedrigste 60-Hz-Variante der aktuellen Auflösung wählen
+      mode_id="$(
+        su - "$user" -s /bin/sh -c "XDG_RUNTIME_DIR='${runtime_dir}' WAYLAND_DISPLAY='${wayland_sock}' kscreen-doctor -o 2>/dev/null"           | sed -r 's/[[0-9;]*[mK]//g'           | awk -v out="$output_name" '
+              $0 ~ "Output:.*" out { in_out=1; next }
+              in_out && /Output:/ { exit }
+              in_out && /Modes:/ {
+                for (i=1; i<=NF; i++) {
+                  if ($i ~ /@60(.[0-9]+)?/) {
+                    split($i, a, ":");
+                    gsub(/[^0-9]/, "", a[1]);
+                    if (a[1] != "") { print a[1]; exit }
+                  }
+                }
+              }'
+      )"
+    else
+      # Höchste verfügbare Bildwiederholrate wählen
+      mode_id="$(
+        su - "$user" -s /bin/sh -c "XDG_RUNTIME_DIR='${runtime_dir}' WAYLAND_DISPLAY='${wayland_sock}' kscreen-doctor -o 2>/dev/null"           | sed -r 's/[[0-9;]*[mK]//g'           | awk -v out="$output_name" '
+              BEGIN { best_hz=0; best_id="" }
+              $0 ~ "Output:.*" out { in_out=1; next }
+              in_out && /Output:/ { exit }
+              in_out && /Modes:/ {
+                for (i=1; i<=NF; i++) {
+                  if ($i ~ /^[0-9]+:[0-9]+x[0-9]+@[0-9]+/) {
+                    split($i, a, ":");
+                    split(a[2], b, "@");
+                    hz = b[2] + 0;
+                    if (hz > best_hz) { best_hz = hz; best_id = a[1]; }
+                  }
+                }
+              }
+              END { if (best_id != "") print best_id }'
+      )"
+    fi
+
+    if [[ -n "$mode_id" ]]; then
+      su - "$user" -s /bin/sh -c "XDG_RUNTIME_DIR='${runtime_dir}' WAYLAND_DISPLAY='${wayland_sock}' kscreen-doctor 'output.${output_name}.mode.${mode_id}' >/dev/null 2>&1" || true
+    fi
+  done < <(loginctl list-sessions --no-legend 2>/dev/null || true)
+}
+
+apply_brightness() {
+  local target_mode="$1"
+  command -v brightnessctl >/dev/null 2>&1 || return 0
+  if [[ "$target_mode" == "battery" ]]; then
+    local cur max pct
+    cur="$(brightnessctl get 2>/dev/null || echo 0)"
+    max="$(brightnessctl max 2>/dev/null || echo 100)"
+    if [[ "$max" -gt 0 ]]; then
+      pct=$(( cur * 100 / max ))
+      if [[ "$pct" -gt 50 ]]; then
+        brightnessctl -q set 45% 2>/dev/null || true
+      fi
+    fi
+  fi
+}
+
+STATE="$(detect_ac_state)"
+[[ "$STATE" == "unknown" ]] && exit 0
+
+if [[ "$STATE" == "battery" ]]; then
+  if command -v powerprofilesctl >/dev/null 2>&1; then
+    powerprofilesctl set power-saver >/dev/null 2>&1 || true
+  fi
+
+  # Lokalen GPU-KI-Server im Akkubetrieb stoppen, damit die RTX 3070 in RTD3-Tiefschlaf geht
+  if command -v systemctl >/dev/null 2>&1; then
+    if systemctl is-active --quiet llama-server.service 2>/dev/null; then
+      systemctl stop llama-server.service >/dev/null 2>&1 || true
+    fi
+  fi
+
+  apply_kscreen_refresh "battery"
+  apply_brightness "battery"
+else
+  if command -v powerprofilesctl >/dev/null 2>&1; then
+    powerprofilesctl set balanced >/dev/null 2>&1 || true
+  fi
+
+  apply_kscreen_refresh "ac"
+fi
+
+exit 0

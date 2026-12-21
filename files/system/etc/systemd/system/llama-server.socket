@@ -1,0 +1,10 @@
+[Unit]
+Description=Aether AI – On-Demand Socket für llama.cpp Server (127.0.0.1:11435)
+Documentation=https://github.com/ggml-org/llama.cpp
+
+[Socket]
+ListenStream=127.0.0.1:11435
+Accept=no
+
+[Install]
+WantedBy=sockets.target

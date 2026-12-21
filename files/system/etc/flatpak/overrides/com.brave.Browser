@@ -1,0 +1,2 @@
+[Context]
+filesystems=/etc/brave/policies/managed:ro;

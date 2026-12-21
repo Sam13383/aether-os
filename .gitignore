@@ -1,0 +1,7 @@
+# Build artifacts & local ISOs
+*.iso
+*.iso.sha256
+*.tar
+*.zip
+cosign.key
+.DS_Store
