@@ -2,50 +2,63 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 # Image wird veröffentlicht unter: ghcr.io/sam13383/aether-os
 name: aether-os
-description: Aether OS – Minimalistisches Bazzite-Derivat mit System-AI-Agent
+description: Aether OS – Eigenständiges, minimalistisches Monochrom-Linux mit integriertem System-AI-Agent
 
-# Reines KDE Plasma 6 Desktop-Image mit offenen NVIDIA-Kernelmodulen (ohne Gaming-Mode-UI)
+# Basis: KDE Plasma 6 + offene NVIDIA-Kernelmodule (ohne Gaming-Mode-UI)
 base-image: ghcr.io/ublue-os/bazzite-nvidia-open
 image-version: stable
 
 modules:
-  # 1. System-Konfigurationen, KDE-Monochrom-Defaults, Polkit/udev-Regeln,
-  #    On-Demand-Systemd-Units sowie Aether System-Agent Daemon & UI-Frontend kopieren
+  # 1. System-Konfigurationen, Aether-Branding, Plymouth-Startup-Animation,
+  #    SDDM-Login-Theme, AetherIcons, Aether Agent Daemon & Aether Files Rust-Server kopieren
   - type: files
     files:
       - source: system
         destination: /
 
-  # 2. Zusätzliche Systempakete für Wayland-Automation, Clipboard, Helligkeit, D-Bus & Agent-Daemon
-  # Hinweis zu OpenRazer: Bazzite bringt den kmod-openrazer-Kerneltreiber bereits im Basis-Image mit.
-  # openrazer-meta (DKMS) darf auf Fedora Atomic / Bazzite NICHT per dnf gelayert werden (%posttrans-Fehler).
-  # Stattdessen ist Polychromatic unten als Flatpak enthalten; der Userspace-Daemon wird nach dem ersten Boot
-  # sauber via "ujust install-openrazer" aktiviert.
+  # 2. Native RPM-Pakete: Brave Browser (sofort beim ersten Boot verfügbar, kein Flatpak-Delay),
+  #    moderne Typografie (Inter & JetBrains Mono), Papirus-Basis-Icons, Plymouth Script Plugin,
+  #    Wayland-Automation & Agent-Daemon-Abhängigkeiten
   - type: dnf
+    repos:
+      cleanup: true
+      files:
+        - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+      keys:
+        - https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
     install:
+      skip-unavailable: true
       packages:
+        - brave-browser
         - ydotool
         - wl-clipboard
         - brightnessctl
         - python3-dbus
         - python3-aiohttp
+        - plymouth-plugin-script
+        - rsms-inter-fonts
+        - jetbrains-mono-fonts
+        - papirus-icon-theme
 
-  # 3. Standard-Flatpaks (System-Scope; Steam ist bereits in Bazzite vorinstalliert)
+  # 3. Ergänzende System-Flatpaks (still im Hintergrund ohne nervige Benachrichtigungen)
   - type: default-flatpaks
     configurations:
-      - notify: true
+      - notify: false
         scope: system
         install:
           - com.github.tchx84.Flatseal
-          - com.brave.Browser
           - com.bitwarden.desktop
           - org.keepassxc.KeePassXC
           - app.polychromatic.controller
       - scope: user
 
-  # 4. Systemd-Units aktivieren
-  # Wichtig: Nur llama-server.socket (reiner On-Demand-Betrieb, 0 VRAM im Leerlauf),
-  # NIEMALS llama-server.service beim Boot starten.
+  # 4. Eigenständiges Aether-OS-Branding (os-release, Hostname, Bazzite-Portal/Announcements entfernen,
+  #    Plymouth-Theme aktivieren, Icon- & Desktop-Caches neu bauen)
+  - type: script
+    scripts:
+      - 01-aether-branding-and-cleanup.sh
+
+  # 5. Systemd-Units aktivieren (llama-server ausschließlich On-Demand via Socket!)
   - type: systemd
     system:
       enabled:
@@ -55,5 +68,8 @@ modules:
       enabled:
         - aether-agent-daemon.service
 
-  # 5. Cosign-Signierung für verifizierte OCI-Images einrichten
+  # 6. Initramfs neu bauen, damit die monochrome Aether-OS-Plymouth-Startup-Animation direkt beim Boot läuft
+  - type: initramfs
+
+  # 7. Cosign-Signierung für verifizierte OCI-Images
   - type: signing

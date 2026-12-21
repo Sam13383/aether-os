@@ -1,0 +1,13 @@
+[SddmGreeterTheme]
+Name=Aether
+Description=Minimalist matte monochrome login theme for Aether OS
+Author=Aether OS
+License=MIT
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/Sam13383/aether-os
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=aether
+Theme-API=2.0
+QtVersion=6

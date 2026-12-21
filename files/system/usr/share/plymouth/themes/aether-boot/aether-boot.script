@@ -1,0 +1,78 @@
+// Aether OS – Monochrome Geometric Startup Animation (Plymouth Script)
+Window.SetBackgroundTopColor(0.039, 0.039, 0.043);    // #0A0A0B
+Window.SetBackgroundBottomColor(0.039, 0.039, 0.043); // #0A0A0B
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+
+// Load 60 pre-rendered anti-aliased frames
+frame_count = 60;
+for (i = 0; i < frame_count; i++) {
+  if (i < 10)
+    fname = "frame-0" + i + ".png";
+  else
+    fname = "frame-" + i + ".png";
+  frames[i] = Image(fname);
+}
+
+emblem_sprite = Sprite(frames[0]);
+emblem_sprite.SetX(screen_w / 2 - frames[0].GetWidth() / 2);
+emblem_sprite.SetY(screen_h / 2 - frames[0].GetHeight() / 2 - 28);
+emblem_sprite.SetZ(10);
+
+wordmark_img = Image("wordmark.png");
+wordmark_sprite = Sprite(wordmark_img);
+wordmark_sprite.SetX(screen_w / 2 - wordmark_img.GetWidth() / 2);
+wordmark_sprite.SetY(screen_h / 2 + frames[0].GetHeight() / 2 - 12);
+wordmark_sprite.SetZ(10);
+
+progress_tick = 0;
+fun refresh_callback() {
+  idx = Math.Int(progress_tick / 1) % frame_count;
+  emblem_sprite.SetImage(frames[idx]);
+  progress_tick++;
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+// --- Clean Monochrome LUKS Password Prompt ---
+prompt_sprite = Sprite();
+prompt_sprite.SetZ(20);
+bullets_sprite = Sprite();
+bullets_sprite.SetZ(20);
+
+fun display_normal_callback() {
+  prompt_sprite.SetOpacity(0);
+  bullets_sprite.SetOpacity(0);
+}
+
+fun display_password_callback(prompt_text, num_bullets) {
+  label = prompt_text;
+  if (!label || label == "") label = "Unlock Aether OS";
+  p_img = Image.Text(label, 0.56, 0.56, 0.58, 1.0, "Inter 11");
+  prompt_sprite.SetImage(p_img);
+  prompt_sprite.SetX(screen_w / 2 - p_img.GetWidth() / 2);
+  prompt_sprite.SetY(screen_h / 2 + frames[0].GetHeight() / 2 + 56);
+  prompt_sprite.SetOpacity(1);
+
+  dots = "";
+  for (b = 0; b < num_bullets; b++) {
+    dots = dots + "● ";
+  }
+  if (dots == "") dots = "·";
+  b_img = Image.Text(dots, 0.96, 0.96, 0.96, 1.0, "Inter 13");
+  bullets_sprite.SetImage(b_img);
+  bullets_sprite.SetX(screen_w / 2 - b_img.GetWidth() / 2);
+  bullets_sprite.SetY(screen_h / 2 + frames[0].GetHeight() / 2 + 86);
+  bullets_sprite.SetOpacity(1);
+}
+
+fun quit_callback() {
+  emblem_sprite.SetOpacity(0);
+  wordmark_sprite.SetOpacity(0);
+  prompt_sprite.SetOpacity(0);
+  bullets_sprite.SetOpacity(0);
+}
+
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+Plymouth.SetQuitFunction(quit_callback);

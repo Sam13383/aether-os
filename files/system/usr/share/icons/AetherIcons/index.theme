@@ -1,0 +1,12 @@
+[Icon Theme]
+Name=Aether Icons
+Comment=Minimalist monochrome squircle icon theme for Aether OS
+Inherits=Papirus-Dark,breeze-dark,hicolor
+Directories=scalable/apps
+
+[scalable/apps]
+Size=128
+MinSize=16
+MaxSize=512
+Context=Applications
+Type=Scalable

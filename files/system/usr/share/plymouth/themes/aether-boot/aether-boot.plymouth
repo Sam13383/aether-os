@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Aether OS Boot
+Description=Minimalist monochrome geometric startup animation for Aether OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/aether-boot
+ScriptFile=/usr/share/plymouth/themes/aether-boot/aether-boot.script

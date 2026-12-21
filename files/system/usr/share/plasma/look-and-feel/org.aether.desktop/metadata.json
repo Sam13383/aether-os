@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Aether OS"
+      }
+    ],
+    "Category": "Global Themes (Plasma 6)",
+    "Description": "Ultra-minimalist matte monochrome desktop theme for Aether OS",
+    "Id": "org.aether.desktop",
+    "License": "MIT",
+    "Name": "Aether Monochrome",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel"
+}

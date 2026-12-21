@@ -1,27 +1,43 @@
 #!/usr/bin/env bash
-# Aether OS – Startet Aether Files (Rust-Server + Tauri-UI oder Brave-App-Fallback)
+# Aether OS – Startet Aether Files (Pure-Rust Backend + eigenständiges App-Fenster)
 set -euo pipefail
 
-FILES_URL="http://127.0.0.1:11437/"
+BASE_URL="http://127.0.0.1:11437/"
+TARGET_URL="$BASE_URL"
+PROFILE_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/aether-files-webapp"
 
-if ! curl -sf "${FILES_URL}api/health" >/dev/null 2>&1; then
-  if command -v aether-files-server >/dev/null 2>&1; then
-    nohup aether-files-server >/dev/null 2>&1 &
-    for _ in $(seq 1 20); do
-      curl -sf "${FILES_URL}api/health" >/dev/null 2>&1 && break
+if [[ -n "${1:-}" ]]; then
+  RAW_PATH="${1#file://}"
+  if [[ -d "$RAW_PATH" ]]; then
+    ENC_PATH="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$RAW_PATH" 2>/dev/null || printf '%s' "$RAW_PATH")"
+    TARGET_URL="${BASE_URL}?path=${ENC_PATH}"
+  fi
+fi
+
+if ! curl -sf "${BASE_URL}api/health" >/dev/null 2>&1; then
+  if [[ -x /usr/bin/aether-files-server ]]; then
+    AETHER_FILES_FRONTEND=/usr/lib/aether-files/frontend nohup /usr/bin/aether-files-server >/tmp/aether-files-server.log 2>&1 &
+    for _ in $(seq 1 30); do
+      curl -sf "${BASE_URL}api/health" >/dev/null 2>&1 && break
       sleep 0.1
     done
   fi
 fi
 
+mkdir -p "$PROFILE_DIR"
+
 if command -v aether-files-ui >/dev/null 2>&1; then
   exec aether-files-ui "$@"
 fi
 
+for BRAVE_BIN in brave-browser brave-browser-stable /opt/brave.com/brave/brave-browser; do
+  if command -v "$BRAVE_BIN" >/dev/null 2>&1 || [[ -x "$BRAVE_BIN" ]]; then
+    exec "$BRAVE_BIN"       --app="$TARGET_URL"       --class=aether-files       --name=aether-files       --user-data-dir="$PROFILE_DIR"       --no-first-run       --no-default-browser-check       --window-size=1240,780
+  fi
+done
+
 if command -v flatpak >/dev/null 2>&1 && flatpak info com.brave.Browser >/dev/null 2>&1; then
-  exec flatpak run com.brave.Browser --app="$FILES_URL" --window-size=1220,760 --class=aether-files
-elif command -v brave-browser >/dev/null 2>&1; then
-  exec brave-browser --app="$FILES_URL" --window-size=1220,760 --class=aether-files
-else
-  exec xdg-open "$FILES_URL"
+  exec flatpak run com.brave.Browser --app="$TARGET_URL" --window-size=1240,780 --class=aether-files
 fi
+
+exec xdg-open "$TARGET_URL"
