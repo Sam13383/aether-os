@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Aether OS – Build-time Standalone Rebranding, Bazzite Cleanup, Plymouth & Cache Setup
+# Aether OS – Build-time Standalone Rebranding, Bazzite Cleanup, SDDM Override Fix, Steam Autostart Mask, Plymouth & Cache Setup
 set -euo pipefail
 
 echo "=== [Aether OS] 1. Rebranding os-release & hostname ==="
@@ -10,13 +10,13 @@ if [[ -f /usr/lib/os-release ]]; then
 
   cat > /usr/lib/os-release <<EOF
 NAME="Aether OS"
-VERSION="1.0 (Monochrome)"
+VERSION="1.0 (Tahoe Light)"
 ID=aether-os
 ID_LIKE="fedora"
 VERSION_ID=$VERSION_ID_VAL
 PLATFORM_ID=$PLATFORM_ID_VAL
 PRETTY_NAME="Aether OS"
-ANSI_COLOR="0;37"
+ANSI_COLOR="0;36"
 LOGO="aether-os"
 CPE_NAME="cpe:/o:aether-os:aether:$VERSION_ID_VAL"
 DEFAULT_HOSTNAME="aether"
@@ -36,7 +36,7 @@ fi
 
 echo "aether" > /etc/hostname
 
-echo "=== [Aether OS] 2. Removing Bazzite Portal, Announcements, Firstboot & Bloat ==="
+echo "=== [Aether OS] 2. Removing Bazzite Portal, Announcements, Firstboot & Unsolicited Steam Autostart ==="
 rm -f \
   /etc/xdg/autostart/*bazzite* \
   /etc/xdg/autostart/*yafti* \
@@ -44,6 +44,8 @@ rm -f \
   /etc/xdg/autostart/*firstboot* \
   /etc/xdg/autostart/*portal* \
   /etc/xdg/autostart/*announcement* \
+  /etc/xdg/autostart/*steam* \
+  /usr/share/autostart/*steam* \
   /usr/share/applications/*bazzite* \
   /usr/share/applications/*yafti* \
   /usr/share/applications/*ublue-portal* \
@@ -61,17 +63,22 @@ for unit_dir in /usr/lib/systemd/user /usr/lib/systemd/system /etc/systemd/user 
       -iname "*ublue-announcement*" -o \
       -iname "*ublue-motd*" -o \
       -iname "*yafti*" -o \
-      -iname "*bazzite-firstboot*" \
+      -iname "*bazzite-firstboot*" -o \
+      -iname "*steam-autostart*" -o \
+      -iname "*bazzite-steam*" \
     \) -delete 2>/dev/null || true
   fi
 done
 
+echo "=== [Aether OS] 3. Enforcing Aether SDDM Theme (removing all competing Current= entries) ==="
 rm -f /etc/sddm.conf.d/*bazzite* /usr/lib/sddm/sddm.conf.d/*bazzite* 2>/dev/null || true
-if [[ -f /etc/sddm.conf ]]; then
-  sed -i "s/^Current=.*/Current=aether/" /etc/sddm.conf || true
-fi
+for cfg in /etc/sddm.conf /etc/sddm.conf.d/*.conf /usr/lib/sddm/sddm.conf.d/*.conf; do
+  if [[ -f "$cfg" && "$(basename "$cfg")" != "zzz-aether.conf" ]]; then
+    sed -i -E 's/^[[:space:]]*Current[[:space:]]*=/# Disabled by Aether OS: Current=/g' "$cfg" || true
+  fi
+done
 
-echo "=== [Aether OS] 3. Permissions, Daemon Enable & Plymouth Startup Animation ==="
+echo "=== [Aether OS] 4. Permissions, Daemon Enable & Plymouth Startup Animation ==="
 chmod 755 /usr/bin/aether-* /usr/libexec/aether-* 2>/dev/null || true
 
 mkdir -p /etc/systemd/user/default.target.wants
@@ -81,7 +88,7 @@ if command -v plymouth-set-default-theme >/dev/null 2>&1; then
   plymouth-set-default-theme aether-boot || true
 fi
 
-echo "=== [Aether OS] 4. Updating Icon & Desktop Caches ==="
+echo "=== [Aether OS] 5. Updating Icon & Desktop Caches ==="
 update-desktop-database /usr/share/applications 2>/dev/null || true
 gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
 gtk-update-icon-cache -f /usr/share/icons/AetherIcons 2>/dev/null || true

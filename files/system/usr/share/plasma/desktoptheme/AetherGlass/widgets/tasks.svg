@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="72" viewBox="0 0 360 72">
+  <rect id="hint-stretch-borders" x="0" y="0" width="2" height="2" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-top-margin" x="20" y="0" width="4" height="4" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-bottom-margin" x="20" y="68" width="4" height="4" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-left-margin" x="0" y="30" width="4" height="4" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-right-margin" x="56" y="30" width="4" height="4" fill="#ff00ff" opacity="0"/>
+
+  <!-- normal -->
+  <rect id="normal-center" x="20" y="18" width="32" height="32" fill="none" opacity="0"/>
+  <rect id="normal-top" x="20" y="8" width="32" height="10" fill="none" opacity="0"/>
+  <g id="normal-bottom">
+    <rect x="20" y="50" width="32" height="10" fill="none" opacity="0"/>
+    <circle cx="36" cy="56" r="2.5" fill="#1D1D1F" fill-opacity="0.55"/>
+  </g>
+  <rect id="normal-left" x="10" y="18" width="10" height="32" fill="none" opacity="0"/>
+  <rect id="normal-right" x="52" y="18" width="10" height="32" fill="none" opacity="0"/>
+  <path id="normal-topleft" d="M 20,8 L 20,18 L 10,18 A 10,10 0 0 1 20,8 Z" fill="none" opacity="0"/>
+  <path id="normal-topright" d="M 52,8 A 10,10 0 0 1 62,18 L 52,18 Z" fill="none" opacity="0"/>
+  <path id="normal-bottomleft" d="M 10,50 L 20,50 L 20,60 A 10,10 0 0 1 10,50 Z" fill="none" opacity="0"/>
+  <path id="normal-bottomright" d="M 52,50 L 62,50 A 10,10 0 0 1 52,60 Z" fill="none" opacity="0"/>
+
+  <!-- focus -->
+  <rect id="focus-center" x="90" y="18" width="32" height="32" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect id="focus-top" x="90" y="8" width="32" height="10" fill="#FFFFFF" fill-opacity="0.22"/>
+  <g id="focus-bottom">
+    <rect x="90" y="50" width="32" height="10" fill="#FFFFFF" fill-opacity="0.22"/>
+    <circle cx="106" cy="56" r="2.5" fill="#007AFF" fill-opacity="0.95"/>
+  </g>
+  <rect id="focus-left" x="80" y="18" width="10" height="32" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect id="focus-right" x="122" y="18" width="10" height="32" fill="#FFFFFF" fill-opacity="0.22"/>
+  <path id="focus-topleft" d="M 90,8 L 90,18 L 80,18 A 10,10 0 0 1 90,8 Z" fill="#FFFFFF" fill-opacity="0.22"/>
+  <path id="focus-topright" d="M 122,8 A 10,10 0 0 1 132,18 L 122,18 Z" fill="#FFFFFF" fill-opacity="0.22"/>
+  <path id="focus-bottomleft" d="M 80,50 L 90,50 L 90,60 A 10,10 0 0 1 80,50 Z" fill="#FFFFFF" fill-opacity="0.22"/>
+  <path id="focus-bottomright" d="M 122,50 L 132,50 A 10,10 0 0 1 122,60 Z" fill="#FFFFFF" fill-opacity="0.22"/>
+
+  <!-- hover -->
+  <rect id="hover-center" x="160" y="18" width="32" height="32" fill="#FFFFFF" fill-opacity="0.38"/>
+  <rect id="hover-top" x="160" y="8" width="32" height="10" fill="#FFFFFF" fill-opacity="0.38"/>
+  <g id="hover-bottom">
+    <rect x="160" y="50" width="32" height="10" fill="#FFFFFF" fill-opacity="0.38"/>
+    
+  </g>
+  <rect id="hover-left" x="150" y="18" width="10" height="32" fill="#FFFFFF" fill-opacity="0.38"/>
+  <rect id="hover-right" x="192" y="18" width="10" height="32" fill="#FFFFFF" fill-opacity="0.38"/>
+  <path id="hover-topleft" d="M 160,8 L 160,18 L 150,18 A 10,10 0 0 1 160,8 Z" fill="#FFFFFF" fill-opacity="0.38"/>
+  <path id="hover-topright" d="M 192,8 A 10,10 0 0 1 202,18 L 192,18 Z" fill="#FFFFFF" fill-opacity="0.38"/>
+  <path id="hover-bottomleft" d="M 150,50 L 160,50 L 160,60 A 10,10 0 0 1 150,50 Z" fill="#FFFFFF" fill-opacity="0.38"/>
+  <path id="hover-bottomright" d="M 192,50 L 202,50 A 10,10 0 0 1 192,60 Z" fill="#FFFFFF" fill-opacity="0.38"/>
+
+  <!-- minimized -->
+  <rect id="minimized-center" x="230" y="18" width="32" height="32" fill="none" opacity="0"/>
+  <rect id="minimized-top" x="230" y="8" width="32" height="10" fill="none" opacity="0"/>
+  <g id="minimized-bottom">
+    <rect x="230" y="50" width="32" height="10" fill="none" opacity="0"/>
+    <circle cx="246" cy="56" r="2.5" fill="#6E6E73" fill-opacity="0.45"/>
+  </g>
+  <rect id="minimized-left" x="220" y="18" width="10" height="32" fill="none" opacity="0"/>
+  <rect id="minimized-right" x="262" y="18" width="10" height="32" fill="none" opacity="0"/>
+  <path id="minimized-topleft" d="M 230,8 L 230,18 L 220,18 A 10,10 0 0 1 230,8 Z" fill="none" opacity="0"/>
+  <path id="minimized-topright" d="M 262,8 A 10,10 0 0 1 272,18 L 262,18 Z" fill="none" opacity="0"/>
+  <path id="minimized-bottomleft" d="M 220,50 L 230,50 L 230,60 A 10,10 0 0 1 220,50 Z" fill="none" opacity="0"/>
+  <path id="minimized-bottomright" d="M 262,50 L 272,50 A 10,10 0 0 1 262,60 Z" fill="none" opacity="0"/>
+
+  <!-- attention -->
+  <rect id="attention-center" x="300" y="18" width="32" height="32" fill="#007AFF" fill-opacity="0.16"/>
+  <rect id="attention-top" x="300" y="8" width="32" height="10" fill="#007AFF" fill-opacity="0.16"/>
+  <g id="attention-bottom">
+    <rect x="300" y="50" width="32" height="10" fill="#007AFF" fill-opacity="0.16"/>
+    <circle cx="316" cy="56" r="2.5" fill="#007AFF" fill-opacity="1"/>
+  </g>
+  <rect id="attention-left" x="290" y="18" width="10" height="32" fill="#007AFF" fill-opacity="0.16"/>
+  <rect id="attention-right" x="332" y="18" width="10" height="32" fill="#007AFF" fill-opacity="0.16"/>
+  <path id="attention-topleft" d="M 300,8 L 300,18 L 290,18 A 10,10 0 0 1 300,8 Z" fill="#007AFF" fill-opacity="0.16"/>
+  <path id="attention-topright" d="M 332,8 A 10,10 0 0 1 342,18 L 332,18 Z" fill="#007AFF" fill-opacity="0.16"/>
+  <path id="attention-bottomleft" d="M 290,50 L 300,50 L 300,60 A 10,10 0 0 1 290,50 Z" fill="#007AFF" fill-opacity="0.16"/>
+  <path id="attention-bottomright" d="M 332,50 L 342,50 A 10,10 0 0 1 332,60 Z" fill="#007AFF" fill-opacity="0.16"/>
+</svg>

@@ -2,69 +2,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="100" viewBox="0 0 180 100">
   <defs>
     <linearGradient id="glassFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1E2028" stop-opacity="0.64"/>
-      <stop offset="100%" stop-color="#101116" stop-opacity="0.56"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#F2F6FC" stop-opacity="0.54"/>
     </linearGradient>
     <linearGradient id="topSpec" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
     </linearGradient>
   </defs>
 
   <!-- Hints for Plasma FrameSvg -->
   <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#ff00ff" opacity="0"/>
-  <rect id="hint-top-margin" x="40" y="10" width="4" height="6" fill="#ff00ff" opacity="0"/>
-  <rect id="hint-bottom-margin" x="40" y="68" width="4" height="6" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-top-margin" x="40" y="10" width="4" height="5" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-bottom-margin" x="40" y="69" width="4" height="5" fill="#ff00ff" opacity="0"/>
   <rect id="hint-left-margin" x="10" y="40" width="8" height="4" fill="#ff00ff" opacity="0"/>
   <rect id="hint-right-margin" x="66" y="40" width="8" height="4" fill="#ff00ff" opacity="0"/>
 
   <!-- Center -->
   <rect id="center" x="26" y="26" width="32" height="32" fill="url(#glassFill)"/>
 
-  <!-- Top edge with Liquid Glass specular highlight -->
+  <!-- Top edge with crisp specular white rim -->
   <g id="top">
     <rect x="26" y="10" width="32" height="16" fill="url(#glassFill)"/>
-    <rect x="26" y="10" width="32" height="1.2" fill="#FFFFFF" fill-opacity="0.26"/>
-    <rect x="26" y="11" width="32" height="4" fill="url(#topSpec)" opacity="0.35"/>
+    <rect x="26" y="10" width="32" height="1.2" fill="#FFFFFF" fill-opacity="0.88"/>
+    <rect x="26" y="11.2" width="32" height="3.8" fill="url(#topSpec)" opacity="0.35"/>
   </g>
 
-  <!-- Bottom edge -->
+  <!-- Bottom edge with subtle shadow hairline -->
   <g id="bottom">
     <rect x="26" y="58" width="32" height="16" fill="url(#glassFill)"/>
-    <rect x="26" y="73" width="32" height="1" fill="#FFFFFF" fill-opacity="0.12"/>
+    <rect x="26" y="72.8" width="32" height="1.2" fill="#0F172A" fill-opacity="0.08"/>
   </g>
 
   <!-- Left edge -->
   <g id="left">
     <rect x="10" y="26" width="16" height="32" fill="url(#glassFill)"/>
-    <rect x="10" y="26" width="1" height="32" fill="#FFFFFF" fill-opacity="0.12"/>
+    <rect x="10" y="26" width="1" height="32" fill="#FFFFFF" fill-opacity="0.72"/>
   </g>
 
   <!-- Right edge -->
   <g id="right">
     <rect x="58" y="26" width="16" height="32" fill="url(#glassFill)"/>
-    <rect x="73" y="26" width="1" height="32" fill="#FFFFFF" fill-opacity="0.12"/>
+    <rect x="73" y="26" width="1" height="32" fill="#FFFFFF" fill-opacity="0.72"/>
   </g>
 
-  <!-- Rounded corners with subtle specular arc -->
+  <!-- Rounded corners (16px radius) -->
   <g id="topleft">
     <path d="M 26,10 L 26,26 L 10,26 A 16,16 0 0 1 26,10 Z" fill="url(#glassFill)"/>
-    <path d="M 10.5,26 A 15.5,15.5 0 0 1 26,10.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.1"/>
+    <path d="M 10.6,26 A 15.4,15.4 0 0 1 26,10.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1.2"/>
   </g>
   <g id="topright">
     <path d="M 58,10 A 16,16 0 0 1 74,26 L 58,26 Z" fill="url(#glassFill)"/>
-    <path d="M 58,10.5 A 15.5,15.5 0 0 1 73.5,26" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.1"/>
+    <path d="M 58,10.6 A 15.4,15.4 0 0 1 73.4,26" fill="none" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1.2"/>
   </g>
   <g id="bottomleft">
     <path d="M 10,58 L 26,58 L 26,74 A 16,16 0 0 1 10,58 Z" fill="url(#glassFill)"/>
-    <path d="M 10.5,58 A 15.5,15.5 0 0 0 26,73.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <path d="M 10.6,58 A 15.4,15.4 0 0 0 26,73.4" fill="none" stroke="#0F172A" stroke-opacity="0.08" stroke-width="1.1"/>
   </g>
   <g id="bottomright">
     <path d="M 58,58 L 74,58 A 16,16 0 0 1 58,74 Z" fill="url(#glassFill)"/>
-    <path d="M 73.5,58 A 15.5,15.5 0 0 1 58,73.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <path d="M 73.4,58 A 15.4,15.4 0 0 1 58,73.4" fill="none" stroke="#0F172A" stroke-opacity="0.08" stroke-width="1.1"/>
   </g>
 
-  <!-- KWin Blur Mask elements (exact rounded silhouette) -->
+  <!-- KWin Blur Mask elements -->
   <rect id="mask-center" x="106" y="26" width="32" height="32" fill="#000000"/>
   <rect id="mask-top" x="106" y="10" width="32" height="16" fill="#000000"/>
   <rect id="mask-bottom" x="106" y="58" width="32" height="16" fill="#000000"/>

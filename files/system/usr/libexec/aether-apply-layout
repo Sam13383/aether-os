@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Aether OS – Modernes Plasma-6-Layout-Setup (macOS-inspiriert, Liquid Glass, Top-Bar + Floating Pill Dock)
+# Aether OS – macOS Tahoe Light / Frosted Liquid Glass Plasma 6 Layout Setup (v4)
 set -euo pipefail
 
 MARKER_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/aether-os"
-MARKER_FILE="$MARKER_DIR/.layout-applied-v3"
+MARKER_FILE="$MARKER_DIR/.layout-applied-v4"
 mkdir -p "$MARKER_DIR"
 
 if [[ -f "$MARKER_FILE" ]]; then
@@ -19,9 +19,9 @@ if command -v kbuildsycoca6 >/dev/null 2>&1; then
   kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
 fi
 
-# Aether Liquid Glass Theme, ColorScheme, Icons & 4K Liquid-Glass-Wallpaper anwenden
+# Aether Tahoe Light ColorScheme, AetherGlass Plasma Theme & 4K Wallpaper anwenden
 if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
-  plasma-apply-colorscheme AetherMonochrome || true
+  plasma-apply-colorscheme AetherLight || true
 fi
 
 if command -v plasma-apply-desktoptheme >/dev/null 2>&1; then
@@ -29,22 +29,38 @@ if command -v plasma-apply-desktoptheme >/dev/null 2>&1; then
 fi
 
 WP_IMG="/usr/share/wallpapers/AetherMatte/contents/images/3840x2160.png"
-if [[ ! -f "$WP_IMG" ]]; then
-  WP_IMG="/usr/share/wallpapers/AetherMatte/contents/images/3840x2160.svg"
-fi
-
 if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [[ -f "$WP_IMG" ]]; then
   plasma-apply-wallpaperimage "$WP_IMG" || true
 fi
 
 if command -v kwriteconfig6 >/dev/null 2>&1; then
+  # Light Theme, Inter-Typografie & AetherIcons
+  kwriteconfig6 --file kdeglobals --group General --key ColorScheme AetherLight || true
+  kwriteconfig6 --file kdeglobals --group General --key AccentColor "0,122,255" || true
+  kwriteconfig6 --file kdeglobals --group General --key accentColorFromWallpaper false || true
+  kwriteconfig6 --file kdeglobals --group General --key font "Inter,10,-1,5,400,0,0,0,0,0" || true
+  kwriteconfig6 --file kdeglobals --group General --key fixed "JetBrains Mono,9.5,-1,5,400,0,0,0,0,0" || true
+  kwriteconfig6 --file kdeglobals --group General --key menuFont "Inter,10,-1,5,400,0,0,0,0,0" || true
+  kwriteconfig6 --file kdeglobals --group General --key toolBarFont "Inter,10,-1,5,400,0,0,0,0,0" || true
+  kwriteconfig6 --file kdeglobals --group General --key smallestReadableFont "Inter,8.5,-1,5,400,0,0,0,0,0" || true
+  kwriteconfig6 --file kdeglobals --group WM --key activeFont "Inter,10,-1,5,500,0,0,0,0,0" || true
   kwriteconfig6 --file kdeglobals --group Icons --key Theme AetherIcons || true
   kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage org.aether.desktop || true
-  kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 0.85 || true
+  kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze || true
+  kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 0.8 || true
   kwriteconfig6 --file plasmarc --group Theme --key name AetherGlass || true
   kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML || true
   kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.aether.desktop || true
-  # KWin Liquid Glass Blur, Vibrancy & sanfte macOS-Animationen aktivieren
+
+  # Aurorae macOS Tahoe Light Fensterdekoration (Traffic Lights links)
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae || true
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__AetherTahoeLight || true
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft XIA || true
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "" || true
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize None || true
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false || true
+
+  # KWin Liquid Glass Blur, Vibrancy & sanfte macOS-Animationen
   kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key contrastEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key fadeEnabled true || true
@@ -54,11 +70,15 @@ if command -v kwriteconfig6 >/dev/null 2>&1; then
   kwriteconfig6 --file kwinrc --group Plugins --key overviewEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key slideEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key slidingpopupsEnabled true || true
-  kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength 10 || true
+  kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength 11 || true
   kwriteconfig6 --file kwinrc --group Effect-blur --key NoiseStrength 2 || true
+
   kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent-overlay.desktop" --key "_k_friendly_name" "Aether Agent Overlay" || true
   kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent-overlay.desktop" --key "_launch" "Meta+Space,Meta+Space,Aether Agent Overlay öffnen" || true
 fi
+
+# Eventuelle User-Steam-Autostart-Reste entfernen
+rm -f "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/"*steam* 2>/dev/null || true
 
 # Sicherstellen, dass der Aether Agent User-Daemon läuft
 if command -v systemctl >/dev/null 2>&1; then
@@ -87,7 +107,7 @@ if [[ -n "$QDBUS_BIN" ]]; then
         existing[i].remove();
       }
 
-      // 1. Schlanke, transluzente Liquid-Glass Top-Bar (28px, macOS-Stil)
+      // 1. Schlanke, luftige Frosted-White Top-Bar (28px, macOS Tahoe Stil)
       var topBar = new Panel("org.kde.panel");
       topBar.location = "top";
       topBar.height = 28;
@@ -112,12 +132,13 @@ if [[ -n "$QDBUS_BIN" ]]; then
       topBar.addWidget("org.kde.plasma.panelspacer");
       topBar.addWidget("org.kde.plasma.systemtray");
 
-      // 2. Schwebendes macOS Liquid-Glass Pill-Dock (52px, nur verifizierte native Apps)
+      // 2. Schwebendes macOS Tahoe Floating-Glass Dock (56px, Dodge Windows, zentriert)
       var dock = new Panel("org.kde.panel");
       dock.location = "bottom";
-      dock.height = 52;
+      dock.height = 56;
       dock.floating = true;
-      dock.hiding = "none";
+      dock.hiding = "dodgewindows";
+      dock.alignment = "center";
       dock.lengthMode = "fit";
 
       var tasks = dock.addWidget("org.kde.plasma.icontasks");
@@ -127,20 +148,19 @@ if [[ -n "$QDBUS_BIN" ]]; then
         "applications:aether-files.desktop",
         "applications:brave-browser.desktop",
         "applications:org.kde.konsole.desktop",
-        "applications:steam.desktop",
         "applications:systemsettings.desktop"
       ]);
       tasks.writeConfig("indicateAudioStreams", true);
       tasks.writeConfig("maxStripes", 1);
 
-      // 4K Liquid-Glass-Wallpaper für alle Desktops setzen
+      // 4K macOS Tahoe Light Wallpaper für alle Desktops setzen
       var allDesktops = desktops();
       for (var d = 0; d < allDesktops.length; d++) {
         var desk = allDesktops[d];
         desk.wallpaperPlugin = "org.kde.image";
         desk.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
         desk.writeConfig("Image", "file:///usr/share/wallpapers/AetherMatte/contents/images/3840x2160.png");
-        desk.writeConfig("Color", "8,9,13");
+        desk.writeConfig("Color", "232,238,245");
       }
     '
     "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$PLASMA_SCRIPT" || log "Plasma-Skript konnte nicht vollständig angewendet werden."
@@ -158,4 +178,4 @@ if command -v xdg-mime >/dev/null 2>&1; then
 fi
 
 date -Iseconds > "$MARKER_FILE"
-log "Aether OS Liquid Glass Layout v3 initialisiert."
+log "Aether OS macOS Tahoe Light Layout v4 initialisiert."

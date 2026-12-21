@@ -2,9 +2,9 @@
 Type=Application
 Name=Aether Files
 GenericName=Dateimanager
-Comment=Ultraschneller monochromer Rust-Dateimanager für Aether OS
+Comment=Ultraschneller Rust-Dateimanager für Aether OS
 Exec=/usr/bin/aether-files %U
-Icon=/usr/share/icons/AetherIcons/scalable/apps/aether-files.svg
+Icon=aether-files
 Terminal=false
 Categories=System;FileTools;FileManager;
 MimeType=inode/directory;

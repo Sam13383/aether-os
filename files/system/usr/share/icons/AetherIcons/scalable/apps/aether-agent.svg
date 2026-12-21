@@ -1,26 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1A1A1F"/>
-      <stop offset="100%" stop-color="#101012"/>
+    <linearGradient id="bg" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#22D3EE"/><stop offset="48%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#4F46E5"/>
     </linearGradient>
-    <linearGradient id="glassSheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="glassRim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
-    </linearGradient>
   </defs>
-  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)" stroke="#2C2C33" stroke-width="2.5"/>
-  <rect x="9.5" y="9.5" width="109" height="109" rx="26.5" fill="url(#glassSheen)" stroke="url(#glassRim)" stroke-width="1.5"/>
-  
-  <circle cx="64" cy="64" r="30" fill="none" stroke="#F4F4F5" stroke-opacity="0.22" stroke-width="3"/>
-  <path d="M 64 34 A 30 30 0 0 1 94 64" fill="none" stroke="#F4F4F5" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M 64 94 A 30 30 0 0 1 34 64" fill="none" stroke="#A1A1AA" stroke-width="3.5" stroke-linecap="round"/>
-  <circle cx="64" cy="64" r="10" fill="#F4F4F5"/>
-
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)"/>
+  <rect x="9" y="9" width="110" height="54" rx="26" fill="url(#sheen)"/>
+  <rect x="9" y="9" width="110" height="110" rx="27" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.6"/>
+  <circle cx="64" cy="64" r="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="2.5"/>
+  <ellipse cx="64" cy="64" rx="36" ry="15" transform="rotate(-30 64 64)" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2.8"/>
+  <path d="M64 36 C66 53 75 62 92 64 C75 66 66 75 64 92 C62 75 53 66 36 64 C53 62 62 53 64 36 Z" fill="#FFFFFF"/>
 </svg>

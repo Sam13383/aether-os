@@ -1,24 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1A1A1F"/>
-      <stop offset="100%" stop-color="#101012"/>
+    <linearGradient id="bg" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#5AC8FA"/><stop offset="55%" stop-color="#0A84FF"/><stop offset="100%" stop-color="#005ECB"/>
     </linearGradient>
-    <linearGradient id="glassSheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="glassRim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
-    </linearGradient>
   </defs>
-  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)" stroke="#2C2C33" stroke-width="2.5"/>
-  <rect x="9.5" y="9.5" width="109" height="109" rx="26.5" fill="url(#glassSheen)" stroke="url(#glassRim)" stroke-width="1.5"/>
-  
-  <path d="M32 45c0-4.4 3.6-8 8-8h16l7 8h25c4.4 0 8 3.6 8 8v30c0 4.4-3.6 8-8 8H40c-4.4 0-8-3.6-8-8V45z" fill="none" stroke="#F4F4F5" stroke-width="4" stroke-linejoin="round"/>
-  <line x1="44" y1="67" x2="84" y2="67" stroke="#A1A1AA" stroke-width="3" stroke-linecap="round"/>
-
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)"/>
+  <rect x="9" y="9" width="110" height="54" rx="26" fill="url(#sheen)"/>
+  <rect x="9" y="9" width="110" height="110" rx="27" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.6"/>
+  <path d="M30 44 C30 39 34 35 39 35 L54 35 L61 42 L89 42 C94 42 98 46 98 51 L98 84 C98 89 94 93 89 93 L39 93 C34 93 30 89 30 84 Z" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="30" y="52" width="68" height="41" rx="8" fill="#EBF6FF" fill-opacity="0.92"/>
+  <rect x="30" y="52" width="68" height="2" fill="#FFFFFF"/>
 </svg>

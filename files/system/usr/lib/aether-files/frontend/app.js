@@ -2,8 +2,8 @@
   const BASE = window.location.port === "11437" ? window.location.origin : "http://127.0.0.1:11437";
   const $ = (id) => document.getElementById(id);
 
-  const ICON_DIR = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#F4F4F5" stroke-width="1.25"><path d="M1.8 4.2c0-.7.5-1.2 1.2-1.2h3.1l1.4 1.5h5.5c.7 0 1.2.5 1.2 1.2v6.6c0 .7-.5 1.2-1.2 1.2H3c-.7 0-1.2-.5-1.2-1.2z"/></svg>';
-  const ICON_FILE = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#8E8E93" stroke-width="1.25"><path d="M3.5 2h6l3 3v9h-9z"/><polyline points="9.5,2 9.5,5 12.5,5"/></svg>';
+  const ICON_DIR = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1.6 4.1c0-.75.6-1.35 1.35-1.35h3.15l1.35 1.45h5.6c.75 0 1.35.6 1.35 1.35v6.5c0 .75-.6 1.35-1.35 1.35H2.95c-.75 0-1.35-.6-1.35-1.35z" fill="#38A8FF" stroke="#007AFF" stroke-width="0.9"/><path d="M1.6 6.1h12.8v5.95c0 .75-.6 1.35-1.35 1.35H2.95c-.75 0-1.35-.6-1.35-1.35z" fill="#0A84FF" fill-opacity="0.22"/></svg>';
+  const ICON_FILE = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 2h5.8l3.2 3.2V14h-9z" fill="#F8FAFC" stroke="#64748B" stroke-width="1.15" stroke-linejoin="round"/><polyline points="9.3,2 9.3,5.2 12.5,5.2" stroke="#64748B" stroke-width="1.15" stroke-linejoin="round"/></svg>';
 
   const state = {
     home: "",

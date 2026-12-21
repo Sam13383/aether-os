@@ -1,15 +1,24 @@
 [kdeglobals][KDE]
 widgetStyle=Breeze
-AnimationDurationFactor=0.85
+AnimationDurationFactor=0.8
 
 [kdeglobals][General]
-ColorScheme=AetherMonochrome
+ColorScheme=AetherLight
+AccentColor=0,122,255
 
 [kdeglobals][Icons]
 Theme=AetherIcons
 
 [plasmarc][Theme]
 name=AetherGlass
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__AetherTahoeLight
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+BorderSize=None
+BorderSizeAuto=false
 
 [Wallpaper]
 Image=AetherMatte

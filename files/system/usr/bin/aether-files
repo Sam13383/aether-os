@@ -2,6 +2,7 @@
 # Aether OS – Startet Aether Files (Pure-Rust Backend + eigenständiges App-Fenster)
 set -euo pipefail
 
+export CHROME_DESKTOP="aether-files.desktop"
 BASE_URL="http://127.0.0.1:11437/"
 TARGET_URL="$BASE_URL"
 PROFILE_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/aether-files-webapp"
@@ -32,7 +33,14 @@ fi
 
 for BRAVE_BIN in brave-browser brave-browser-stable /opt/brave.com/brave/brave-browser; do
   if command -v "$BRAVE_BIN" >/dev/null 2>&1 || [[ -x "$BRAVE_BIN" ]]; then
-    exec "$BRAVE_BIN"       --app="$TARGET_URL"       --class=aether-files       --name=aether-files       --user-data-dir="$PROFILE_DIR"       --no-first-run       --no-default-browser-check       --window-size=1240,780
+    exec "$BRAVE_BIN" \
+      --app="$TARGET_URL" \
+      --class=aether-files \
+      --name=aether-files \
+      --user-data-dir="$PROFILE_DIR" \
+      --no-first-run \
+      --no-default-browser-check \
+      --window-size=1240,780
   fi
 done
 

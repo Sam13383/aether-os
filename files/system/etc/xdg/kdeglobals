@@ -1,16 +1,16 @@
 [General]
-ColorScheme=AetherMonochrome
-Name=Aether Monochrome
-AccentColor=244,244,245
+ColorScheme=AetherLight
+Name=Aether Light
+AccentColor=0,122,255
 accentColorFromWallpaper=false
 font=Inter,10,-1,5,400,0,0,0,0,0
-fixed=JetBrains Mono,9,-1,5,400,0,0,0,0,0
+fixed=JetBrains Mono,9.5,-1,5,400,0,0,0,0,0
 menuFont=Inter,10,-1,5,400,0,0,0,0,0
-smallestReadableFont=Inter,8,-1,5,400,0,0,0,0,0
-toolBarFont=Inter,9,-1,5,400,0,0,0,0,0
+smallestReadableFont=Inter,8.5,-1,5,400,0,0,0,0,0
+toolBarFont=Inter,10,-1,5,400,0,0,0,0,0
 
 [KDE]
-AnimationDurationFactor=0.85
+AnimationDurationFactor=0.8
 LookAndFeelPackage=org.aether.desktop
 ShowDeleteCommand=false
 SingleClick=false
@@ -20,4 +20,4 @@ widgetStyle=Breeze
 Theme=AetherIcons
 
 [WM]
-activeFont=Inter,9,-1,5,500,0,0,0,0,0
+activeFont=Inter,10,-1,5,500,0,0,0,0,0

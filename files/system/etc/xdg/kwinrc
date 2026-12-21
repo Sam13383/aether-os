@@ -3,7 +3,7 @@ LatencyPolicy=Low
 WindowsBlockCompositing=true
 
 [Effect-blur]
-BlurStrength=10
+BlurStrength=11
 NoiseStrength=2
 
 [Effect-overview]
@@ -22,7 +22,9 @@ slidingpopupsEnabled=true
 wobblywindowsEnabled=false
 
 [org.kde.kdecoration2]
-BorderSize=Tiny
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__AetherTahoeLight
+BorderSize=None
 BorderSizeAuto=false
 ButtonsOnLeft=XIA
 ButtonsOnRight=
