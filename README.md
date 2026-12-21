@@ -1,4 +1,4 @@
-# Aether OS (Phasen 1–3: BlueBuild, KDE-Monochrom & System-AI-Agent)
+# Aether OS (Phasen 1–4: Komplettes OS, KDE-Monochrom, System-AI-Agent & Rust-File-Explorer)
 
 **Aether OS** ist ein minimalistisches, rein monochromes und flach-mattes KDE-Plasma-6-Derivat auf Basis von **Bazzite** (`ghcr.io/ublue-os/bazzite-nvidia-open:stable`), optimiert für das **Razer Blade 15 Advanced** (Intel Core i7-10875H, 16 GB RAM, NVIDIA RTX 3070 Laptop GPU 8 GB) und tief integriert mit einem autonomen System-AI-Agenten.
 
@@ -37,6 +37,14 @@
 ### Dual-Mode: Kompaktes Overlay (`Meta+Space`) & Aether Agent Harness App (Dock)
 - **Schnell-Overlay (`Meta+Space` / `/usr/local/bin/aether-agent-toggle`):** Kompaktes Spotlight-Overlay (`/?mode=overlay`) für blitzschnelle Befehle, Push-to-Talk und Live-Schritte.
 - **Eigenständige Harness Desktop-App (im Floating Dock angepinnt / `/usr/bin/aether-agent-app`):** Ruhige, Codex-inspirierte Monochrom-Workbench (`/?mode=app`) mit Multi-Session-Threads, aufklappbaren Inline-Tool-Step-Karten, Subagents/Background-Workern, MCP-Server-Manager (`stdio`/`http`/`sse`), Markdown-Skills, dauerhaftem Memory-Store, Audit-Log & Löschschutz, Hardware-/GPU-Cockpit (RTD3, `llama-server` On-Demand) und optionalem rechtem Inspektor-Drawer.
+
+
+### Phase 4 – Aether Files (Ultraschneller Rust + Tauri v2 Dateimanager)
+| Komponente | Details |
+| :--- | :--- |
+| **Rust-Core** (`aether-files/core/`) | Reiner `std`-Rust-Dateisystem-Engine & lokaler HTTP-Server (`127.0.0.1:11437`, 0 externe Crates, ~567 KB Release-Binary): blitzschnelles Listing mit Ordner-zuerst-Sortierung, rekursive Fuzzy-Suche, Ordner erstellen, Umbenennen, Kopieren, Verschieben, Papierkorb (`~/.local/share/Trash`), Löschschutz (`confirm: true`), Text-/Code-/Bild-Schnellvorschau & Laufwerks-Speicheranzeige |
+| **Monochrom-UI & Tauri v2** (`aether-files/ui/`) | Flach-mattes Monochrom-Design (`#0A0A0B` bis `#F4F4F5`), Favoriten- & Laufwerks-Sidebar, Tabs, Breadcrumbs, `Strg+K`-Fuzzy-Suche, Listen-/Raster-Ansicht, aufklappbare Schnellvorschau und dezente Übergabe an Aether Agent |
+| **KDE-Integration** | `/usr/bin/aether-files`, `aether-files.desktop` (`MimeType=inode/directory;` als Standard-Dateimanager via `xdg-mime`), eigenes monochromes SVG-Icon `aether-files.svg` und fest im Floating Dock neben Brave & Aether Agent angepinnt |
 
 ## Schnellstart: Agent-Daemon & UI lokal testen
 

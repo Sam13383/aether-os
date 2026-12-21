@@ -12,3 +12,5 @@ __pycache__/
 .venv/
 aether-agent/ui/src-tauri/target/
 node_modules/
+aether-files/core/target/
+aether-files/ui/src-tauri/target/

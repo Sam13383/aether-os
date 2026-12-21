@@ -1,3 +1,7 @@
+# Hinweis für native Rust/Tauri-Binaries:
+# Optional kann vor dem BlueBuild-Job ein ubuntu-latest-Job 'build-rust-apps' ergänzt werden,
+# der aether-files/core (aether-files-server) sowie aether-agent/ui/src-tauri und
+# aether-files/ui/src-tauri kompiliert und nach files/system/usr/local/bin/ legt.
 name: Build Aether OS Image
 
 on:

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Files</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="files-shell">
+    <!-- Linke Sidebar (~210px) -->
+    <aside class="sidebar" aria-label="Orte & Laufwerke">
+      <div class="win-dots" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="app-tag">FILES</span>
+      </div>
+
+      <div class="sb-label">Favoriten</div>
+      <ul id="favList" class="sb-list"></ul>
+
+      <div class="sb-label" style="margin-top: 14px;">Laufwerke</div>
+      <div id="driveList" class="drive-list"></div>
+    </aside>
+
+    <!-- Hauptbereich -->
+    <div class="main-area">
+      <!-- Tabs-Leiste -->
+      <div class="tabs-bar">
+        <div id="tabsRow" class="tabs-row"></div>
+        <button id="newTabBtn" class="ghost-btn" type="button" title="Neuer Tab">+</button>
+      </div>
+
+      <!-- Top-Toolbar -->
+      <header class="toolbar">
+        <div class="nav-btns">
+          <button id="backBtn" class="icon-btn" type="button" title="Zurück">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="10,3 5,8 10,13"/></svg>
+          </button>
+          <button id="fwdBtn" class="icon-btn" type="button" title="Vorwärts">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6,3 11,8 6,13"/></svg>
+          </button>
+          <button id="upBtn" class="icon-btn" type="button" title="Übergeordneter Ordner">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,10 8,5 13,10"/></svg>
+          </button>
+        </div>
+
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Pfad"></nav>
+
+        <div class="tool-right">
+          <div class="search-wrap">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/></svg>
+            <input id="searchInput" class="search-input" type="text" placeholder="Suchen (Strg+K)…" />
+          </div>
+          <select id="sortSelect" class="select-btn" title="Sortierung">
+            <option value="name">Name</option>
+            <option value="size">Größe</option>
+            <option value="date">Geändert</option>
+            <option value="type">Typ</option>
+          </select>
+          <button id="viewToggleBtn" class="icon-btn" type="button" title="Ansicht: Liste / Raster">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+              <rect x="2" y="2.5" width="4.5" height="4.5" rx="0.8"/><rect x="9.5" y="2.5" width="4.5" height="4.5" rx="0.8"/>
+              <rect x="2" y="9.5" width="4.5" height="4.5" rx="0.8"/><rect x="9.5" y="9.5" width="4.5" height="4.5" rx="0.8"/>
+            </svg>
+          </button>
+          <button id="mkdirBtn" class="pill-btn" type="button">+ Ordner</button>
+          <button id="previewToggleBtn" class="pill-btn active" type="button">Vorschau</button>
+        </div>
+      </header>
+
+      <!-- Dateiliste + Quick-Preview -->
+      <div class="content-split">
+        <main class="list-pane">
+          <div id="listHeader" class="list-header">
+            <span class="col-name">Name</span>
+            <span class="col-size">Größe</span>
+            <span class="col-date">Geändert</span>
+            <span class="col-type">Typ</span>
+          </div>
+          <div id="fileList" class="file-list" tabindex="0"></div>
+        </main>
+
+        <!-- Rechte Schnellvorschau -->
+        <aside id="previewPane" class="preview-pane" aria-label="Schnellvorschau">
+          <div id="previewEmpty" class="preview-empty">Datei auswählen für Vorschau &amp; Metadaten.</div>
+          <div id="previewContent" class="preview-content hidden">
+            <div class="pv-head">
+              <div id="pvName" class="pv-name"></div>
+              <div id="pvMeta" class="pv-meta"></div>
+            </div>
+            <div id="pvBody" class="pv-body"></div>
+            <div class="pv-actions">
+              <button id="pvCopyPath" class="pill-btn" type="button">Pfad kopieren</button>
+              <button id="pvRename" class="pill-btn" type="button">Umbenennen</button>
+              <button id="pvTrash" class="pill-btn" type="button">Papierkorb</button>
+              <button id="pvAgent" class="pill-btn" type="button" title="Pfad an Aether Agent übergeben">An Aether senden</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Statusleiste -->
+      <footer class="statusbar">
+        <span id="statusCount">0 Objekte</span>
+        <span class="sb-sep">·</span>
+        <span id="statusSize">0 B</span>
+        <span class="sb-sep">·</span>
+        <span id="statusSpeed">0,0 ms Rust-Scan</span>
+        <span class="spacer"></span>
+        <label class="hidden-toggle"><input id="hiddenChk" type="checkbox" /> Versteckte</label>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Minimaler Modal-Dialog für Ordner/Umbenennen/Löschbestätigung -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <form id="modalForm" class="modal-card">
+      <div id="modalTitle" class="modal-title"></div>
+      <input id="modalInput" class="modal-input" type="text" />
+      <div class="modal-actions">
+        <button id="modalCancel" class="pill-btn" type="button">Abbrechen</button>
+        <button id="modalSubmit" class="pill-btn primary-btn" type="submit">OK</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

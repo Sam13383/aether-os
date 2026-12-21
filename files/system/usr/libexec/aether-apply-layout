@@ -87,10 +87,10 @@ if [[ -n "$QDBUS_BIN" ]]; then
       var tasks = dock.addWidget("org.kde.plasma.icontasks");
       tasks.currentConfigGroup = ["General"];
       tasks.writeConfig("launchers", [
-        "applications:aether-agent.desktop",
+        "applications:aether-files.desktop",
         "applications:com.brave.Browser.desktop",
-        "applications:org.kde.dolphin.desktop",
-        "applications:org.kde.konsole.desktop",
+        "applications:aether-agent.desktop",
+        "applications:steam.desktop",
         "applications:systemsettings.desktop"
       ]);
       tasks.writeConfig("indicateAudioStreams", true);
@@ -115,6 +115,10 @@ fi
 # KWin-Konfiguration sanft neu laden
 if [[ -n "$QDBUS_BIN" ]]; then
   "$QDBUS_BIN" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+fi
+
+if command -v xdg-mime >/dev/null 2>&1; then
+  xdg-mime default aether-files.desktop inode/directory || true
 fi
 
 date -Iseconds > "$MARKER_FILE"

@@ -1,0 +1,10 @@
+[package]
+name = "aether-files-server"
+version = "0.1.0"
+edition = "2021"
+description = "Aether Files – Ultra-fast pure-Rust filesystem backend & HTTP server"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

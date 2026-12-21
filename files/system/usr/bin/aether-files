@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Aether OS – Startet Aether Files (Rust-Server + Tauri-UI oder Brave-App-Fallback)
+set -euo pipefail
+
+FILES_URL="http://127.0.0.1:11437/"
+
+if ! curl -sf "${FILES_URL}api/health" >/dev/null 2>&1; then
+  if command -v aether-files-server >/dev/null 2>&1; then
+    nohup aether-files-server >/dev/null 2>&1 &
+    for _ in $(seq 1 20); do
+      curl -sf "${FILES_URL}api/health" >/dev/null 2>&1 && break
+      sleep 0.1
+    done
+  fi
+fi
+
+if command -v aether-files-ui >/dev/null 2>&1; then
+  exec aether-files-ui "$@"
+fi
+
+if command -v flatpak >/dev/null 2>&1 && flatpak info com.brave.Browser >/dev/null 2>&1; then
+  exec flatpak run com.brave.Browser --app="$FILES_URL" --window-size=1220,760 --class=aether-files
+elif command -v brave-browser >/dev/null 2>&1; then
+  exec brave-browser --app="$FILES_URL" --window-size=1220,760 --class=aether-files
+else
+  exec xdg-open "$FILES_URL"
+fi
