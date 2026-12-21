@@ -1,0 +1,11 @@
+[project]
+name = "aether-agent-daemon"
+version = "0.1.0"
+description = "Aether OS Autonomous System-Agent Daemon"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9.0",
+]
+
+[project.scripts]
+aether-agent-daemon = "server:main"

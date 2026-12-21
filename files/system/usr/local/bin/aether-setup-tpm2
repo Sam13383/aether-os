@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# Aether OS – Sicherer LUKS2 TPM2 + PIN & Recovery-Key Assistent (Dual-Boot Razer Blade)
+set -euo pipefail
+
+if [[ "${EUID:-$(id -u)}" -ne 0 ]]; then
+  echo "Dieses Skript benötigt Root-Rechte. Starte erneut mit sudo ..."
+  exec sudo "$0" "$@"
+fi
+
+if ! command -v systemd-cryptenroll >/dev/null 2>&1; then
+  echo "Fehler: systemd-cryptenroll wurde nicht gefunden." >&2
+  exit 1
+fi
+
+echo "================================================================"
+echo "  Aether OS – LUKS2 Verschlüsselung: TPM2 + PIN & Recovery-Key"
+echo "================================================================"
+echo ""
+
+# Prüfe TPM2-Verfügbarkeit
+if [[ ! -e /dev/tpmrm0 && ! -e /dev/tpm0 ]]; then
+  echo "Warnung: Kein TPM2-Gerät (/dev/tpmrm0) gefunden."
+  echo "Hinweis: In einer VM ohne vTPM ist TPM2 nicht aktiv. Auf dem Razer Blade 15"
+  echo "muss im UEFI/BIOS 'Intel PTT / TPM 2.0' aktiviert sein."
+  exit 1
+fi
+
+# LUKS2-Partitionen automatisch finden
+mapfile -t LUKS_DEVS < <(lsblk -rnpo NAME,FSTYPE | awk '$2 == "crypto_LUKS" { print $1 }')
+
+if [[ "${#LUKS_DEVS[@]}" -eq 0 ]]; then
+  echo "Keine LUKS2-Partition gefunden. Bitte prüfe deine Festplatten mit 'lsblk -f'." >&2
+  exit 1
+fi
+
+TARGET_DEV=""
+if [[ "${#LUKS_DEVS[@]}" -eq 1 ]]; then
+  TARGET_DEV="${LUKS_DEVS[0]}"
+  echo "Gefundene LUKS2-Partition: $TARGET_DEV"
+else
+  echo "Mehrere LUKS2-Partitionen gefunden:"
+  for i in "${!LUKS_DEVS[@]}"; do
+    printf "  [%d] %s
+" "$((i + 1))" "${LUKS_DEVS[$i]}"
+  done
+  read -rp "Welche Partition soll eingerichtet werden? [1-${#LUKS_DEVS[@]}]: " CHOICE
+  if ! [[ "$CHOICE" =~ ^[0-9]+$ ]] || (( CHOICE < 1 || CHOICE > ${#LUKS_DEVS[@]} )); then
+    echo "Ungültige Auswahl – Abbruch." >&2
+    exit 1
+  fi
+  TARGET_DEV="${LUKS_DEVS[$((CHOICE - 1))]}"
+fi
+
+echo ""
+echo "Ausgewähltes Gerät: $TARGET_DEV"
+echo "Schritte:"
+echo "  1. Recovery-Key erzeugen (bitte sicher offline notieren oder in Bitwarden/KeePassXC sichern!)"
+echo "  2. TPM2-Unlock mit kurzer PIN einrichten (PCR 7 für Secure Boot)"
+echo ""
+read -rp "Fortfahren? [j/N]: " CONFIRM
+if [[ ! "$CONFIRM" =~ ^[jJyY]$ ]]; then
+  echo "Abgebrochen – es wurden keine Änderungen vorgenommen."
+  exit 0
+fi
+
+echo ""
+echo "[1/2] Erzeuge LUKS2 Recovery-Key für $TARGET_DEV ..."
+echo "Du wirst zunächst nach deinem bestehenden LUKS-Passwort gefragt."
+systemd-cryptenroll --recovery-key "$TARGET_DEV"
+
+echo ""
+echo "WICHTIG: Notiere dir den oben angezeigten Recovery-Key jetzt sicher!"
+read -rp "Hast du den Recovery-Key sicher gespeichert? Weiter mit Enter ..." _
+
+echo ""
+echo "[2/2] Richte TPM2 + PIN ein (PCR 7 – kompatibel mit Dual-Boot & Secure Boot) ..."
+systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes "$TARGET_DEV"
+
+echo ""
+echo "Fertig! Beim nächsten Start entsperrst du Aether OS bequem mit deiner kurzen PIN."
+echo "Tipp: Falls ein UEFI/BIOS-Update PCR 7 verändert, kannst du jederzeit mit deinem"
+echo "Recovery-Key oder ursprünglichen LUKS-Passwort booten und dieses Skript erneut ausführen."

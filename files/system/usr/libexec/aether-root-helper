@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Aether OS – Auditierter Root-Helper für privilegierte System-Agenten-Aufrufe via pkexec
+set -euo pipefail
+
+if [[ $# -lt 1 ]]; then
+  echo "Usage: aether-root-helper <command> [args...]" >&2
+  exit 2
+fi
+
+logger -t aether-root-helper "uid=${PKEXEC_UID:-unknown} cmd=$*" || true
+exec "$@"

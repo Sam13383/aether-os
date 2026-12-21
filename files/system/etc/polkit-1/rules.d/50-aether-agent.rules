@@ -1,0 +1,11 @@
+// Aether OS – Erlaubt Mitgliedern der Gruppe 'wheel' den Aufruf des Aether Root-Helpers
+// ohne ständige Passwort-Dialoge für autonome System-Agenten-Aktionen.
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.freedesktop.policykit.exec" &&
+        action.lookup("program") === "/usr/libexec/aether-root-helper" &&
+        subject.isInGroup("wheel") &&
+        subject.local &&
+        subject.active) {
+        return polkit.Result.YES;
+    }
+});

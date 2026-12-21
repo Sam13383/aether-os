@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+# Aether OS – Einmaliges Plasma-6-Layout-Setup (Monochrom, flach & matt, Top-Bar + Floating Dock)
+set -euo pipefail
+
+MARKER_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/aether-os"
+MARKER_FILE="$MARKER_DIR/.layout-applied"
+mkdir -p "$MARKER_DIR"
+
+if [[ -f "$MARKER_FILE" ]]; then
+  exit 0
+fi
+
+log() {
+  printf '[aether-layout] %s
+' "$*" >&2
+}
+
+# Farbschema & flach-mattes Theme anwenden
+if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
+  plasma-apply-colorscheme AetherMonochrome || true
+fi
+
+if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [[ -f /usr/share/wallpapers/AetherMatte/contents/images/3840x2160.svg ]]; then
+  plasma-apply-wallpaperimage /usr/share/wallpapers/AetherMatte/contents/images/3840x2160.svg || true
+fi
+
+# Meta+Space Shortcut für Aether Agent Overlay registrieren
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+  kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent.desktop" --key "_k_friendly_name" "Aether Agent" || true
+  kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent.desktop" --key "_launch" "Meta+Space,Meta+Space,Aether Agent öffnen" || true
+fi
+
+# Prüfen, ob PlasmaShell im aktuellen Session-Bus läuft (graceful fallback für VMs/Headless)
+QDBUS_BIN=""
+if command -v qdbus6 >/dev/null 2>&1; then
+  QDBUS_BIN="qdbus6"
+elif command -v qdbus-qt6 >/dev/null 2>&1; then
+  QDBUS_BIN="qdbus-qt6"
+fi
+
+if [[ -n "$QDBUS_BIN" ]]; then
+  for _ in $(seq 1 15); do
+    if "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell >/dev/null 2>&1; then
+      break
+    fi
+    sleep 1
+  done
+
+  if "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell >/dev/null 2>&1; then
+    PLASMA_SCRIPT='
+      // Bestehende Standard-Panels entfernen
+      var existing = panels();
+      for (var i = 0; i < existing.length; i++) {
+        existing[i].remove();
+      }
+
+      // 1. Dauerhaft sichtbare kompakte Top-Bar (~26px)
+      var topBar = new Panel("org.kde.panel");
+      topBar.location = "top";
+      topBar.height = 26;
+      topBar.floating = false;
+      topBar.hiding = "none";
+
+      var kickoff = topBar.addWidget("org.kde.plasma.kickoff");
+      kickoff.currentConfigGroup = ["General"];
+      kickoff.writeConfig("icon", "start-here-symbolic");
+
+      topBar.addWidget("org.kde.plasma.panelspacer");
+
+      var clock = topBar.addWidget("org.kde.plasma.digitalclock");
+      clock.currentConfigGroup = ["Appearance"];
+      clock.writeConfig("showDate", true);
+      clock.writeConfig("dateDisplayFormat", "BesideTime");
+      clock.writeConfig("use24hFormat", 2);
+
+      topBar.addWidget("org.kde.plasma.panelspacer");
+      topBar.addWidget("org.kde.plasma.systemtray");
+
+      // 2. Dauerhaft sichtbares kompaktes Floating-Dock (ohne Textlabels)
+      var dock = new Panel("org.kde.panel");
+      dock.location = "bottom";
+      dock.height = 46;
+      dock.floating = true;
+      dock.hiding = "none";
+      dock.lengthMode = "fit";
+
+      var tasks = dock.addWidget("org.kde.plasma.icontasks");
+      tasks.currentConfigGroup = ["General"];
+      tasks.writeConfig("launchers", [
+        "applications:aether-agent.desktop",
+        "applications:com.brave.Browser.desktop",
+        "applications:org.kde.dolphin.desktop",
+        "applications:org.kde.konsole.desktop",
+        "applications:systemsettings.desktop"
+      ]);
+      tasks.writeConfig("indicateAudioStreams", true);
+      tasks.writeConfig("maxStripes", 1);
+
+      // Matte #0A0A0B Hintergrundfarbe für alle Desktops als Fallback
+      var allDesktops = desktops();
+      for (var d = 0; d < allDesktops.length; d++) {
+        var desk = allDesktops[d];
+        desk.wallpaperPlugin = "org.kde.image";
+        desk.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
+        desk.writeConfig("Image", "file:///usr/share/wallpapers/AetherMatte/contents/images/3840x2160.svg");
+        desk.writeConfig("Color", "10,10,11");
+      }
+    '
+    "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$PLASMA_SCRIPT" || log "Plasma-Skript konnte nicht vollständig angewendet werden (wird übersprungen)."
+  else
+    log "org.kde.plasmashell nicht erreichbar – Layout-Skript übersprungen."
+  fi
+fi
+
+# KWin-Konfiguration sanft neu laden
+if [[ -n "$QDBUS_BIN" ]]; then
+  "$QDBUS_BIN" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+fi
+
+date -Iseconds > "$MARKER_FILE"
+log "Aether OS Layout initialisiert."

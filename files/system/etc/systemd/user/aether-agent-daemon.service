@@ -1,0 +1,16 @@
+[Unit]
+Description=Aether OS System-Agent Daemon (HTTP/WebSocket 127.0.0.1:11436)
+After=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/lib/aether-agent/daemon
+ExecStart=/usr/bin/python3 /usr/lib/aether-agent/daemon/server.py
+Environment=AETHER_AGENT_HOST=127.0.0.1
+Environment=AETHER_AGENT_PORT=11436
+Environment=AETHER_FRONTEND_DIR=/usr/lib/aether-agent/frontend
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

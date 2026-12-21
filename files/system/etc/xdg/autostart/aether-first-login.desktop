@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Aether OS Layout Initializer
+Comment=Applies Aether OS monochrome Plasma 6 layout once on first login
+Exec=/usr/libexec/aether-apply-layout
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

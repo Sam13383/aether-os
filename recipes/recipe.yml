@@ -9,13 +9,14 @@ base-image: ghcr.io/ublue-os/bazzite-nvidia-open
 image-version: stable
 
 modules:
-  # 1. System-Konfigurationen, Policies, udev-Regeln und On-Demand-Systemd-Units kopieren
+  # 1. System-Konfigurationen, KDE-Monochrom-Defaults, Polkit/udev-Regeln,
+  #    On-Demand-Systemd-Units sowie Aether System-Agent Daemon & UI-Frontend kopieren
   - type: files
     files:
       - source: system
         destination: /
 
-  # 2. Zusätzliche Systempakete für Wayland-Automation, Clipboard und D-Bus-Integration
+  # 2. Zusätzliche Systempakete für Wayland-Automation, Clipboard, Helligkeit, D-Bus & Agent-Daemon
   # Hinweis zu OpenRazer: Bazzite bringt den kmod-openrazer-Kerneltreiber bereits im Basis-Image mit.
   # openrazer-meta (DKMS) darf auf Fedora Atomic / Bazzite NICHT per dnf gelayert werden (%posttrans-Fehler).
   # Stattdessen ist Polychromatic unten als Flatpak enthalten; der Userspace-Daemon wird nach dem ersten Boot
@@ -25,7 +26,9 @@ modules:
       packages:
         - ydotool
         - wl-clipboard
+        - brightnessctl
         - python3-dbus
+        - python3-aiohttp
 
   # 3. Standard-Flatpaks (System-Scope; Steam ist bereits in Bazzite vorinstalliert)
   - type: default-flatpaks
@@ -48,6 +51,9 @@ modules:
       enabled:
         - llama-server.socket
         - ydotool.service
+    user:
+      enabled:
+        - aether-agent-daemon.service
 
   # 5. Cosign-Signierung für verifizierte OCI-Images einrichten
   - type: signing

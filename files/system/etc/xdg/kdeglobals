@@ -1,0 +1,23 @@
+[General]
+ColorScheme=AetherMonochrome
+Name=Aether Monochrome
+AccentColor=244,244,245
+accentColorFromWallpaper=false
+font=Inter,9,-1,5,400,0,0,0,0,0
+fixed=JetBrains Mono,9,-1,5,400,0,0,0,0,0
+menuFont=Inter,9,-1,5,400,0,0,0,0,0
+smallestReadableFont=Inter,8,-1,5,400,0,0,0,0,0
+toolBarFont=Inter,9,-1,5,400,0,0,0,0,0
+
+[KDE]
+AnimationDurationFactor=0.25
+LookAndFeelPackage=org.kde.breezedark.desktop
+ShowDeleteCommand=false
+SingleClick=false
+widgetStyle=Breeze
+
+[Icons]
+Theme=breeze-dark
+
+[WM]
+activeFont=Inter,9,-1,5,500,0,0,0,0,0

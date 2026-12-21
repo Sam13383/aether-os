@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Aether Agent
+Comment=Autonomer System-AI-Agent für Aether OS
+Exec=/usr/local/bin/aether-agent-toggle
+Icon=utilities-terminal
+Terminal=false
+Categories=System;Utility;
+StartupNotify=false

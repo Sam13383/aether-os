@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Agent</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Kompakte Overlay-Leiste -->
+    <main class="overlay-card" aria-label="Aether System-Agent">
+      <div class="overlay-top" data-tauri-drag-region>
+        <div class="brand">
+          <span id="statusDot" class="status-dot" title="Verbunden"></span>
+          <span class="brand-name">AETHER</span>
+          <span class="brand-sep">/</span>
+          <span id="stateLabel" class="state-label">Bereit</span>
+        </div>
+
+        <div class="overlay-controls">
+          <button id="modeToggle" class="pill-btn" type="button" title="Zwischen lokalem llama.cpp (RTX 3070) und Cloud-API wechseln">
+            <span id="modeLabel">Lokal · RTX 3070</span>
+          </button>
+          <button id="stopBtn" class="pill-btn stop-btn hidden" type="button" title="Aktiven Agenten-Lauf sofort abbrechen">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1"/></svg>
+            <span>Stopp</span>
+          </button>
+          <button id="drawerToggle" class="icon-btn" type="button" title="Side-Drawer öffnen/schließen" aria-expanded="false">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+              <rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/>
+              <line x1="10" y1="2.5" x2="10" y2="13.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <form id="promptForm" class="prompt-row" autocomplete="off">
+        <button id="micBtn" class="icon-btn mic-btn" type="button" title="Push-to-Talk (lokales Whisper)">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="5.75" y="1.75" width="4.5" height="7.5" rx="2.25"/>
+            <path d="M3.5 7.5a4.5 4.5 0 0 0 9 0"/>
+            <line x1="8" y1="12" x2="8" y2="14.25"/>
+            <line x1="5.75" y1="14.25" x2="10.25" y2="14.25"/>
+          </svg>
+        </button>
+
+        <input
+          id="promptInput"
+          class="prompt-input"
+          type="text"
+          placeholder="Frag Aether oder steuere dein System..."
+          autofocus
+        />
+
+        <button id="sendBtn" class="send-btn" type="submit" title="Ausführen (Enter)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+            <line x1="3" y1="8" x2="13" y2="8"/>
+            <polyline points="8.5,3.5 13,8 8.5,12.5"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Live-Kontext-Mikrozeile -->
+      <div class="context-strip">
+        <span class="ctx-item">
+          <span class="ctx-key">Fenster</span>
+          <span id="ctxWindow" class="ctx-val">—</span>
+        </span>
+        <span class="ctx-divider">·</span>
+        <span class="ctx-item">
+          <span class="ctx-key">Ablage</span>
+          <span id="ctxClipboard" class="ctx-val">leer</span>
+        </span>
+        <span class="ctx-spacer"></span>
+        <span class="ctx-hint">Meta+Space</span>
+      </div>
+
+      <!-- Inline-Bestätigungsleiste NUR bei unwiderruflichem Löschen -->
+      <div id="confirmBar" class="confirm-bar hidden" role="alertdialog" aria-live="assertive">
+        <div class="confirm-info">
+          <span class="confirm-tag">LÖSCHSCHUTZ</span>
+          <span id="confirmReason" class="confirm-text"></span>
+        </div>
+        <div class="confirm-actions">
+          <button id="confirmDeny" class="pill-btn" type="button">Abbrechen</button>
+          <button id="confirmApprove" class="pill-btn primary-btn" type="button">Unwiderruflich löschen</button>
+        </div>
+      </div>
+
+      <!-- Live-Schritt-Anzeige -->
+      <section id="stepsPanel" class="steps-panel hidden" aria-live="polite">
+        <ul id="stepsList" class="steps-list"></ul>
+        <div id="liveAnswer" class="live-answer hidden"></div>
+      </section>
+    </main>
+
+    <!-- Erweiterbarer Side-Drawer -->
+    <aside id="drawer" class="drawer hidden" aria-label="Aether Side-Drawer">
+      <nav class="drawer-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="chat" role="tab" aria-selected="true">Chat</button>
+        <button class="tab-btn" data-tab="routines" role="tab" aria-selected="false">Routinen</button>
+        <button class="tab-btn" data-tab="context" role="tab" aria-selected="false">Kontext</button>
+        <button class="tab-btn" data-tab="settings" role="tab" aria-selected="false">Einstellungen</button>
+      </nav>
+
+      <!-- Tab: Chat -->
+      <section id="tab-chat" class="tab-pane active">
+        <div id="chatHistory" class="chat-history">
+          <div class="empty-state">Noch keine Nachrichten. Starte oben einen Befehl – Aether zeigt jeden Schritt live an.</div>
+        </div>
+      </section>
+
+      <!-- Tab: Routinen -->
+      <section id="tab-routines" class="tab-pane">
+        <div class="pane-header">
+          <span class="pane-title">Hintergrund-Routinen</span>
+          <button id="newRoutineToggle" class="pill-btn" type="button">+ Neu</button>
+        </div>
+
+        <form id="newRoutineForm" class="sub-card hidden">
+          <label class="field">
+            <span>Name</span>
+            <input id="rtName" type="text" placeholder="z. B. Downloads sortieren" required />
+          </label>
+          <label class="field">
+            <span>Aufgabe (Prompt)</span>
+            <textarea id="rtPrompt" rows="2" placeholder="Was soll Aether automatisch ausführen?" required></textarea>
+          </label>
+          <label class="field">
+            <span>Intervall (Minuten)</span>
+            <input id="rtInterval" type="number" min="1" value="60" required />
+          </label>
+          <div class="row-end">
+            <button id="cancelRoutineBtn" class="pill-btn" type="button">Abbrechen</button>
+            <button class="pill-btn primary-btn" type="submit">Speichern</button>
+          </div>
+        </form>
+
+        <ul id="routinesList" class="routines-list"></ul>
+      </section>
+
+      <!-- Tab: Kontext -->
+      <section id="tab-context" class="tab-pane">
+        <div class="pane-header">
+          <span class="pane-title">Live-Kontext</span>
+          <button id="visionBtn" class="pill-btn" type="button">Screen-Vision aufnehmen</button>
+        </div>
+        <div class="sub-card">
+          <div class="kv-row">
+            <span class="kv-key">Aktives Fenster</span>
+            <span id="ctxWindowFull" class="kv-val">—</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Zwischenablage</span>
+            <span id="ctxClipboardFull" class="kv-val">leer</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Screen-Vision</span>
+            <span class="kv-val">Nur auf Abruf (0 GPU-Last im Leerlauf)</span>
+          </div>
+        </div>
+        <div id="visionPreview" class="vision-preview hidden"></div>
+      </section>
+
+      <!-- Tab: Einstellungen -->
+      <section id="tab-settings" class="tab-pane">
+        <div class="pane-header">
+          <span class="pane-title">Einstellungen</span>
+          <span id="settingsSaved" class="saved-badge hidden">Gespeichert</span>
+        </div>
+        <form id="settingsForm" class="settings-form">
+          <label class="field">
+            <span>Standard-Modus</span>
+            <select id="cfgMode">
+              <option value="local">Lokal · RTX 3070 (llama.cpp On-Demand)</option>
+              <option value="cloud">Cloud · OpenAI-kompatible API</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Lokale llama.cpp URL</span>
+            <input id="cfgLocalUrl" type="text" placeholder="http://127.0.0.1:11435/v1" />
+          </label>
+          <label class="field">
+            <span>Lokales Modell</span>
+            <input id="cfgLocalModel" type="text" placeholder="local-model" />
+          </label>
+          <hr class="hairline" />
+          <label class="field">
+            <span>Cloud Base-URL (OpenAI-kompatibel)</span>
+            <input id="cfgCloudUrl" type="text" placeholder="https://api.openai.com/v1" />
+          </label>
+          <label class="field">
+            <span>Cloud API-Key</span>
+            <input id="cfgCloudKey" type="password" placeholder="sk-..." autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Cloud Modell</span>
+            <input id="cfgCloudModel" type="text" placeholder="gpt-4o-mini" />
+          </label>
+          <hr class="hairline" />
+          <label class="field">
+            <span>Autonomie-Stufe</span>
+            <select id="cfgAutonomy">
+              <option value="autonomous_confirm_delete">Voll autonom (nur bei unwiderruflichem Löschen fragen)</option>
+            </select>
+          </label>
+          <div class="row-end">
+            <button class="pill-btn primary-btn" type="submit">Einstellungen speichern</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

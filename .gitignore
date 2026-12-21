@@ -5,3 +5,10 @@
 *.zip
 cosign.key
 .DS_Store
+
+# Python & Rust/Tauri build caches
+__pycache__/
+*.pyc
+.venv/
+aether-agent/ui/src-tauri/target/
+node_modules/

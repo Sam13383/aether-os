@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Aether OS – Startet oder fokussiert die Aether Agent UI (natives Tauri-Binary oder Brave-App-Fallback)
+set -euo pipefail
+
+AGENT_URL="http://127.0.0.1:11436/"
+
+if [[ "${1:-}" == "--autostart" ]]; then
+  if command -v aether-agent-ui >/dev/null 2>&1; then
+    exec aether-agent-ui
+  fi
+  exit 0
+fi
+
+if command -v aether-agent-ui >/dev/null 2>&1; then
+  exec aether-agent-ui
+fi
+
+# Fallback bis das Tauri-Binary im Image gebaut ist: kompaktes Brave-App-Fenster auf den laufenden Daemon
+if command -v flatpak >/dev/null 2>&1 && flatpak info com.brave.Browser >/dev/null 2>&1; then
+  exec flatpak run com.brave.Browser --app="$AGENT_URL" --window-size=800,620
+elif command -v brave-browser >/dev/null 2>&1; then
+  exec brave-browser --app="$AGENT_URL" --window-size=800,620
+else
+  exec xdg-open "$AGENT_URL"
+fi
