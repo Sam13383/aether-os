@@ -1,0 +1,24 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Aether OS"
+      }
+    ],
+    "Description": "macOS-inspired Liquid Glass translucent Plasma theme for Aether OS",
+    "Id": "AetherGlass",
+    "License": "MIT",
+    "Name": "Aether Liquid Glass",
+    "Version": "2.0"
+  },
+  "FallbackTheme": "breeze-dark",
+  "ContrastEffect": {
+    "enabled": true,
+    "contrast": 0.22,
+    "intensity": 0.48,
+    "saturation": 1.55
+  },
+  "AdaptiveTransparency": {
+    "enabled": true
+  }
+}

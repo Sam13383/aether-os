@@ -1,4 +1,4 @@
-/* Aether Files – Reines Monochrom, flach & matt, 1px Hairlines, ZERO Blur/Bunt */
+/* Aether Files – macOS-inspired Liquid Glass, Specular Highlights & Smooth Animations */
 :root {
   --base: #0A0A0B;
   --surface: #121214;
@@ -305,3 +305,126 @@ html, body {
 }
 .modal-input:focus { border-color: var(--ink); }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+
+/* ==========================================================================
+   Aether Files – macOS Liquid Glass Theme & Smooth Micro-Animations
+   ========================================================================== */
+:root {
+  --base: #07080C;
+  --surface: rgba(18, 20, 27, 0.64);
+  --elevated: rgba(28, 31, 41, 0.68);
+  --border: rgba(255, 255, 255, 0.10);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes glassPop {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+html, body {
+  background:
+    radial-gradient(ellipse 75% 55% at 12% 12%, rgba(120, 138, 175, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 88%, rgba(92, 110, 148, 0.11), transparent 60%),
+    #07080C;
+}
+
+.files-shell {
+  background: transparent;
+}
+
+.sidebar {
+  background: rgba(14, 16, 22, 0.62);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border-right: 1px solid var(--border);
+  box-shadow: var(--specular);
+}
+
+.tabs-bar,
+.toolbar,
+.statusbar {
+  background: rgba(18, 20, 27, 0.54);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-color: var(--border);
+}
+
+.preview-pane {
+  background: rgba(15, 17, 24, 0.58);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-left: 1px solid var(--border);
+}
+
+.sb-item,
+.tab-chip,
+.drive-card,
+.grid-card,
+.file-row,
+.tool-btn,
+.crumb-btn {
+  transition: transform 180ms var(--spring), background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 180ms ease;
+}
+
+.sb-item { border-radius: 9px; }
+.sb-item:hover { background: rgba(255, 255, 255, 0.06); }
+.sb-item.active {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: var(--specular);
+}
+
+.drive-card,
+.grid-card {
+  background: rgba(24, 27, 36, 0.58);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--specular);
+}
+
+.drive-card:hover,
+.grid-card:hover {
+  background: rgba(34, 38, 50, 0.68);
+  border-color: rgba(255, 255, 255, 0.20);
+  transform: translateY(-1px);
+}
+
+.grid-card.selected,
+.file-row.selected {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: var(--specular);
+}
+
+.tab-chip { border-radius: 9px; }
+.tab-chip.active {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: var(--specular);
+}
+
+.modal-backdrop {
+  background: rgba(5, 6, 10, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.modal-card {
+  background: rgba(20, 22, 30, 0.78);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: glassPop 220ms var(--spring) both;
+}
+
+.modal-input:focus {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}

@@ -4,9 +4,19 @@
       <stop offset="0%" stop-color="#1A1A1F"/>
       <stop offset="100%" stop-color="#101012"/>
     </linearGradient>
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
   </defs>
   <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)" stroke="#2C2C33" stroke-width="2.5"/>
-  <rect x="10" y="10" width="108" height="108" rx="26" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1.5"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="26.5" fill="url(#glassSheen)" stroke="url(#glassRim)" stroke-width="1.5"/>
   
   <line x1="36" y1="48" x2="92" y2="48" stroke="#A1A1AA" stroke-width="3.5" stroke-linecap="round"/>
   <circle cx="52" cy="48" r="6.5" fill="#F4F4F5"/>

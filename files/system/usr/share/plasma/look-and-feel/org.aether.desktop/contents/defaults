@@ -1,5 +1,6 @@
 [kdeglobals][KDE]
 widgetStyle=Breeze
+AnimationDurationFactor=0.85
 
 [kdeglobals][General]
 ColorScheme=AetherMonochrome
@@ -8,7 +9,7 @@ ColorScheme=AetherMonochrome
 Theme=AetherIcons
 
 [plasmarc][Theme]
-name=breeze-dark
+name=AetherGlass
 
 [Wallpaper]
 Image=AetherMatte

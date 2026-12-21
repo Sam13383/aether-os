@@ -2,13 +2,24 @@
 LatencyPolicy=Low
 WindowsBlockCompositing=true
 
+[Effect-blur]
+BlurStrength=10
+NoiseStrength=2
+
+[Effect-overview]
+BorderActivate=9
+
 [Plugins]
-blurEnabled=false
-contrastEnabled=false
-kwin4_effect_translucencyEnabled=false
-slideEnabled=false
+blurEnabled=true
+contrastEnabled=true
+fadeEnabled=true
+kwin4_effect_scaleEnabled=true
+kwin4_effect_translucencyEnabled=true
+magiclampEnabled=true
+overviewEnabled=true
+slideEnabled=true
+slidingpopupsEnabled=true
 wobblywindowsEnabled=false
-magiclampEnabled=false
 
 [org.kde.kdecoration2]
 BorderSize=Tiny

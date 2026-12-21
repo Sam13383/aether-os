@@ -1,4 +1,4 @@
-/* Aether OS – Reines Monochrom, flach & matt, 1px Hairlines, Codex-inspiriert, ZERO Blur/Bunt */
+/* Aether OS – macOS-inspired Liquid Glass, Specular Highlights & Smooth Animations */
 :root {
   --base: #0A0A0B;
   --surface: #121214;
@@ -583,3 +583,140 @@ body.mode-overlay { overflow: auto; }
 .step-row { display: flex; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
 .step-row.running { color: var(--ink); }
 .live-answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); white-space: pre-wrap; }
+
+
+/* ==========================================================================
+   Aether OS – macOS Liquid Glass Theme & Smooth Micro-Animations
+   ========================================================================== */
+:root {
+  --base: #07080C;
+  --surface: rgba(18, 20, 27, 0.64);
+  --elevated: rgba(28, 31, 41, 0.68);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.36);
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 14px;
+}
+
+@keyframes glassReveal {
+  from { opacity: 0; transform: translateY(6px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+html, body {
+  background:
+    radial-gradient(ellipse 80% 55% at 15% 10%, rgba(120, 138, 175, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 85%, rgba(96, 114, 152, 0.12), transparent 60%),
+    #07080C;
+}
+
+.harness-shell {
+  background: transparent;
+}
+
+.sidebar,
+.inspector {
+  background: rgba(14, 16, 22, 0.62);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border-color: var(--border);
+  box-shadow: var(--specular);
+}
+
+.topbar,
+.workspace-header,
+.inspector-head {
+  background: rgba(18, 20, 27, 0.50);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border-color: var(--border);
+}
+
+.composer-box,
+.card,
+.msg-card,
+.tool-card,
+.step-row,
+.overlay-card,
+.panel-card,
+.stat-card {
+  background: rgba(22, 24, 33, 0.62);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--specular), var(--glass-shadow);
+  animation: glassReveal 260ms var(--spring) both;
+  transition: transform 200ms var(--spring), border-color 180ms ease, background 180ms ease, box-shadow 200ms ease;
+}
+
+.overlay-card {
+  background: rgba(16, 18, 25, 0.76);
+  border-radius: 20px;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 24px 64px rgba(0, 0, 0, 0.62);
+}
+
+.composer-box:focus-within {
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: var(--specular), 0 0 0 3px rgba(255, 255, 255, 0.08), var(--glass-shadow);
+}
+
+.pill-btn,
+.ghost-btn,
+.icon-btn,
+.new-thread-btn,
+.nav-item,
+.thread-item {
+  border-radius: 10px;
+  transition: transform 180ms var(--spring), background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 180ms ease;
+}
+
+.pill-btn,
+.icon-btn,
+.new-thread-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.pill-btn:hover,
+.icon-btn:hover,
+.new-thread-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+.pill-btn:active,
+.icon-btn:active,
+.new-thread-btn:active,
+.primary-btn:active {
+  transform: scale(0.97);
+}
+
+.primary-btn {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E4E8F0 100%);
+  color: #090A0E;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.14);
+}
+.primary-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.22);
+}
+
+.nav-item:hover,
+.thread-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-item.active,
+.thread-item.active {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
