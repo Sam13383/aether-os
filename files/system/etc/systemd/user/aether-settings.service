@@ -1,0 +1,12 @@
+[Unit]
+Description=Aether OS Settings Hub Backend (127.0.0.1:11439)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/lib/aether-settings/server.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

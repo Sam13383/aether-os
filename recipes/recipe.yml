@@ -64,9 +64,12 @@ modules:
       enabled:
         - llama-server.socket
         - ydotool.service
+        - aether-sddm-fix.service
     user:
       enabled:
         - aether-agent-daemon.service
+        - aether-store.service
+        - aether-settings.service
 
   # 6. Initramfs neu bauen, damit die monochrome Aether-OS-Plymouth-Startup-Animation direkt beim Boot läuft
   - type: initramfs

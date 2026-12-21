@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# Aether OS v6 – Unified Light / Dark Matte Frosted Glass Theme Switcher
+set -euo pipefail
+
+CFG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+STATE_FILE="$CFG_HOME/aether-theme"
+mkdir -p "$CFG_HOME"
+
+current_theme() {
+  if [[ -f "$STATE_FILE" ]]; then
+    local val
+    val="$(tr -d '[:space:]' < "$STATE_FILE" 2>/dev/null || true)"
+    if [[ "$val" == "dark" || "$val" == "light" ]]; then
+      printf '%s\n' "$val"
+      return
+    fi
+  fi
+  printf 'light\n'
+}
+
+CMD="${1:-status}"
+if [[ "$CMD" == "status" ]]; then
+  current_theme
+  exit 0
+fi
+
+if [[ "$CMD" == "toggle" ]]; then
+  if [[ "$(current_theme)" == "dark" ]]; then
+    TARGET="light"
+  else
+    TARGET="dark"
+  fi
+elif [[ "$CMD" == "light" || "$CMD" == "dark" ]]; then
+  TARGET="$CMD"
+else
+  echo "Usage: aether-theme-switch [light|dark|toggle|status]" >&2
+  exit 2
+fi
+
+if [[ "$TARGET" == "dark" ]]; then
+  COLOR_SCHEME="AetherMatteDark"
+  PLASMA_THEME="AetherGlassDark"
+  AURORAE_THEME="__aurorae__svg__AetherTahoeDark"
+  WP_IMG="/usr/share/wallpapers/AetherMatteDark/contents/images/3840x2160.png"
+  WP_RGB="20,23,29"
+  GTK_DARK="1"
+  GTK_CSS="/usr/share/aether-themes/gtk-dark.css"
+  KONSOLE_PROF="AetherMatteDark.profile"
+  ACCENT="59,130,246"
+else
+  COLOR_SCHEME="AetherMatteLight"
+  PLASMA_THEME="AetherGlass"
+  AURORAE_THEME="__aurorae__svg__AetherTahoeLight"
+  WP_IMG="/usr/share/wallpapers/AetherMatte/contents/images/3840x2160.png"
+  WP_RGB="233,237,243"
+  GTK_DARK="0"
+  GTK_CSS="/usr/share/aether-themes/gtk-light.css"
+  KONSOLE_PROF="AetherMatteLight.profile"
+  ACCENT="37,99,235"
+fi
+
+printf '%s\n' "$TARGET" > "$STATE_FILE"
+
+if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
+  plasma-apply-colorscheme "$COLOR_SCHEME" >/dev/null 2>&1 || true
+fi
+if command -v plasma-apply-desktoptheme >/dev/null 2>&1; then
+  plasma-apply-desktoptheme "$PLASMA_THEME" >/dev/null 2>&1 || true
+fi
+if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [[ -f "$WP_IMG" ]]; then
+  plasma-apply-wallpaperimage "$WP_IMG" >/dev/null 2>&1 || true
+fi
+
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+  kwriteconfig6 --file kdeglobals --group General --key ColorScheme "$COLOR_SCHEME" || true
+  kwriteconfig6 --file kdeglobals --group General --key AccentColor "$ACCENT" || true
+  kwriteconfig6 --file plasmarc --group Theme --key name "$PLASMA_THEME" || true
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "$AURORAE_THEME" || true
+  kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "$KONSOLE_PROF" || true
+  kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$WP_IMG" || true
+  kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Color "$WP_RGB" || true
+fi
+
+for gtk_ver in gtk-3.0 gtk-4.0; do
+  mkdir -p "$CFG_HOME/$gtk_ver"
+  cat > "$CFG_HOME/$gtk_ver/settings.ini" <<EOF
+[Settings]
+gtk-application-prefer-dark-theme=$GTK_DARK
+gtk-icon-theme-name=AetherIcons
+gtk-font-name=Inter 10
+gtk-decoration-layout=close,minimize,maximize:
+EOF
+  if [[ -f "$GTK_CSS" ]]; then
+    cp -f "$GTK_CSS" "$CFG_HOME/$gtk_ver/gtk.css" 2>/dev/null || true
+  fi
+done
+
+QDBUS_BIN=""
+if command -v qdbus6 >/dev/null 2>&1; then
+  QDBUS_BIN="qdbus6"
+elif command -v qdbus-qt6 >/dev/null 2>&1; then
+  QDBUS_BIN="qdbus-qt6"
+fi
+
+if [[ -n "$QDBUS_BIN" ]]; then
+  "$QDBUS_BIN" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+  "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "
+    var ds = desktops();
+    for (var i = 0; i < ds.length; i++) {
+      ds[i].wallpaperPlugin = 'org.kde.image';
+      ds[i].currentConfigGroup = ['Wallpaper', 'org.kde.image', 'General'];
+      ds[i].writeConfig('Image', 'file://$WP_IMG');
+      ds[i].writeConfig('Color', '$WP_RGB');
+    }
+  " >/dev/null 2>&1 || true
+fi
+
+printf '%s\n' "$TARGET"

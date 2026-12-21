@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aether Einstellungen</title>
+<style>
+:root {
+  --bg: linear-gradient(155deg, #f3f5f8 0%, #e9edf3 48%, #e2e7ef 100%);
+  --glass: rgba(250, 251, 253, 0.84);
+  --card: rgba(255, 255, 255, 0.78);
+  --border: rgba(15, 23, 42, 0.085);
+  --ink: #111827;
+  --muted: #64748B;
+  --accent: #2563EB;
+  --accent-bg: rgba(37, 99, 235, 0.11);
+  --chip: rgba(15, 23, 42, 0.055);
+}
+:root[data-theme="dark"] {
+  --bg: linear-gradient(155deg, #161920 0%, #12151B 50%, #0E1015 100%);
+  --glass: rgba(26, 29, 36, 0.88);
+  --card: rgba(36, 40, 49, 0.74);
+  --border: rgba(255, 255, 255, 0.09);
+  --ink: #F1F5F9;
+  --muted: #94A3B8;
+  --accent: #3B82F6;
+  --accent-bg: rgba(59, 130, 246, 0.18);
+  --chip: rgba(255, 255, 255, 0.065);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--ink); height: 100vh; overflow: hidden;
+  display: flex; -webkit-font-smoothing: antialiased;
+}
+.sidebar {
+  width: 230px; background: var(--glass); border-right: 1px solid var(--border);
+  padding: 18px 12px; display: flex; flex-direction: column; gap: 5px;
+  backdrop-filter: blur(24px);
+}
+.brand { font-weight: 700; font-size: 14px; padding: 4px 10px 14px; }
+.nav-btn {
+  appearance: none; background: transparent; border: none; color: var(--ink);
+  font: inherit; font-size: 13px; font-weight: 500; text-align: left;
+  padding: 8px 11px; border-radius: 9px; cursor: pointer;
+}
+.nav-btn:hover { background: var(--chip); }
+.nav-btn.active { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+.main { flex: 1; overflow-y: auto; padding: 26px 30px; }
+h1 { font-size: 20px; font-weight: 700; margin-bottom: 18px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px; margin-bottom: 16px;
+}
+.card h2 { font-size: 14px; font-weight: 650; margin-bottom: 12px; }
+.theme-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.theme-card {
+  appearance: none; text-align: left; border: 2px solid var(--border); border-radius: 12px;
+  padding: 14px; cursor: pointer; background: var(--glass); color: var(--ink); font: inherit;
+}
+.theme-card.active { border-color: var(--accent); }
+.preview-box { height: 54px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border); }
+.preview-light { background: linear-gradient(135deg, #f3f5f8, #e2e7ef); }
+.preview-dark { background: linear-gradient(135deg, #1a1f29, #0e1015); }
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); cursor: pointer; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.row:last-child { border-bottom: none; }
+.muted { color: var(--muted); font-size: 12.5px; }
+.pill {
+  appearance: none; background: var(--glass); border: 1px solid var(--border); color: var(--ink);
+  border-radius: 9px; padding: 7px 13px; font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
+}
+.pill.active, .pill.primary { background: var(--accent); color: #fff; border-color: transparent; }
+.kcm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">Einstellungen</div>
+    <button class="nav-btn active" data-sec="appearance">Darstellung</button>
+    <button class="nav-btn" data-sec="power">Energie &amp; GPU</button>
+    <button class="nav-btn" data-sec="security">Sicherheit &amp; System</button>
+    <button class="nav-btn" data-sec="kde">KDE-Module</button>
+  </aside>
+  <main class="main">
+    <section id="sec-appearance">
+      <h1>Darstellung &amp; Matte Glass</h1>
+      <div class="card">
+        <h2>Erscheinungsbild</h2>
+        <div class="theme-row">
+          <button id="btnLight" class="theme-card" type="button">
+            <div class="preview-box preview-light"></div>
+            <strong>Hell (Matte Glass)</strong><div class="muted">Ruhiges Alabaster &amp; dunkler Kontrast</div>
+          </button>
+          <button id="btnDark" class="theme-card" type="button">
+            <div class="preview-box preview-dark"></div>
+            <strong>Dunkel (Matte Glass)</strong><div class="muted">Tiefes Graphit &amp; sanfter Frost</div>
+          </button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Akzentfarbe &amp; Effekte</h2>
+        <div class="row">
+          <div><div>Akzentfarbe</div><div class="muted">Systemweite Hervorhebungen</div></div>
+          <div class="swatches">
+            <button class="swatch" data-rgb="37,99,235" style="background:#2563EB" title="Aether Blau"></button>
+            <button class="swatch" data-rgb="14,165,233" style="background:#0EA5E9" title="Sky"></button>
+            <button class="swatch" data-rgb="16,185,129" style="background:#10B981" title="Smaragd"></button>
+            <button class="swatch" data-rgb="139,92,246" style="background:#8B5CF6" title="Violett"></button>
+            <button class="swatch" data-rgb="100,116,139" style="background:#64748B" title="Graphit"></button>
+          </div>
+        </div>
+        <div class="row">
+          <div><div>Matte-Glass-Blur</div><div class="muted">KWin-Hintergrundunschärfe für Panels &amp; Menüs</div></div>
+          <button id="blurToggle" class="pill" type="button">Aktiv</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-power" style="display:none">
+      <h1>Energie &amp; GPU</h1>
+      <div class="card">
+        <h2>Leistungsprofil</h2>
+        <div class="row">
+          <div><div>Aktives Profil</div><div class="muted">Steuert CPU-Takt &amp; Akkulaufzeit</div></div>
+          <div style="display:flex;gap:8px">
+            <button class="pill pprof" data-p="power-saver">Akku</button>
+            <button class="pill pprof" data-p="balanced">Ausgewogen</button>
+            <button class="pill pprof" data-p="performance">Leistung</button>
+          </div>
+        </div>
+        <div class="row">
+          <div><div>Grafik / GPU</div><div class="muted">NVIDIA RTD3 &amp; iGPU-Offload</div></div>
+          <strong id="gpuText">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-security" style="display:none">
+      <h1>Sicherheit &amp; System</h1>
+      <div class="card">
+        <h2>Systemstatus</h2>
+        <div class="row"><span>Hostname</span><strong id="hostText">—</strong></div>
+        <div class="row"><span>Kernel</span><strong id="kernelText">—</strong></div>
+        <div class="row"><span>Verschlüsselung</span><strong id="luksText">—</strong></div>
+        <div class="row"><span>Freier Speicher</span><strong id="diskText">—</strong></div>
+      </div>
+    </section>
+
+    <section id="sec-kde" style="display:none">
+      <h1>Erweiterte KDE-Module</h1>
+      <div class="card">
+        <h2>Direktzugriff auf Systemmodule</h2>
+        <div class="kcm-grid">
+          <button class="pill kcm" data-m="kcm_networkmanagement">Netzwerk &amp; WLAN</button>
+          <button class="pill kcm" data-m="kcm_bluetooth">Bluetooth</button>
+          <button class="pill kcm" data-m="kcm_pulseaudio">Audio &amp; Mikrofon</button>
+          <button class="pill kcm" data-m="kcm_kscreen">Anzeige &amp; Monitor</button>
+          <button class="pill kcm" data-m="kcm_powerdevilprofilesconfig">Energieverwaltung</button>
+          <button class="pill kcm" data-m="kcm_keys">Kurzbefehle</button>
+          <button class="pill kcm" data-m="kcm_users">Benutzer</button>
+          <button class="pill kcm" data-m="kcm_firewall">Firewall</button>
+          <button class="pill primary kcm" data-m="systemsettings">Alle KDE-Einstellungen</button>
+        </div>
+      </div>
+    </section>
+  </main>
+<script>
+let state = { theme: "light", blur: true, powerProfile: "balanced" };
+
+function applyUI() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnLight").classList.toggle("active", state.theme === "light");
+  document.getElementById("btnDark").classList.toggle("active", state.theme === "dark");
+  const bt = document.getElementById("blurToggle");
+  bt.textContent = state.blur ? "Aktiv" : "Aus";
+  bt.classList.toggle("active", state.blur);
+  document.querySelectorAll(".pprof").forEach(b => b.classList.toggle("active", b.dataset.p === state.powerProfile));
+  document.getElementById("gpuText").textContent = state.gpu || "—";
+  document.getElementById("hostText").textContent = state.hostname || "—";
+  document.getElementById("kernelText").textContent = state.kernel || "—";
+  document.getElementById("luksText").textContent = state.luks || "—";
+  document.getElementById("diskText").textContent = (state.diskFreeGb ?? "—") + " GB frei / " + (state.diskTotalGb ?? "—") + " GB";
+}
+
+async function refresh() {
+  try {
+    state = await fetch("/api/state").then(r => r.json());
+    applyUI();
+  } catch (_) {}
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("main section").forEach(s => s.style.display = s.id === "sec-" + btn.dataset.sec ? "block" : "none");
+  };
+});
+
+document.getElementById("btnLight").onclick = async () => {
+  state.theme = "light"; applyUI();
+  await fetch("/api/theme", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({theme:"light"}) });
+};
+document.getElementById("btnDark").onclick = async () => {
+  state.theme = "dark"; applyUI();
+  await fetch("/api/theme", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({theme:"dark"}) });
+};
+document.querySelectorAll(".swatch").forEach(s => {
+  s.onclick = () => fetch("/api/accent", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({rgb: s.dataset.rgb}) });
+});
+document.getElementById("blurToggle").onclick = async () => {
+  state.blur = !state.blur; applyUI();
+  await fetch("/api/blur", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({enabled: state.blur}) });
+};
+document.querySelectorAll(".pprof").forEach(b => {
+  b.onclick = async () => {
+    state.powerProfile = b.dataset.p; applyUI();
+    await fetch("/api/power", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({profile: b.dataset.p}) });
+  };
+});
+document.querySelectorAll(".kcm").forEach(b => {
+  b.onclick = () => fetch("/api/kcm", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({module: b.dataset.m}) });
+});
+
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Aether Einstellungen
+GenericName=Systemeinstellungen
+Comment=Darstellung, Matte Glass, Energie, GPU und Systemmodule für Aether OS
+Exec=/usr/bin/aether-settings
+Icon=aether-settings
+Terminal=false
+Type=Application
+Categories=Settings;System;
+StartupWMClass=aether-settings

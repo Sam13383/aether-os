@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="100" viewBox="0 0 220 100">
+  <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-handle-size" x="0" y="4" width="18" height="18" fill="#ff00ff" opacity="0"/>
+  <!-- groove -->
+  <rect id="groove-center" x="12" y="12" width="16" height="16" fill="#FFFFFF" fill-opacity="0.12"/>
+  <g id="groove-top">
+    <rect x="12" y="10" width="16" height="2" fill="#FFFFFF" fill-opacity="0.12"/>
+    
+  </g>
+  <g id="groove-bottom">
+    <rect x="12" y="28" width="16" height="2" fill="#FFFFFF" fill-opacity="0.12"/>
+    
+  </g>
+  <g id="groove-left">
+    <rect x="10" y="12" width="2" height="16" fill="#FFFFFF" fill-opacity="0.12"/>
+    
+  </g>
+  <g id="groove-right">
+    <rect x="28" y="12" width="2" height="16" fill="#FFFFFF" fill-opacity="0.12"/>
+    
+  </g>
+  <g id="groove-topleft">
+    <path d="M 12,10 L 12,12 L 10,12 A 2,2 0 0 1 12,10 Z" fill="#FFFFFF" fill-opacity="0.12"/>
+    
+  </g>
+  <g id="groove-topright">
+    <path d="M 28,10 A 2,2 0 0 1 30,12 L 28,12 Z" fill="#FFFFFF" fill-opacity="0.12"/>
+    
+  </g>
+  <g id="groove-bottomleft">
+    <path d="M 10,28 L 12,28 L 12,30 A 2,2 0 0 1 10,28 Z" fill="#FFFFFF" fill-opacity="0.12"/>
+    
+  </g>
+  <g id="groove-bottomright">
+    <path d="M 28,28 L 30,28 A 2,2 0 0 1 28,30 Z" fill="#FFFFFF" fill-opacity="0.12"/>
+    
+  </g>
+  <!-- groove-highlight -->
+  <rect id="groove-highlight-center" x="48" y="12" width="16" height="16" fill="#007AFF" fill-opacity="0.95"/>
+  <g id="groove-highlight-top">
+    <rect x="48" y="10" width="16" height="2" fill="#007AFF" fill-opacity="0.95"/>
+    
+  </g>
+  <g id="groove-highlight-bottom">
+    <rect x="48" y="28" width="16" height="2" fill="#007AFF" fill-opacity="0.95"/>
+    
+  </g>
+  <g id="groove-highlight-left">
+    <rect x="46" y="12" width="2" height="16" fill="#007AFF" fill-opacity="0.95"/>
+    
+  </g>
+  <g id="groove-highlight-right">
+    <rect x="64" y="12" width="2" height="16" fill="#007AFF" fill-opacity="0.95"/>
+    
+  </g>
+  <g id="groove-highlight-topleft">
+    <path d="M 48,10 L 48,12 L 46,12 A 2,2 0 0 1 48,10 Z" fill="#007AFF" fill-opacity="0.95"/>
+    
+  </g>
+  <g id="groove-highlight-topright">
+    <path d="M 64,10 A 2,2 0 0 1 66,12 L 64,12 Z" fill="#007AFF" fill-opacity="0.95"/>
+    
+  </g>
+  <g id="groove-highlight-bottomleft">
+    <path d="M 46,28 L 48,28 L 48,30 A 2,2 0 0 1 46,28 Z" fill="#007AFF" fill-opacity="0.95"/>
+    
+  </g>
+  <g id="groove-highlight-bottomright">
+    <path d="M 64,28 L 66,28 A 2,2 0 0 1 64,30 Z" fill="#007AFF" fill-opacity="0.95"/>
+    
+  </g>
+
+  <!-- Horizontal handles -->
+  <g id="horizontal-slider-handle">
+    <circle cx="24" cy="64" r="9" fill="#232833" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"/>
+  </g>
+  <g id="horizontal-slider-hover">
+    <circle cx="52" cy="64" r="9" fill="#232833" stroke="#007AFF" stroke-opacity="0.55" stroke-width="1.4"/>
+  </g>
+  <g id="horizontal-slider-focus">
+    <circle cx="80" cy="64" r="9" fill="#232833" stroke="#007AFF" stroke-opacity="0.85" stroke-width="1.6"/>
+  </g>
+
+  <!-- Vertical handles -->
+  <g id="vertical-slider-handle">
+    <circle cx="116" cy="64" r="9" fill="#232833" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"/>
+  </g>
+  <g id="vertical-slider-hover">
+    <circle cx="144" cy="64" r="9" fill="#232833" stroke="#007AFF" stroke-opacity="0.55" stroke-width="1.4"/>
+  </g>
+  <g id="vertical-slider-focus">
+    <circle cx="172" cy="64" r="9" fill="#232833" stroke="#007AFF" stroke-opacity="0.85" stroke-width="1.6"/>
+  </g>
+</svg>

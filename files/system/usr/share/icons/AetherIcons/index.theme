@@ -1,12 +1,20 @@
 [Icon Theme]
-Name=Aether Icons
-Comment=macOS Tahoe Light frosted glass squircle icon theme for Aether OS
-Inherits=Papirus-Light,Papirus,breeze,hicolor
-Directories=scalable/apps
+Name=AetherIcons
+Comment=Aether OS Industrial-Design Matte Squircle Icons
+Inherits=breeze,hicolor
+Example=aether-logo
+Directories=scalable/apps,scalable/places
 
 [scalable/apps]
 Size=128
 MinSize=16
 MaxSize=512
 Context=Applications
+Type=Scalable
+
+[scalable/places]
+Size=128
+MinSize=16
+MaxSize=512
+Context=Places
 Type=Scalable

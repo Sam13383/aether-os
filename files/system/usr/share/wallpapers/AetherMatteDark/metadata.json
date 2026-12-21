@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Aether OS"
+      }
+    ],
+    "Id": "AetherMatteDark",
+    "License": "MIT",
+    "Name": "Aether Matte Dark"
+  }
+}

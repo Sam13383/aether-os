@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Aether App Store
+GenericName=Software Center
+Comment=Verifizierte Flatpak- und System-Apps für Aether OS
+Exec=/usr/bin/aether-store
+Icon=aether-store
+Terminal=false
+Type=Application
+Categories=System;PackageManager;
+StartupWMClass=aether-store

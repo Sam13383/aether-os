@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
-  <rect width="3840" height="2160" fill="#0A0A0B"/>
-  <g stroke="#18181B" stroke-width="1" opacity="0.45">
-    <line x1="0" y1="1080" x2="3840" y2="1080"/>
-    <line x1="1920" y1="0" x2="1920" y2="2160"/>
-    <circle cx="1920" cy="1080" r="420" fill="none"/>
-    <circle cx="1920" cy="1080" r="421" fill="none" stroke="#26262A" opacity="0.35"/>
-  </g>
-</svg>

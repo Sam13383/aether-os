@@ -557,49 +557,52 @@ html, body {
 ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.14); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(15, 23, 42, 0.24); }
 
-/* === Aether OS v5 – Architectural Matte Frosted Glass Refinement === */
+
+/* AETHER_V6_MATTE_GLASS_THEME */
 :root {
-  --base: #FFFFFF;
-  --surface: #F5F7FA;
-  --elevated: #FFFFFF;
-  --border: rgba(15, 23, 42, 0.07);
-  --ink: #1D1D1F;
-  --muted: #6E6E73;
-  --accent: #007AFF;
+  --base: #F3F5F8;
+  --surface: rgba(250, 251, 253, 0.84);
+  --elevated: rgba(255, 255, 255, 0.90);
+  --border: rgba(15, 23, 42, 0.085);
+  --ink: #111827;
+  --muted: #64748B;
+  --accent: #2563EB;
 }
-
-.sidebar {
-  background: #F5F7FA !important;
-  border-right: 1px solid rgba(15, 23, 42, 0.07) !important;
+:root[data-theme="dark"] {
+  --base: #12151B;
+  --surface: rgba(26, 29, 36, 0.88);
+  --elevated: rgba(36, 40, 49, 0.86);
+  --border: rgba(255, 255, 255, 0.09);
+  --ink: #F1F5F9;
+  --muted: #94A3B8;
+  --accent: #3B82F6;
 }
-
-.tabs-bar,
-.toolbar {
-  background: rgba(248, 250, 253, 0.90) !important;
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .files-shell {
+  background: linear-gradient(155deg, #161920 0%, #12151B 50%, #0E1015 100%);
+  color: var(--ink);
 }
-
-.preview-pane {
-  background: #F5F7FA !important;
-  border-left: 1px solid rgba(15, 23, 42, 0.07) !important;
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .tabs-bar,
+:root[data-theme="dark"] .toolbar,
+:root[data-theme="dark"] .preview-pane,
+:root[data-theme="dark"] .ctx-menu,
+:root[data-theme="dark"] .modal-card,
+:root[data-theme="dark"] .search-wrap,
+:root[data-theme="dark"] .icon-btn,
+:root[data-theme="dark"] .tab {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
 }
-
-.statusbar {
-  background: #F5F7FA !important;
-  border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
+:root[data-theme="dark"] .file-row:hover,
+:root[data-theme="dark"] .grid-card:hover,
+:root[data-theme="dark"] .sb-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
 }
-
-.grid-card,
-.drive-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-}
-
-.modal-card {
-  background: rgba(252, 253, 255, 0.96);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 20px 52px rgba(15, 23, 42, 0.14);
+:root[data-theme="dark"] .file-row.selected,
+:root[data-theme="dark"] .grid-card.selected,
+:root[data-theme="dark"] .sb-item.active {
+  background: rgba(59, 130, 246, 0.22) !important;
+  color: #FFFFFF !important;
 }

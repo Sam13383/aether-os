@@ -323,3 +323,31 @@
 
   boot();
 })();
+
+
+// --- Aether OS v6 Light & Dark Matte Glass Theme Sync ---
+(function initAetherFilesTheme() {
+  const btn = document.getElementById("filesThemeBtn");
+  function applyTheme(t) {
+    const mode = t === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", mode);
+    try { localStorage.setItem("aether-theme", mode); } catch (_) {}
+    if (btn) btn.textContent = mode === "dark" ? "Dunkel" : "Hell";
+  }
+  const cached = (() => { try { return localStorage.getItem("aether-theme"); } catch (_) { return null; } })();
+  applyTheme(cached || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  fetch("http://127.0.0.1:11436/api/theme").then(r => r.json()).then(d => { if (d && d.theme) applyTheme(d.theme); }).catch(() => {});
+  if (btn) {
+    btn.addEventListener("click", async () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        await fetch("http://127.0.0.1:11436/api/theme", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ theme: next })
+        });
+      } catch (_) {}
+    });
+  }
+})();

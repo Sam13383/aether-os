@@ -1,0 +1,12 @@
+[Unit]
+Description=Aether OS App Store Backend (127.0.0.1:11438)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/lib/aether-store/server.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

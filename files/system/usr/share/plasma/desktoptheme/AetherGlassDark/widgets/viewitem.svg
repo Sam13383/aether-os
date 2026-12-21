@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="72" viewBox="0 0 280 72">
+  <rect id="hint-stretch-borders" x="0" y="0" width="2" height="2" fill="#ff00ff" opacity="0"/>
+  <rect id="hover-hint-top-margin" x="90" y="10" width="4" height="4" fill="#ff00ff" opacity="0"/>
+  <rect id="hover-hint-bottom-margin" x="90" y="48" width="4" height="4" fill="#ff00ff" opacity="0"/>
+  <rect id="hover-hint-left-margin" x="76" y="28" width="6" height="4" fill="#ff00ff" opacity="0"/>
+  <rect id="hover-hint-right-margin" x="114" y="28" width="6" height="4" fill="#ff00ff" opacity="0"/>
+  <!-- normal -->
+  <rect id="normal-center" x="18" y="18" width="26" height="26" fill="none" opacity="0"/>
+  <g id="normal-top">
+    <rect x="18" y="10" width="26" height="8" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="normal-bottom">
+    <rect x="18" y="44" width="26" height="8" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="normal-left">
+    <rect x="10" y="18" width="8" height="26" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="normal-right">
+    <rect x="44" y="18" width="8" height="26" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="normal-topleft">
+    <path d="M 18,10 L 18,18 L 10,18 A 8,8 0 0 1 18,10 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="normal-topright">
+    <path d="M 44,10 A 8,8 0 0 1 52,18 L 44,18 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="normal-bottomleft">
+    <path d="M 10,44 L 18,44 L 18,52 A 8,8 0 0 1 10,44 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="normal-bottomright">
+    <path d="M 44,44 L 52,44 A 8,8 0 0 1 44,52 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <!-- hover -->
+  <rect id="hover-center" x="84" y="18" width="26" height="26" fill="#FFFFFF" fill-opacity="0.055"/>
+  <g id="hover-top">
+    <rect x="84" y="10" width="26" height="8" fill="#FFFFFF" fill-opacity="0.055"/>
+    
+  </g>
+  <g id="hover-bottom">
+    <rect x="84" y="44" width="26" height="8" fill="#FFFFFF" fill-opacity="0.055"/>
+    
+  </g>
+  <g id="hover-left">
+    <rect x="76" y="18" width="8" height="26" fill="#FFFFFF" fill-opacity="0.055"/>
+    
+  </g>
+  <g id="hover-right">
+    <rect x="110" y="18" width="8" height="26" fill="#FFFFFF" fill-opacity="0.055"/>
+    
+  </g>
+  <g id="hover-topleft">
+    <path d="M 84,10 L 84,18 L 76,18 A 8,8 0 0 1 84,10 Z" fill="#FFFFFF" fill-opacity="0.055"/>
+    
+  </g>
+  <g id="hover-topright">
+    <path d="M 110,10 A 8,8 0 0 1 118,18 L 110,18 Z" fill="#FFFFFF" fill-opacity="0.055"/>
+    
+  </g>
+  <g id="hover-bottomleft">
+    <path d="M 76,44 L 84,44 L 84,52 A 8,8 0 0 1 76,44 Z" fill="#FFFFFF" fill-opacity="0.055"/>
+    
+  </g>
+  <g id="hover-bottomright">
+    <path d="M 110,44 L 118,44 A 8,8 0 0 1 110,52 Z" fill="#FFFFFF" fill-opacity="0.055"/>
+    
+  </g>
+  <!-- selected -->
+  <rect id="selected-center" x="150" y="18" width="26" height="26" fill="#007AFF" fill-opacity="0.12"/>
+  <g id="selected-top">
+    <rect x="150" y="10" width="26" height="8" fill="#007AFF" fill-opacity="0.12"/>
+    <rect x="150" y="10" width="26" height="1" fill="#007AFF" fill-opacity="0.22"/>
+  </g>
+  <g id="selected-bottom">
+    <rect x="150" y="44" width="26" height="8" fill="#007AFF" fill-opacity="0.12"/>
+    <rect x="150" y="51" width="26" height="1" fill="#007AFF" fill-opacity="0.22"/>
+  </g>
+  <g id="selected-left">
+    <rect x="142" y="18" width="8" height="26" fill="#007AFF" fill-opacity="0.12"/>
+    <rect x="142" y="18" width="1" height="26" fill="#007AFF" fill-opacity="0.22"/>
+  </g>
+  <g id="selected-right">
+    <rect x="176" y="18" width="8" height="26" fill="#007AFF" fill-opacity="0.12"/>
+    <rect x="183" y="18" width="1" height="26" fill="#007AFF" fill-opacity="0.22"/>
+  </g>
+  <g id="selected-topleft">
+    <path d="M 150,10 L 150,18 L 142,18 A 8,8 0 0 1 150,10 Z" fill="#007AFF" fill-opacity="0.12"/>
+    <path d="M 142.5,18 A 7.5,7.5 0 0 1 150,10.5" fill="none" stroke="#007AFF" stroke-opacity="0.22" stroke-width="1"/>
+  </g>
+  <g id="selected-topright">
+    <path d="M 176,10 A 8,8 0 0 1 184,18 L 176,18 Z" fill="#007AFF" fill-opacity="0.12"/>
+    <path d="M 176,10.5 A 7.5,7.5 0 0 1 183.5,18" fill="none" stroke="#007AFF" stroke-opacity="0.22" stroke-width="1"/>
+  </g>
+  <g id="selected-bottomleft">
+    <path d="M 142,44 L 150,44 L 150,52 A 8,8 0 0 1 142,44 Z" fill="#007AFF" fill-opacity="0.12"/>
+    <path d="M 142.5,44 A 7.5,7.5 0 0 0 150,51.5" fill="none" stroke="#007AFF" stroke-opacity="0.22" stroke-width="1"/>
+  </g>
+  <g id="selected-bottomright">
+    <path d="M 176,44 L 184,44 A 8,8 0 0 1 176,52 Z" fill="#007AFF" fill-opacity="0.12"/>
+    <path d="M 183.5,44 A 7.5,7.5 0 0 1 176,51.5" fill="none" stroke="#007AFF" stroke-opacity="0.22" stroke-width="1"/>
+  </g>
+  <!-- selected+hover -->
+  <rect id="selected+hover-center" x="216" y="18" width="26" height="26" fill="#007AFF" fill-opacity="0.18"/>
+  <g id="selected+hover-top">
+    <rect x="216" y="10" width="26" height="8" fill="#007AFF" fill-opacity="0.18"/>
+    <rect x="216" y="10" width="26" height="1" fill="#007AFF" fill-opacity="0.3"/>
+  </g>
+  <g id="selected+hover-bottom">
+    <rect x="216" y="44" width="26" height="8" fill="#007AFF" fill-opacity="0.18"/>
+    <rect x="216" y="51" width="26" height="1" fill="#007AFF" fill-opacity="0.3"/>
+  </g>
+  <g id="selected+hover-left">
+    <rect x="208" y="18" width="8" height="26" fill="#007AFF" fill-opacity="0.18"/>
+    <rect x="208" y="18" width="1" height="26" fill="#007AFF" fill-opacity="0.3"/>
+  </g>
+  <g id="selected+hover-right">
+    <rect x="242" y="18" width="8" height="26" fill="#007AFF" fill-opacity="0.18"/>
+    <rect x="249" y="18" width="1" height="26" fill="#007AFF" fill-opacity="0.3"/>
+  </g>
+  <g id="selected+hover-topleft">
+    <path d="M 216,10 L 216,18 L 208,18 A 8,8 0 0 1 216,10 Z" fill="#007AFF" fill-opacity="0.18"/>
+    <path d="M 208.5,18 A 7.5,7.5 0 0 1 216,10.5" fill="none" stroke="#007AFF" stroke-opacity="0.3" stroke-width="1"/>
+  </g>
+  <g id="selected+hover-topright">
+    <path d="M 242,10 A 8,8 0 0 1 250,18 L 242,18 Z" fill="#007AFF" fill-opacity="0.18"/>
+    <path d="M 242,10.5 A 7.5,7.5 0 0 1 249.5,18" fill="none" stroke="#007AFF" stroke-opacity="0.3" stroke-width="1"/>
+  </g>
+  <g id="selected+hover-bottomleft">
+    <path d="M 208,44 L 216,44 L 216,52 A 8,8 0 0 1 208,44 Z" fill="#007AFF" fill-opacity="0.18"/>
+    <path d="M 208.5,44 A 7.5,7.5 0 0 0 216,51.5" fill="none" stroke="#007AFF" stroke-opacity="0.3" stroke-width="1"/>
+  </g>
+  <g id="selected+hover-bottomright">
+    <path d="M 242,44 L 250,44 A 8,8 0 0 1 242,52 Z" fill="#007AFF" fill-opacity="0.18"/>
+    <path d="M 249.5,44 A 7.5,7.5 0 0 1 242,51.5" fill="none" stroke="#007AFF" stroke-opacity="0.3" stroke-width="1"/>
+  </g>
+</svg>

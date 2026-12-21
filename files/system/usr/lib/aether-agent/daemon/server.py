@@ -93,6 +93,63 @@ class AetherDaemon:
         await self.runner.start_prompt(f"[Routine: {routine['name']}] {routine['prompt']}", cfg, self.context.snapshot)
 
     # --- Health & Status ---
+
+    async def handle_get_theme(self, _request: web.Request) -> web.Response:
+        theme = "light"
+        switcher = Path("/usr/bin/aether-theme-switch")
+        state_file = Path.home() / ".config/aether-theme"
+        if switcher.is_file():
+            try:
+                proc = await asyncio.create_subprocess_exec(
+                    str(switcher), "status",
+                    stdout=asyncio.subprocess.PIPE,
+                    stderr=asyncio.subprocess.DEVNULL,
+                )
+                out, _ = await proc.communicate()
+                val = out.decode("utf-8", errors="ignore").strip()
+                if val in ("light", "dark"):
+                    theme = val
+            except Exception:
+                pass
+        elif state_file.is_file():
+            val = state_file.read_text(encoding="utf-8", errors="ignore").strip()
+            if val in ("light", "dark"):
+                theme = val
+        return web.json_response({"theme": theme})
+
+    async def handle_set_theme(self, request: web.Request) -> web.Response:
+        try:
+            data = await request.json()
+        except Exception:
+            data = {}
+        target = str(data.get("theme", "toggle")).strip().lower()
+        if target not in ("light", "dark", "toggle"):
+            return web.json_response({"error": "invalid theme"}, status=400)
+        switcher = Path("/usr/bin/aether-theme-switch")
+        result_theme = target if target in ("light", "dark") else "light"
+        if switcher.is_file():
+            try:
+                proc = await asyncio.create_subprocess_exec(
+                    str(switcher), target,
+                    stdout=asyncio.subprocess.PIPE,
+                    stderr=asyncio.subprocess.DEVNULL,
+                )
+                out, _ = await proc.communicate()
+                val = out.decode("utf-8", errors="ignore").strip()
+                if val in ("light", "dark"):
+                    result_theme = val
+            except Exception:
+                pass
+        else:
+            state_file = Path.home() / ".config/aether-theme"
+            state_file.parent.mkdir(parents=True, exist_ok=True)
+            if target == "toggle":
+                cur = state_file.read_text().strip() if state_file.is_file() else "light"
+                result_theme = "dark" if cur == "light" else "light"
+            state_file.write_text(result_theme + "\n")
+        await self.broadcast({"type": "theme_changed", "theme": result_theme})
+        return web.json_response({"theme": result_theme})
+
     async def handle_health(self, _request: web.Request) -> web.Response:
         return web.json_response({"ok": True, "service": "aether-agent-daemon", "version": "0.2.0"})
 
@@ -389,6 +446,8 @@ class AetherDaemon:
     def build_app(self) -> web.Application:
         app = web.Application(middlewares=[cors_middleware], client_max_size=25 * 1024 * 1024)
         app.router.add_get("/api/health", self.handle_health)
+        app.router.add_get("/api/theme", self.handle_get_theme)
+        app.router.add_post("/api/theme", self.handle_set_theme)
         app.router.add_get("/api/status", self.handle_status)
         app.router.add_get("/api/config", self.handle_get_config)
         app.router.add_put("/api/config", self.handle_put_config)

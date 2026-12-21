@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64">
+  <rect id="hint-scrollbar-size" x="0" y="0" width="8" height="8" fill="#ff00ff" opacity="0"/>
+  <!-- background-vertical -->
+  <rect id="background-vertical-center" x="13" y="13" width="12" height="12" fill="none" opacity="0"/>
+  <g id="background-vertical-top">
+    <rect x="13" y="10" width="12" height="3" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-vertical-bottom">
+    <rect x="13" y="25" width="12" height="3" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-vertical-left">
+    <rect x="10" y="13" width="3" height="12" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-vertical-right">
+    <rect x="25" y="13" width="3" height="12" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-vertical-topleft">
+    <path d="M 13,10 L 13,13 L 10,13 A 3,3 0 0 1 13,10 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-vertical-topright">
+    <path d="M 25,10 A 3,3 0 0 1 28,13 L 25,13 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-vertical-bottomleft">
+    <path d="M 10,25 L 13,25 L 13,28 A 3,3 0 0 1 10,25 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-vertical-bottomright">
+    <path d="M 25,25 L 28,25 A 3,3 0 0 1 25,28 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <!-- background-horizontal -->
+  <rect id="background-horizontal-center" x="43" y="13" width="12" height="12" fill="none" opacity="0"/>
+  <g id="background-horizontal-top">
+    <rect x="43" y="10" width="12" height="3" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-horizontal-bottom">
+    <rect x="43" y="25" width="12" height="3" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-horizontal-left">
+    <rect x="40" y="13" width="3" height="12" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-horizontal-right">
+    <rect x="55" y="13" width="3" height="12" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-horizontal-topleft">
+    <path d="M 43,10 L 43,13 L 40,13 A 3,3 0 0 1 43,10 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-horizontal-topright">
+    <path d="M 55,10 A 3,3 0 0 1 58,13 L 55,13 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-horizontal-bottomleft">
+    <path d="M 40,25 L 43,25 L 43,28 A 3,3 0 0 1 40,25 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <g id="background-horizontal-bottomright">
+    <path d="M 55,25 L 58,25 A 3,3 0 0 1 55,28 Z" fill="none" opacity="0"/>
+    
+  </g>
+  <!-- slider -->
+  <rect id="slider-center" x="80" y="14" width="14" height="14" fill="#FFFFFF" fill-opacity="0.18"/>
+  <g id="slider-top">
+    <rect x="80" y="10" width="14" height="4" fill="#FFFFFF" fill-opacity="0.18"/>
+    
+  </g>
+  <g id="slider-bottom">
+    <rect x="80" y="28" width="14" height="4" fill="#FFFFFF" fill-opacity="0.18"/>
+    
+  </g>
+  <g id="slider-left">
+    <rect x="76" y="14" width="4" height="14" fill="#FFFFFF" fill-opacity="0.18"/>
+    
+  </g>
+  <g id="slider-right">
+    <rect x="94" y="14" width="4" height="14" fill="#FFFFFF" fill-opacity="0.18"/>
+    
+  </g>
+  <g id="slider-topleft">
+    <path d="M 80,10 L 80,14 L 76,14 A 4,4 0 0 1 80,10 Z" fill="#FFFFFF" fill-opacity="0.18"/>
+    
+  </g>
+  <g id="slider-topright">
+    <path d="M 94,10 A 4,4 0 0 1 98,14 L 94,14 Z" fill="#FFFFFF" fill-opacity="0.18"/>
+    
+  </g>
+  <g id="slider-bottomleft">
+    <path d="M 76,28 L 80,28 L 80,32 A 4,4 0 0 1 76,28 Z" fill="#FFFFFF" fill-opacity="0.18"/>
+    
+  </g>
+  <g id="slider-bottomright">
+    <path d="M 94,28 L 98,28 A 4,4 0 0 1 94,32 Z" fill="#FFFFFF" fill-opacity="0.18"/>
+    
+  </g>
+  <!-- mouseover-slider -->
+  <rect id="mouseover-slider-center" x="124" y="14" width="14" height="14" fill="#FFFFFF" fill-opacity="0.34"/>
+  <g id="mouseover-slider-top">
+    <rect x="124" y="10" width="14" height="4" fill="#FFFFFF" fill-opacity="0.34"/>
+    
+  </g>
+  <g id="mouseover-slider-bottom">
+    <rect x="124" y="28" width="14" height="4" fill="#FFFFFF" fill-opacity="0.34"/>
+    
+  </g>
+  <g id="mouseover-slider-left">
+    <rect x="120" y="14" width="4" height="14" fill="#FFFFFF" fill-opacity="0.34"/>
+    
+  </g>
+  <g id="mouseover-slider-right">
+    <rect x="138" y="14" width="4" height="14" fill="#FFFFFF" fill-opacity="0.34"/>
+    
+  </g>
+  <g id="mouseover-slider-topleft">
+    <path d="M 124,10 L 124,14 L 120,14 A 4,4 0 0 1 124,10 Z" fill="#FFFFFF" fill-opacity="0.34"/>
+    
+  </g>
+  <g id="mouseover-slider-topright">
+    <path d="M 138,10 A 4,4 0 0 1 142,14 L 138,14 Z" fill="#FFFFFF" fill-opacity="0.34"/>
+    
+  </g>
+  <g id="mouseover-slider-bottomleft">
+    <path d="M 120,28 L 124,28 L 124,32 A 4,4 0 0 1 120,28 Z" fill="#FFFFFF" fill-opacity="0.34"/>
+    
+  </g>
+  <g id="mouseover-slider-bottomright">
+    <path d="M 138,28 L 142,28 A 4,4 0 0 1 138,32 Z" fill="#FFFFFF" fill-opacity="0.34"/>
+    
+  </g>
+  <!-- sunken-slider -->
+  <rect id="sunken-slider-center" x="168" y="14" width="14" height="14" fill="#007AFF" fill-opacity="0.65"/>
+  <g id="sunken-slider-top">
+    <rect x="168" y="10" width="14" height="4" fill="#007AFF" fill-opacity="0.65"/>
+    
+  </g>
+  <g id="sunken-slider-bottom">
+    <rect x="168" y="28" width="14" height="4" fill="#007AFF" fill-opacity="0.65"/>
+    
+  </g>
+  <g id="sunken-slider-left">
+    <rect x="164" y="14" width="4" height="14" fill="#007AFF" fill-opacity="0.65"/>
+    
+  </g>
+  <g id="sunken-slider-right">
+    <rect x="182" y="14" width="4" height="14" fill="#007AFF" fill-opacity="0.65"/>
+    
+  </g>
+  <g id="sunken-slider-topleft">
+    <path d="M 168,10 L 168,14 L 164,14 A 4,4 0 0 1 168,10 Z" fill="#007AFF" fill-opacity="0.65"/>
+    
+  </g>
+  <g id="sunken-slider-topright">
+    <path d="M 182,10 A 4,4 0 0 1 186,14 L 182,14 Z" fill="#007AFF" fill-opacity="0.65"/>
+    
+  </g>
+  <g id="sunken-slider-bottomleft">
+    <path d="M 164,28 L 168,28 L 168,32 A 4,4 0 0 1 164,28 Z" fill="#007AFF" fill-opacity="0.65"/>
+    
+  </g>
+  <g id="sunken-slider-bottomright">
+    <path d="M 182,28 L 186,28 A 4,4 0 0 1 182,32 Z" fill="#007AFF" fill-opacity="0.65"/>
+    
+  </g>
+</svg>

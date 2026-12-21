@@ -556,3 +556,53 @@ html, body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.14); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(15, 23, 42, 0.24); }
+
+
+/* AETHER_V6_MATTE_GLASS_THEME */
+:root {
+  --base: #F3F5F8;
+  --surface: rgba(250, 251, 253, 0.84);
+  --elevated: rgba(255, 255, 255, 0.90);
+  --border: rgba(15, 23, 42, 0.085);
+  --ink: #111827;
+  --muted: #64748B;
+  --accent: #2563EB;
+}
+:root[data-theme="dark"] {
+  --base: #12151B;
+  --surface: rgba(26, 29, 36, 0.88);
+  --elevated: rgba(36, 40, 49, 0.86);
+  --border: rgba(255, 255, 255, 0.09);
+  --ink: #F1F5F9;
+  --muted: #94A3B8;
+  --accent: #3B82F6;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .files-shell {
+  background: linear-gradient(155deg, #161920 0%, #12151B 50%, #0E1015 100%);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .tabs-bar,
+:root[data-theme="dark"] .toolbar,
+:root[data-theme="dark"] .preview-pane,
+:root[data-theme="dark"] .ctx-menu,
+:root[data-theme="dark"] .modal-card,
+:root[data-theme="dark"] .search-wrap,
+:root[data-theme="dark"] .icon-btn,
+:root[data-theme="dark"] .tab {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
+}
+:root[data-theme="dark"] .file-row:hover,
+:root[data-theme="dark"] .grid-card:hover,
+:root[data-theme="dark"] .sb-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+:root[data-theme="dark"] .file-row.selected,
+:root[data-theme="dark"] .grid-card.selected,
+:root[data-theme="dark"] .sb-item.active {
+  background: rgba(59, 130, 246, 0.22) !important;
+  color: #FFFFFF !important;
+}

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Aether OS v6 – Boot-time SDDM Theme Override Guard (handles rpm-ostree upgrades)
+set -euo pipefail
+
+rm -f /etc/sddm.conf.d/*bazzite* 2>/dev/null || true
+for cfg in /etc/sddm.conf /etc/sddm.conf.d/*.conf; do
+  if [[ -f "$cfg" && "$(basename "$cfg")" != "zzz-aether.conf" ]]; then
+    sed -i -E 's/^[[:space:]]*Current[[:space:]]*=/# Disabled by Aether OS: Current=/g' "$cfg" || true
+  fi
+done
+
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/zzz-aether.conf <<'EOF'
+[Theme]
+Current=aether-matte
+CursorTheme=breeze_cursors
+EOF

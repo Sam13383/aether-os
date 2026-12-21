@@ -1,17 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="bg" x1="0.15" y1="0" x2="0.85" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#EBF3FE"/><stop offset="100%" stop-color="#CFE2FC"/>
-    </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
-      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)"/>
-  <rect x="9" y="9" width="110" height="54" rx="26" fill="url(#sheen)"/>
-  <rect x="9" y="9" width="110" height="110" rx="27" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.6"/>
-  <path d="M64 26 L94 94 L80 94 L73 77 L55 77 L48 94 L34 94 Z M64 46 L58 66 L70 66 Z" fill="#007AFF"/>
-</svg>
+aether-logo.svg

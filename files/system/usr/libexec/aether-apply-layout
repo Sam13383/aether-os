@@ -1,53 +1,48 @@
 #!/usr/bin/env bash
-# Aether OS – Refined Matte Frosted Glass Plasma 6 Layout & System Polish (v5)
+# Aether OS v6 – Light & Dark Matte Frosted Glass Plasma 6 Layout & Upgrade Migration
 set -euo pipefail
 
 CFG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 MARKER_DIR="$CFG_HOME/aether-os"
-MARKER_FILE="$MARKER_DIR/.layout-applied-v5"
+MARKER_FILE="$MARKER_DIR/.layout-applied-v6"
 mkdir -p "$MARKER_DIR"
 
 if [[ -f "$MARKER_FILE" ]]; then
   exit 0
 fi
 
-log() {
-  printf '[aether-layout] %s\n' "$*" >&2
-}
+log() { printf '[aether-layout-v6] %s\n' "$*" >&2; }
 
-# Desktop- & Icon-Datenbank frisch aufbauen, damit alle Dock-Icons sofort erkannt werden
+# 1. Mask Bazzite Portal, Yafti & Steam autostart at user level too
+mkdir -p "$CFG_HOME/autostart"
+rm -f "$CFG_HOME/autostart/"*steam* "$CFG_HOME/autostart/"*bazzite* "$CFG_HOME/autostart/"*yafti* 2>/dev/null || true
+for masked in bazzite-portal.desktop yafti.desktop steam.desktop; do
+  cat > "$CFG_HOME/autostart/$masked" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Disabled
+Hidden=true
+NoDisplay=true
+EOF
+done
+
+# 2. Rebuild KDE service/icon cache
 if command -v kbuildsycoca6 >/dev/null 2>&1; then
   kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
 fi
 
-# Aether Light ColorScheme, AetherGlass Matte Theme & 4K Wallpaper anwenden
-if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
-  plasma-apply-colorscheme AetherLight || true
+# 3. Apply Aether OS v6 Light Matte Glass theme (or preserve user's chosen theme)
+CURRENT_THEME="light"
+if [[ -f "$CFG_HOME/aether-theme" ]]; then
+  val="$(tr -d '[:space:]' < "$CFG_HOME/aether-theme" 2>/dev/null || true)"
+  if [[ "$val" == "dark" || "$val" == "light" ]]; then CURRENT_THEME="$val"; fi
+fi
+if [[ -x /usr/bin/aether-theme-switch ]]; then
+  /usr/bin/aether-theme-switch "$CURRENT_THEME" >/dev/null 2>&1 || true
 fi
 
-if command -v plasma-apply-desktoptheme >/dev/null 2>&1; then
-  plasma-apply-desktoptheme AetherGlass || true
-fi
-
-WP_IMG="/usr/share/wallpapers/AetherMatte/contents/images/3840x2160.png"
-if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [[ -f "$WP_IMG" ]]; then
-  plasma-apply-wallpaperimage "$WP_IMG" || true
-fi
-
-# GTK3 & GTK4 Unified Matte Glass Theme in Benutzer-Profil synchronisieren
-for gtk_ver in gtk-3.0 gtk-4.0; do
-  if [[ -d "/etc/xdg/$gtk_ver" ]]; then
-    mkdir -p "$CFG_HOME/$gtk_ver"
-    cp -f "/etc/xdg/$gtk_ver/settings.ini" "$CFG_HOME/$gtk_ver/settings.ini" 2>/dev/null || true
-    cp -f "/etc/xdg/$gtk_ver/gtk.css" "$CFG_HOME/$gtk_ver/gtk.css" 2>/dev/null || true
-  fi
-done
-
+# 4. Typography, Icons, Breeze Polish, Konsole, KRunner, KWin Blur & Aurorae Traffic Lights
 if command -v kwriteconfig6 >/dev/null 2>&1; then
-  # Light Theme, Inter-Typografie & AetherIcons
-  kwriteconfig6 --file kdeglobals --group General --key ColorScheme AetherLight || true
-  kwriteconfig6 --file kdeglobals --group General --key AccentColor "0,122,255" || true
-  kwriteconfig6 --file kdeglobals --group General --key accentColorFromWallpaper false || true
   kwriteconfig6 --file kdeglobals --group General --key font "Inter,10,-1,5,400,0,0,0,0,0" || true
   kwriteconfig6 --file kdeglobals --group General --key fixed "JetBrains Mono,9.5,-1,5,400,0,0,0,0,0" || true
   kwriteconfig6 --file kdeglobals --group General --key menuFont "Inter,10,-1,5,400,0,0,0,0,0" || true
@@ -58,184 +53,103 @@ if command -v kwriteconfig6 >/dev/null 2>&1; then
   kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage org.aether.desktop || true
   kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze || true
   kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 0.75 || true
-  kwriteconfig6 --file plasmarc --group Theme --key name AetherGlass || true
   kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML || true
   kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.aether.desktop || true
-
-  # Breeze Qt Widget Polish (keine 2010-Scrollbar-Pfeile, keine gepunkteten Baumlinien, weiche Menüs)
-  kwriteconfig6 --file breezerc --group Common --key OutlineCloseButton false || true
-  kwriteconfig6 --file breezerc --group Common --key ShadowColor "15,23,42" || true
-  kwriteconfig6 --file breezerc --group Common --key ShadowSize ShadowLarge || true
-  kwriteconfig6 --file breezerc --group Common --key ShadowStrength 140 || true
-  kwriteconfig6 --file breezerc --group Style --key DrawFocusIndicator false || true
   kwriteconfig6 --file breezerc --group Style --key MenuOpacity 85 || true
   kwriteconfig6 --file breezerc --group Style --key ScrollBarAddLineButtons 0 || true
   kwriteconfig6 --file breezerc --group Style --key ScrollBarSubLineButtons 0 || true
-  kwriteconfig6 --file breezerc --group Style --key SliderWidth 14 || true
-  kwriteconfig6 --file breezerc --group Style --key SplitterProxyEnabled true || true
-  kwriteconfig6 --file breezerc --group Style --key TabBarDrawCenteredTabs true || true
   kwriteconfig6 --file breezerc --group Style --key ViewDrawTreeBranchLines false || true
-  kwriteconfig6 --file breezerc --group Style --key WindowDragMode WD_MINIMAL || true
-  kwriteconfig6 --file breezerc --group Windeco --key DrawBorderOnMaximizedWindows false || true
-  kwriteconfig6 --file breezerc --group Windeco --key TitleBarDrawBackgroundGradient false || true
-
-  # Systemeinstellungen im modernen Sidebar-Modus
   kwriteconfig6 --file systemsettingsrc --group Main --key ActiveView systemsettings_sidebar_mode || true
   kwriteconfig6 --file systemsettingsrc --group MainWindow --key MenuBar Disabled || true
-
-  # Konsole / Terminal im Matte-Glass-Stil
-  kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile AetherMatteLight.profile || true
   kwriteconfig6 --file konsolerc --group KonsoleWindow --key ShowMenuBarByDefault false || true
-  kwriteconfig6 --file konsolerc --group KonsoleWindow --key UseSingleInstance true || true
   kwriteconfig6 --file konsolerc --group MainWindow --key MenuBar Disabled || true
-  kwriteconfig6 --file konsolerc --group TabBar --key TabBarPosition Top || true
-  kwriteconfig6 --file konsolerc --group TabBar --key TabBarVisibility ShowTabBarWhenNeeded || true
-
-  # KRunner (zentriertes Spotlight-Feeling)
   kwriteconfig6 --file krunnerrc --group General --key FreeFloating true || true
   kwriteconfig6 --file krunnerrc --group General --key PositionOnScreen 1 || true
-  kwriteconfig6 --file krunnerrc --group General --key RetainPriorSearch false || true
-  kwriteconfig6 --file krunnerrc --group General --key HistoryEnabled true || true
-  kwriteconfig6 --file krunnerrc --group Plugins --key krunner_servicesEnabled true || true
-  kwriteconfig6 --file krunnerrc --group Plugins --key calculatorEnabled true || true
-  kwriteconfig6 --file krunnerrc --group Plugins --key locationsEnabled true || true
-  kwriteconfig6 --file krunnerrc --group Plugins --key baloosearchEnabled true || true
-  kwriteconfig6 --file krunnerrc --group Plugins --key krunner_systemsettingsEnabled true || true
-  kwriteconfig6 --file krunnerrc --group Plugins --key krunner_webshortcutsEnabled false || true
-
-  # Benachrichtigungen oben rechts, schwebend, 4s Timeout
   kwriteconfig6 --file plasmanotifyrc --group Notifications --key PopupPosition TopRight || true
   kwriteconfig6 --file plasmanotifyrc --group Notifications --key PopupTimeout 4000 || true
-  kwriteconfig6 --file plasmanotifyrc --group Notifications --key LowPriorityPopups false || true
-
-  # Sperrbildschirm mit Aether Matte-Glass Wallpaper
-  kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image || true
-  kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/AetherMatte/contents/images/3840x2160.png" || true
-  kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Color "232,238,245" || true
-
-  # Aurorae macOS Fensterdekoration (Traffic Lights links)
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae || true
-  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__AetherTahoeLight || true
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft XIA || true
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "" || true
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize None || true
-  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false || true
-
-  # KWin Matte Frosted Glass Blur (NoiseStrength=3 für feines Milchglas-Korn), Animationen & moderner TabBox-Switcher
   kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true || true
-  kwriteconfig6 --file kwinrc --group Plugins --key contrastEnabled true || true
-  kwriteconfig6 --file kwinrc --group Plugins --key fadeEnabled true || true
-  kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_fadeEnabled true || true
-  kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_scaleEnabled true || true
-  kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_translucencyEnabled true || true
-  kwriteconfig6 --file kwinrc --group Plugins --key magiclampEnabled true || true
-  kwriteconfig6 --file kwinrc --group Plugins --key overviewEnabled true || true
-  kwriteconfig6 --file kwinrc --group Plugins --key slideEnabled true || true
-  kwriteconfig6 --file kwinrc --group Plugins --key slidingpopupsEnabled true || true
   kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength 12 || true
   kwriteconfig6 --file kwinrc --group Effect-blur --key NoiseStrength 3 || true
-  kwriteconfig6 --file kwinrc --group Effect-scale --key Duration 160 || true
-  kwriteconfig6 --file kwinrc --group TabBox --key LayoutName thumbnail_grid || true
-  kwriteconfig6 --file kwinrc --group TabBox --key HighlightWindows true || true
-  kwriteconfig6 --file kwinrc --group TabBox --key ShowDesktopMode 0 || true
-
-  kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent-overlay.desktop" --key "_k_friendly_name" "Aether Agent Overlay" || true
   kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent-overlay.desktop" --key "_launch" "Meta+Space,Meta+Space,Aether Agent Overlay öffnen" || true
 fi
 
-# Eventuelle User-Steam-Autostart-Reste entfernen
-rm -f "$CFG_HOME/autostart/"*steam* 2>/dev/null || true
-
-# Sicherstellen, dass der Aether Agent User-Daemon läuft
+# 5. Ensure user daemons (Agent, App Store, Settings) are enabled & running
 if command -v systemctl >/dev/null 2>&1; then
-  systemctl --user enable --now aether-agent-daemon.service >/dev/null 2>&1 || true
+  systemctl --user enable --now aether-agent-daemon.service aether-store.service aether-settings.service >/dev/null 2>&1 || true
 fi
 
+# 6. Configure Top-Bar & Floating Dock with approved v6 pinned apps
 QDBUS_BIN=""
-if command -v qdbus6 >/dev/null 2>&1; then
-  QDBUS_BIN="qdbus6"
-elif command -v qdbus-qt6 >/dev/null 2>&1; then
-  QDBUS_BIN="qdbus-qt6"
-fi
+if command -v qdbus6 >/dev/null 2>&1; then QDBUS_BIN=qdbus6; elif command -v qdbus-qt6 >/dev/null 2>&1; then QDBUS_BIN=qdbus-qt6; fi
 
 if [[ -n "$QDBUS_BIN" ]]; then
   for _ in $(seq 1 20); do
-    if "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell >/dev/null 2>&1; then
-      break
-    fi
+    "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell >/dev/null 2>&1 && break
     sleep 1
   done
 
   if "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell >/dev/null 2>&1; then
-    PLASMA_SCRIPT='
+    WP_PATH="/usr/share/wallpapers/AetherMatte/contents/images/3840x2160.png"
+    WP_RGB="233,237,243"
+    if [[ "$CURRENT_THEME" == "dark" ]]; then
+      WP_PATH="/usr/share/wallpapers/AetherMatteDark/contents/images/3840x2160.png"
+      WP_RGB="20,23,29"
+    fi
+    PLASMA_SCRIPT="
       var existing = panels();
-      for (var i = 0; i < existing.length; i++) {
-        existing[i].remove();
-      }
-
-      // 1. Schlanke, luftige Matte-Glass Top-Bar (28px)
-      var topBar = new Panel("org.kde.panel");
-      topBar.location = "top";
+      for (var i = 0; i < existing.length; i++) { existing[i].remove(); }
+      var topBar = new Panel('org.kde.panel');
+      topBar.location = 'top';
       topBar.height = 28;
       topBar.floating = false;
-      topBar.hiding = "none";
-
-      var kickoff = topBar.addWidget("org.kde.plasma.kickoff");
-      kickoff.currentConfigGroup = ["General"];
-      kickoff.writeConfig("icon", "/usr/share/icons/AetherIcons/scalable/apps/aether-os.svg");
-      kickoff.writeConfig("alphaSort", true);
-
-      topBar.addWidget("org.kde.plasma.panelspacer");
-
-      var clock = topBar.addWidget("org.kde.plasma.digitalclock");
-      clock.currentConfigGroup = ["Appearance"];
-      clock.writeConfig("showDate", true);
-      clock.writeConfig("dateDisplayFormat", "BesideTime");
-      clock.writeConfig("dateFormat", "custom");
-      clock.writeConfig("customDateFormat", "ddd d. MMM");
-      clock.writeConfig("use24hFormat", 2);
-
-      topBar.addWidget("org.kde.plasma.panelspacer");
-      topBar.addWidget("org.kde.plasma.systemtray");
-
-      // 2. Schwebendes Matte-Glass Dock (56px, Dodge Windows, zentriert)
-      var dock = new Panel("org.kde.panel");
-      dock.location = "bottom";
+      topBar.hiding = 'none';
+      var kickoff = topBar.addWidget('org.kde.plasma.kickoff');
+      kickoff.currentConfigGroup = ['General'];
+      kickoff.writeConfig('icon', '/usr/share/icons/AetherIcons/scalable/apps/aether-logo.svg');
+      kickoff.writeConfig('alphaSort', true);
+      topBar.addWidget('org.kde.plasma.panelspacer');
+      var clock = topBar.addWidget('org.kde.plasma.digitalclock');
+      clock.currentConfigGroup = ['Appearance'];
+      clock.writeConfig('showDate', true);
+      clock.writeConfig('dateDisplayFormat', 'BesideTime');
+      clock.writeConfig('dateFormat', 'custom');
+      clock.writeConfig('customDateFormat', 'ddd d. MMM');
+      clock.writeConfig('use24hFormat', 2);
+      topBar.addWidget('org.kde.plasma.panelspacer');
+      topBar.addWidget('org.kde.plasma.systemtray');
+      var dock = new Panel('org.kde.panel');
+      dock.location = 'bottom';
       dock.height = 56;
       dock.floating = true;
-      dock.hiding = "dodgewindows";
-      dock.alignment = "center";
-      dock.lengthMode = "fit";
-
-      var tasks = dock.addWidget("org.kde.plasma.icontasks");
-      tasks.currentConfigGroup = ["General"];
-      tasks.writeConfig("launchers", [
-        "applications:aether-agent.desktop",
-        "applications:aether-files.desktop",
-        "applications:brave-browser.desktop",
-        "applications:org.kde.konsole.desktop",
-        "applications:systemsettings.desktop"
+      dock.hiding = 'dodgewindows';
+      dock.alignment = 'center';
+      dock.lengthMode = 'fit';
+      var tasks = dock.addWidget('org.kde.plasma.icontasks');
+      tasks.currentConfigGroup = ['General'];
+      tasks.writeConfig('launchers', [
+        'applications:aether-agent.desktop',
+        'applications:aether-files.desktop',
+        'applications:aether-store.desktop',
+        'applications:brave-browser.desktop',
+        'applications:org.kde.konsole.desktop',
+        'applications:aether-settings.desktop'
       ]);
-      tasks.writeConfig("indicateAudioStreams", true);
-      tasks.writeConfig("maxStripes", 1);
-
-      // 4K Matte-Glass Wallpaper für alle Desktops setzen
+      tasks.writeConfig('indicateAudioStreams', true);
+      tasks.writeConfig('maxStripes', 1);
       var allDesktops = desktops();
       for (var d = 0; d < allDesktops.length; d++) {
-        var desk = allDesktops[d];
-        desk.wallpaperPlugin = "org.kde.image";
-        desk.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
-        desk.writeConfig("Image", "file:///usr/share/wallpapers/AetherMatte/contents/images/3840x2160.png");
-        desk.writeConfig("Color", "232,238,245");
+        allDesktops[d].wallpaperPlugin = 'org.kde.image';
+        allDesktops[d].currentConfigGroup = ['Wallpaper', 'org.kde.image', 'General'];
+        allDesktops[d].writeConfig('Image', 'file://$WP_PATH');
+        allDesktops[d].writeConfig('Color', '$WP_RGB');
       }
-    '
-    "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$PLASMA_SCRIPT" || log "Plasma-Skript konnte nicht vollständig angewendet werden."
-  else
-    log "org.kde.plasmashell nicht erreichbar – Layout-Skript übersprungen."
+    "
+    "$QDBUS_BIN" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$PLASMA_SCRIPT" || log "Plasma-Skript Warnung."
   fi
-fi
-
-if [[ -n "$QDBUS_BIN" ]]; then
   "$QDBUS_BIN" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
 fi
 
@@ -244,4 +158,4 @@ if command -v xdg-mime >/dev/null 2>&1; then
 fi
 
 date -Iseconds > "$MARKER_FILE"
-log "Aether OS Matte Frosted Glass Layout v5 initialisiert."
+log "Aether OS v6 Matte Frosted Glass Layout initialisiert."

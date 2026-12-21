@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Aether Matte
+Description=Minimalist Aether OS v6 Matte Frosted Glass Login Theme
+Author=Aether OS
+License=MIT
+Type=sddm-theme
+Version=6.0
+MainScript=Main.qml
+ConfigFile=theme.conf

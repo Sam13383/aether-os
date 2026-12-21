@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Aether OS"
+      }
+    ],
+    "Category": "Plasma Theme",
+    "Description": "Aether OS Dark Matte Frosted Glass Plasma Theme",
+    "Id": "AetherGlassDark",
+    "License": "MIT",
+    "Name": "Aether Glass Dark",
+    "Version": "6.0"
+  }
+}

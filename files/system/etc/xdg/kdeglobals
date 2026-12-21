@@ -1,7 +1,7 @@
 [General]
-ColorScheme=AetherLight
-Name=Aether Light
-AccentColor=0,122,255
+ColorScheme=AetherMatteLight
+Name=Aether Matte Light
+AccentColor=37,99,235
 accentColorFromWallpaper=false
 font=Inter,10,-1,5,400,0,0,0,0,0
 fixed=JetBrains Mono,9.5,-1,5,400,0,0,0,0,0

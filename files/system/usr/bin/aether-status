@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Aether OS – Minimal System Status Summary
+set -euo pipefail
+
+BOLD=$'\033[1m'
+DIM=$'\033[2m'
+BLUE=$'\033[34m'
+GREEN=$'\033[32m'
+RESET=$'\033[0m'
+
+OS_NAME="$(grep -E '^PRETTY_NAME=' /etc/os-release 2>/dev/null | cut -d= -f2- | tr -d '"' || echo 'Aether OS')"
+KERNEL="$(uname -r)"
+SESSION="${XDG_SESSION_TYPE:-wayland}"
+THEME="$(/usr/bin/aether-theme-switch status 2>/dev/null || echo light)"
+CPU_MODEL="$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d: -f2- | sed 's/^ //' || echo 'Unknown')"
+ROOT_FREE="$(df -h / 2>/dev/null | awk 'NR==2 {print $4 " frei von " $2}')"
+
+LUKS_STATE="Standard"
+if lsblk -o TYPE 2>/dev/null | grep -q crypt; then
+  LUKS_STATE="LUKS2 aktiv"
+fi
+
+GPU_STATE="iGPU"
+if command -v nvidia-smi >/dev/null 2>&1; then
+  RTD3_PATH="$(ls /sys/bus/pci/devices/*/power/runtime_status 2>/dev/null | head -n1 || true)"
+  if [[ -n "$RTD3_PATH" ]] && grep -q suspended "$RTD3_PATH" 2>/dev/null; then
+    GPU_STATE="NVIDIA RTD3 (suspended)"
+  else
+    GPU_STATE="$(nvidia-smi --query-gpu=name,temperature.gpu --format=csv,noheader 2>/dev/null | head -n1 || echo 'NVIDIA aktiv')"
+  fi
+fi
+
+AGENT_STATE="offline"
+if curl -sf http://127.0.0.1:11436/api/health >/dev/null 2>&1; then
+  AGENT_STATE="bereit (127.0.0.1:11436)"
+fi
+
+printf "\n%s%s%s  %s(%s · %s)%s\n" "$BOLD" "$OS_NAME" "$RESET" "$DIM" "$SESSION" "$THEME" "$RESET"
+printf "%s────────────────────────────────────────────%s\n" "$DIM" "$RESET"
+printf "  %sKernel%s    %s\n" "$BLUE" "$RESET" "$KERNEL"
+printf "  %sCPU%s       %s\n" "$BLUE" "$RESET" "$CPU_MODEL"
+printf "  %sGPU%s       %s\n" "$BLUE" "$RESET" "$GPU_STATE"
+printf "  %sSpeicher%s  %s (%s)\n" "$BLUE" "$RESET" "$ROOT_FREE" "$LUKS_STATE"
+printf "  %sAgent%s     %s%s%s\n\n" "$BLUE" "$RESET" "$GREEN" "$AGENT_STATE" "$RESET"

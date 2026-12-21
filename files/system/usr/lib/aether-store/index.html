@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aether App Store</title>
+<style>
+:root {
+  --bg: linear-gradient(155deg, #f3f5f8 0%, #e9edf3 48%, #e2e7ef 100%);
+  --glass: rgba(250, 251, 253, 0.82);
+  --card: rgba(255, 255, 255, 0.78);
+  --border: rgba(15, 23, 42, 0.085);
+  --ink: #111827;
+  --muted: #64748B;
+  --accent: #2563EB;
+  --accent-bg: rgba(37, 99, 235, 0.11);
+  --chip: rgba(15, 23, 42, 0.055);
+}
+:root[data-theme="dark"] {
+  --bg: linear-gradient(155deg, #161920 0%, #12151B 50%, #0E1015 100%);
+  --glass: rgba(26, 29, 36, 0.86);
+  --card: rgba(36, 40, 49, 0.72);
+  --border: rgba(255, 255, 255, 0.09);
+  --ink: #F1F5F9;
+  --muted: #94A3B8;
+  --accent: #3B82F6;
+  --accent-bg: rgba(59, 130, 246, 0.18);
+  --chip: rgba(255, 255, 255, 0.065);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--ink); height: 100vh; overflow: hidden;
+  display: flex; -webkit-font-smoothing: antialiased;
+}
+.sidebar {
+  width: 220px; background: var(--glass); border-right: 1px solid var(--border);
+  padding: 18px 12px; display: flex; flex-direction: column; gap: 6px;
+  backdrop-filter: blur(24px);
+}
+.brand { font-weight: 700; font-size: 14px; padding: 4px 10px 14px; display: flex; align-items: center; gap: 8px; }
+.nav-btn {
+  appearance: none; background: transparent; border: none; color: var(--ink);
+  font: inherit; font-size: 13px; font-weight: 500; text-align: left;
+  padding: 8px 11px; border-radius: 9px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+}
+.nav-btn:hover { background: var(--chip); }
+.nav-btn.active { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+.badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; background: var(--accent); color: #fff; }
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.topbar {
+  height: 56px; padding: 0 22px; border-bottom: 1px solid var(--border);
+  background: var(--glass); backdrop-filter: blur(24px);
+  display: flex; align-items: center; gap: 12px;
+}
+.search {
+  flex: 1; max-width: 420px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 12px; color: var(--ink); font: inherit; font-size: 13px; outline: none;
+}
+.search:focus { border-color: var(--accent); }
+.pill {
+  appearance: none; background: var(--card); border: 1px solid var(--border); color: var(--ink);
+  border-radius: 9px; padding: 7px 12px; font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
+}
+.pill.primary { background: var(--accent); color: #fff; border-color: transparent; }
+.pill:disabled { opacity: 0.55; cursor: default; }
+.content { flex: 1; overflow-y: auto; padding: 22px; }
+.hero {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.hero h2 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.hero p { font-size: 13px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card-title { font-size: 14px; font-weight: 650; }
+.tag { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--chip); color: var(--muted); }
+.card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.status-bar { font-size: 12px; color: var(--muted); margin-left: auto; }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">Aether App Store</div>
+    <button class="nav-btn active" data-tab="discover">Entdecken</button>
+    <button class="nav-btn" data-tab="installed">Installiert</button>
+    <button class="nav-btn" data-tab="updates">Updates <span id="updBadge" class="badge" style="display:none">0</span></button>
+    <div style="flex:1"></div>
+    <button id="themeBtn" class="pill" type="button">Hell</button>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <input id="searchInput" class="search" type="search" placeholder="Flathub & System-Apps durchsuchen…" />
+      <button id="updateAllBtn" class="pill" type="button">Alle aktualisieren</button>
+      <span id="statusText" class="status-bar">Bereit</span>
+    </header>
+    <main class="content">
+      <section class="hero" id="heroSection">
+        <div>
+          <h2>Aether Software Center</h2>
+          <p>Verifizierte Flatpak- &amp; System-Pakete ohne Ballast – direkt aus Flathub installiert.</p>
+        </div>
+        <span class="tag">Flathub + System</span>
+      </section>
+      <div id="appGrid" class="grid"></div>
+    </main>
+  </div>
+<script>
+const grid = document.getElementById("appGrid");
+const statusText = document.getElementById("statusText");
+const searchInput = document.getElementById("searchInput");
+const updBadge = document.getElementById("updBadge");
+const themeBtn = document.getElementById("themeBtn");
+let currentTab = "discover";
+
+function applyTheme(t) {
+  const mode = t === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", mode);
+  themeBtn.textContent = mode === "dark" ? "Dunkel" : "Hell";
+}
+fetch("/api/theme").then(r => r.json()).then(d => applyTheme(d.theme)).catch(() => {});
+themeBtn.onclick = async () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { await fetch("/api/theme", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({theme: next}) }); } catch (_) {}
+};
+
+function renderApps(apps, mode) {
+  if (!apps || !apps.length) {
+    grid.innerHTML = '<div class="card"><div class="card-title">Keine Einträge gefunden</div><div class="card-desc">Alles aktuell oder anderen Suchbegriff versuchen.</div></div>';
+    return;
+  }
+  grid.innerHTML = apps.map(a => {
+    const tag = a.source || a.origin || "Flatpak";
+    const btn = mode === "installed"
+      ? '<button class="pill" data-act="uninstall" data-id="' + a.id + '">Entfernen</button>'
+      : (a.installed
+          ? '<span class="tag">Installiert</span>'
+          : '<button class="pill primary" data-act="install" data-id="' + a.id + '">Installieren</button>');
+    return '<div class="card">'
+      + '<div class="card-top"><div class="card-title">' + (a.name || a.id) + '</div><span class="tag">' + tag + '</span></div>'
+      + '<div class="card-desc">' + (a.desc || a.version || a.id) + '</div>'
+      + '<div class="card-foot"><span class="tag">' + (a.cat || a.id) + '</span>' + btn + '</div>'
+      + '</div>';
+  }).join("");
+}
+
+grid.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const act = btn.dataset.act, id = btn.dataset.id;
+  btn.disabled = true;
+  statusText.textContent = act === "install" ? "Installiere " + id + "…" : "Entferne " + id + "…";
+  try {
+    const r = await fetch("/api/" + act, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({id}) });
+    const d = await r.json();
+    statusText.textContent = d.ok ? "Abgeschlossen: " + id : "Fehler: " + (d.stderr || "unbekannt");
+    loadTab(currentTab);
+  } catch (err) {
+    statusText.textContent = "Fehler bei Aktion";
+    btn.disabled = false;
+  }
+});
+
+async function loadTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  statusText.textContent = "Lade…";
+  try {
+    if (tab === "discover") {
+      const r = await fetch("/api/curated").then(x => x.json());
+      renderApps(r.apps, "discover");
+    } else if (tab === "installed") {
+      const r = await fetch("/api/installed").then(x => x.json());
+      renderApps(r.apps, "installed");
+    } else {
+      const r = await fetch("/api/updates").then(x => x.json());
+      renderApps(r.updates, "updates");
+    }
+    statusText.textContent = "Bereit";
+  } catch (_) {
+    statusText.textContent = "Offline";
+  }
+}
+
+document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => loadTab(b.dataset.tab));
+
+let timer;
+searchInput.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    const q = searchInput.value.trim();
+    if (!q) return loadTab("discover");
+    statusText.textContent = "Suche nach „" + q + "“…";
+    const r = await fetch("/api/search?q=" + encodeURIComponent(q)).then(x => x.json());
+    renderApps(r.apps, "discover");
+    statusText.textContent = (r.apps || []).length + " Treffer";
+  }, 260);
+});
+
+document.getElementById("updateAllBtn").onclick = async () => {
+  statusText.textContent = "Aktualisiere Flatpaks…";
+  const r = await fetch("/api/update", { method: "POST" }).then(x => x.json());
+  statusText.textContent = r.ok ? "Alle Updates installiert" : "Update-Fehler";
+  loadUpdatesBadge();
+  loadTab(currentTab);
+};
+
+async function loadUpdatesBadge() {
+  try {
+    const r = await fetch("/api/updates").then(x => x.json());
+    const n = (r.updates || []).length;
+    updBadge.textContent = String(n);
+    updBadge.style.display = n > 0 ? "inline-block" : "none";
+  } catch (_) {}
+}
+
+loadTab("discover");
+loadUpdatesBadge();
+</script>
+</body>
+</html>

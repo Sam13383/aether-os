@@ -1,0 +1,20 @@
+/* Aether OS v6 Dark Matte Frosted Glass GTK3/GTK4 */
+@define-color window_bg_color #161920;
+@define-color window_fg_color #F1F5F9;
+@define-color view_bg_color #14171D;
+@define-color view_fg_color #F1F5F9;
+@define-color headerbar_bg_color #1A1D24;
+@define-color headerbar_fg_color #F1F5F9;
+@define-color card_bg_color #1E222B;
+@define-color card_fg_color #F1F5F9;
+@define-color popover_bg_color #1E222B;
+@define-color popover_fg_color #F1F5F9;
+@define-color accent_bg_color #3B82F6;
+@define-color accent_color #60A5FA;
+
+window, .background { background-color: #161920; color: #F1F5F9; }
+headerbar { background-color: rgba(26, 29, 36, 0.92); color: #F1F5F9; border-bottom: 1px solid rgba(255, 255, 255, 0.08); box-shadow: none; }
+menu, popover, .popup { background-color: rgba(26, 29, 36, 0.94); color: #F1F5F9; border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 12px; }
+button { background-color: #232833; color: #F1F5F9; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 8px; }
+button:hover { background-color: #2B3140; }
+entry { background-color: #14171D; color: #F1F5F9; border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 8px; }

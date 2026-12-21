@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="100" viewBox="0 0 180 100">
+  <defs>
+    <!-- Architectural Matte Frosted Popup/Menu/KRunner/Notification: rgba(252, 253, 255, 0.88) -->
+    <linearGradient id="matteDialogFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCFDFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#F9FBFE" stop-opacity="0.86"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-top-margin" x="40" y="10" width="4" height="6" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-bottom-margin" x="40" y="64" width="4" height="6" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-left-margin" x="10" y="40" width="6" height="4" fill="#ff00ff" opacity="0"/>
+  <rect id="hint-right-margin" x="64" y="40" width="6" height="4" fill="#ff00ff" opacity="0"/>
+
+  <rect id="center" x="24" y="24" width="32" height="32" fill="url(#matteDialogFill)"/>
+
+  <g id="top">
+    <rect x="24" y="10" width="32" height="14" fill="url(#matteDialogFill)"/>
+    <rect x="24" y="10" width="32" height="1" fill="#FFFFFF" fill-opacity="0.08"/>
+    <rect x="24" y="11" width="32" height="1" fill="#232833" fill-opacity="0.75"/>
+  </g>
+  <g id="bottom">
+    <rect x="24" y="56" width="32" height="14" fill="url(#matteDialogFill)"/>
+    <rect x="24" y="68" width="32" height="1" fill="#232833" fill-opacity="0.50"/>
+    <rect x="24" y="69" width="32" height="1" fill="#FFFFFF" fill-opacity="0.08"/>
+  </g>
+  <g id="left">
+    <rect x="10" y="24" width="14" height="32" fill="url(#matteDialogFill)"/>
+    <rect x="10" y="24" width="1" height="32" fill="#FFFFFF" fill-opacity="0.08"/>
+    <rect x="11" y="24" width="1" height="32" fill="#232833" fill-opacity="0.75"/>
+  </g>
+  <g id="right">
+    <rect x="56" y="24" width="14" height="32" fill="url(#matteDialogFill)"/>
+    <rect x="68" y="24" width="1" height="32" fill="#232833" fill-opacity="0.75"/>
+    <rect x="69" y="24" width="1" height="32" fill="#FFFFFF" fill-opacity="0.08"/>
+  </g>
+
+  <g id="topleft">
+    <path d="M 24,10 L 24,24 L 10,24 A 14,14 0 0 1 24,10 Z" fill="url(#matteDialogFill)"/>
+    <path d="M 10.5,24 A 13.5,13.5 0 0 1 24,10.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <path d="M 11.5,24 A 12.5,12.5 0 0 1 24,11.5" fill="none" stroke="#232833" stroke-opacity="0.75" stroke-width="1"/>
+  </g>
+  <g id="topright">
+    <path d="M 56,10 A 14,14 0 0 1 70,24 L 56,24 Z" fill="url(#matteDialogFill)"/>
+    <path d="M 56,10.5 A 13.5,13.5 0 0 1 69.5,24" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <path d="M 56,11.5 A 12.5,12.5 0 0 1 68.5,24" fill="none" stroke="#232833" stroke-opacity="0.75" stroke-width="1"/>
+  </g>
+  <g id="bottomleft">
+    <path d="M 10,56 L 24,56 L 24,70 A 14,14 0 0 1 10,56 Z" fill="url(#matteDialogFill)"/>
+    <path d="M 10.5,56 A 13.5,13.5 0 0 0 24,69.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  </g>
+  <g id="bottomright">
+    <path d="M 56,56 L 70,56 A 14,14 0 0 1 56,70 Z" fill="url(#matteDialogFill)"/>
+    <path d="M 69.5,56 A 13.5,13.5 0 0 1 56,69.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  </g>
+
+  <rect id="mask-center" x="104" y="24" width="32" height="32" fill="#000000"/>
+  <rect id="mask-top" x="104" y="10" width="32" height="14" fill="#000000"/>
+  <rect id="mask-bottom" x="104" y="56" width="32" height="14" fill="#000000"/>
+  <rect id="mask-left" x="90" y="24" width="14" height="32" fill="#000000"/>
+  <rect id="mask-right" x="136" y="24" width="14" height="32" fill="#000000"/>
+  <path id="mask-topleft" d="M 104,10 L 104,24 L 90,24 A 14,14 0 0 1 104,10 Z" fill="#000000"/>
+  <path id="mask-topright" d="M 136,10 A 14,14 0 0 1 150,24 L 136,24 Z" fill="#000000"/>
+  <path id="mask-bottomleft" d="M 90,56 L 104,56 L 104,70 A 14,14 0 0 1 90,56 Z" fill="#000000"/>
+  <path id="mask-bottomright" d="M 136,56 L 150,56 A 14,14 0 0 1 136,70 Z" fill="#000000"/>
+</svg>
