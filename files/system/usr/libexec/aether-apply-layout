@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Aether OS – macOS Tahoe Light / Frosted Liquid Glass Plasma 6 Layout Setup (v4)
+# Aether OS – Refined Matte Frosted Glass Plasma 6 Layout & System Polish (v5)
 set -euo pipefail
 
-MARKER_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/aether-os"
-MARKER_FILE="$MARKER_DIR/.layout-applied-v4"
+CFG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+MARKER_DIR="$CFG_HOME/aether-os"
+MARKER_FILE="$MARKER_DIR/.layout-applied-v5"
 mkdir -p "$MARKER_DIR"
 
 if [[ -f "$MARKER_FILE" ]]; then
@@ -19,7 +20,7 @@ if command -v kbuildsycoca6 >/dev/null 2>&1; then
   kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
 fi
 
-# Aether Tahoe Light ColorScheme, AetherGlass Plasma Theme & 4K Wallpaper anwenden
+# Aether Light ColorScheme, AetherGlass Matte Theme & 4K Wallpaper anwenden
 if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
   plasma-apply-colorscheme AetherLight || true
 fi
@@ -32,6 +33,15 @@ WP_IMG="/usr/share/wallpapers/AetherMatte/contents/images/3840x2160.png"
 if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [[ -f "$WP_IMG" ]]; then
   plasma-apply-wallpaperimage "$WP_IMG" || true
 fi
+
+# GTK3 & GTK4 Unified Matte Glass Theme in Benutzer-Profil synchronisieren
+for gtk_ver in gtk-3.0 gtk-4.0; do
+  if [[ -d "/etc/xdg/$gtk_ver" ]]; then
+    mkdir -p "$CFG_HOME/$gtk_ver"
+    cp -f "/etc/xdg/$gtk_ver/settings.ini" "$CFG_HOME/$gtk_ver/settings.ini" 2>/dev/null || true
+    cp -f "/etc/xdg/$gtk_ver/gtk.css" "$CFG_HOME/$gtk_ver/gtk.css" 2>/dev/null || true
+  fi
+done
 
 if command -v kwriteconfig6 >/dev/null 2>&1; then
   # Light Theme, Inter-Typografie & AetherIcons
@@ -47,12 +57,63 @@ if command -v kwriteconfig6 >/dev/null 2>&1; then
   kwriteconfig6 --file kdeglobals --group Icons --key Theme AetherIcons || true
   kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage org.aether.desktop || true
   kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze || true
-  kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 0.8 || true
+  kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 0.75 || true
   kwriteconfig6 --file plasmarc --group Theme --key name AetherGlass || true
   kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML || true
   kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.aether.desktop || true
 
-  # Aurorae macOS Tahoe Light Fensterdekoration (Traffic Lights links)
+  # Breeze Qt Widget Polish (keine 2010-Scrollbar-Pfeile, keine gepunkteten Baumlinien, weiche Menüs)
+  kwriteconfig6 --file breezerc --group Common --key OutlineCloseButton false || true
+  kwriteconfig6 --file breezerc --group Common --key ShadowColor "15,23,42" || true
+  kwriteconfig6 --file breezerc --group Common --key ShadowSize ShadowLarge || true
+  kwriteconfig6 --file breezerc --group Common --key ShadowStrength 140 || true
+  kwriteconfig6 --file breezerc --group Style --key DrawFocusIndicator false || true
+  kwriteconfig6 --file breezerc --group Style --key MenuOpacity 85 || true
+  kwriteconfig6 --file breezerc --group Style --key ScrollBarAddLineButtons 0 || true
+  kwriteconfig6 --file breezerc --group Style --key ScrollBarSubLineButtons 0 || true
+  kwriteconfig6 --file breezerc --group Style --key SliderWidth 14 || true
+  kwriteconfig6 --file breezerc --group Style --key SplitterProxyEnabled true || true
+  kwriteconfig6 --file breezerc --group Style --key TabBarDrawCenteredTabs true || true
+  kwriteconfig6 --file breezerc --group Style --key ViewDrawTreeBranchLines false || true
+  kwriteconfig6 --file breezerc --group Style --key WindowDragMode WD_MINIMAL || true
+  kwriteconfig6 --file breezerc --group Windeco --key DrawBorderOnMaximizedWindows false || true
+  kwriteconfig6 --file breezerc --group Windeco --key TitleBarDrawBackgroundGradient false || true
+
+  # Systemeinstellungen im modernen Sidebar-Modus
+  kwriteconfig6 --file systemsettingsrc --group Main --key ActiveView systemsettings_sidebar_mode || true
+  kwriteconfig6 --file systemsettingsrc --group MainWindow --key MenuBar Disabled || true
+
+  # Konsole / Terminal im Matte-Glass-Stil
+  kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile AetherMatteLight.profile || true
+  kwriteconfig6 --file konsolerc --group KonsoleWindow --key ShowMenuBarByDefault false || true
+  kwriteconfig6 --file konsolerc --group KonsoleWindow --key UseSingleInstance true || true
+  kwriteconfig6 --file konsolerc --group MainWindow --key MenuBar Disabled || true
+  kwriteconfig6 --file konsolerc --group TabBar --key TabBarPosition Top || true
+  kwriteconfig6 --file konsolerc --group TabBar --key TabBarVisibility ShowTabBarWhenNeeded || true
+
+  # KRunner (zentriertes Spotlight-Feeling)
+  kwriteconfig6 --file krunnerrc --group General --key FreeFloating true || true
+  kwriteconfig6 --file krunnerrc --group General --key PositionOnScreen 1 || true
+  kwriteconfig6 --file krunnerrc --group General --key RetainPriorSearch false || true
+  kwriteconfig6 --file krunnerrc --group General --key HistoryEnabled true || true
+  kwriteconfig6 --file krunnerrc --group Plugins --key krunner_servicesEnabled true || true
+  kwriteconfig6 --file krunnerrc --group Plugins --key calculatorEnabled true || true
+  kwriteconfig6 --file krunnerrc --group Plugins --key locationsEnabled true || true
+  kwriteconfig6 --file krunnerrc --group Plugins --key baloosearchEnabled true || true
+  kwriteconfig6 --file krunnerrc --group Plugins --key krunner_systemsettingsEnabled true || true
+  kwriteconfig6 --file krunnerrc --group Plugins --key krunner_webshortcutsEnabled false || true
+
+  # Benachrichtigungen oben rechts, schwebend, 4s Timeout
+  kwriteconfig6 --file plasmanotifyrc --group Notifications --key PopupPosition TopRight || true
+  kwriteconfig6 --file plasmanotifyrc --group Notifications --key PopupTimeout 4000 || true
+  kwriteconfig6 --file plasmanotifyrc --group Notifications --key LowPriorityPopups false || true
+
+  # Sperrbildschirm mit Aether Matte-Glass Wallpaper
+  kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image || true
+  kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/AetherMatte/contents/images/3840x2160.png" || true
+  kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Color "232,238,245" || true
+
+  # Aurorae macOS Fensterdekoration (Traffic Lights links)
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae || true
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__AetherTahoeLight || true
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft XIA || true
@@ -60,25 +121,30 @@ if command -v kwriteconfig6 >/dev/null 2>&1; then
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize None || true
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false || true
 
-  # KWin Liquid Glass Blur, Vibrancy & sanfte macOS-Animationen
+  # KWin Matte Frosted Glass Blur (NoiseStrength=3 für feines Milchglas-Korn), Animationen & moderner TabBox-Switcher
   kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key contrastEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key fadeEnabled true || true
+  kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_fadeEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_scaleEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_translucencyEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key magiclampEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key overviewEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key slideEnabled true || true
   kwriteconfig6 --file kwinrc --group Plugins --key slidingpopupsEnabled true || true
-  kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength 11 || true
-  kwriteconfig6 --file kwinrc --group Effect-blur --key NoiseStrength 2 || true
+  kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength 12 || true
+  kwriteconfig6 --file kwinrc --group Effect-blur --key NoiseStrength 3 || true
+  kwriteconfig6 --file kwinrc --group Effect-scale --key Duration 160 || true
+  kwriteconfig6 --file kwinrc --group TabBox --key LayoutName thumbnail_grid || true
+  kwriteconfig6 --file kwinrc --group TabBox --key HighlightWindows true || true
+  kwriteconfig6 --file kwinrc --group TabBox --key ShowDesktopMode 0 || true
 
   kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent-overlay.desktop" --key "_k_friendly_name" "Aether Agent Overlay" || true
   kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent-overlay.desktop" --key "_launch" "Meta+Space,Meta+Space,Aether Agent Overlay öffnen" || true
 fi
 
 # Eventuelle User-Steam-Autostart-Reste entfernen
-rm -f "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/"*steam* 2>/dev/null || true
+rm -f "$CFG_HOME/autostart/"*steam* 2>/dev/null || true
 
 # Sicherstellen, dass der Aether Agent User-Daemon läuft
 if command -v systemctl >/dev/null 2>&1; then
@@ -107,7 +173,7 @@ if [[ -n "$QDBUS_BIN" ]]; then
         existing[i].remove();
       }
 
-      // 1. Schlanke, luftige Frosted-White Top-Bar (28px, macOS Tahoe Stil)
+      // 1. Schlanke, luftige Matte-Glass Top-Bar (28px)
       var topBar = new Panel("org.kde.panel");
       topBar.location = "top";
       topBar.height = 28;
@@ -132,7 +198,7 @@ if [[ -n "$QDBUS_BIN" ]]; then
       topBar.addWidget("org.kde.plasma.panelspacer");
       topBar.addWidget("org.kde.plasma.systemtray");
 
-      // 2. Schwebendes macOS Tahoe Floating-Glass Dock (56px, Dodge Windows, zentriert)
+      // 2. Schwebendes Matte-Glass Dock (56px, Dodge Windows, zentriert)
       var dock = new Panel("org.kde.panel");
       dock.location = "bottom";
       dock.height = 56;
@@ -153,7 +219,7 @@ if [[ -n "$QDBUS_BIN" ]]; then
       tasks.writeConfig("indicateAudioStreams", true);
       tasks.writeConfig("maxStripes", 1);
 
-      // 4K macOS Tahoe Light Wallpaper für alle Desktops setzen
+      // 4K Matte-Glass Wallpaper für alle Desktops setzen
       var allDesktops = desktops();
       for (var d = 0; d < allDesktops.length; d++) {
         var desk = allDesktops[d];
@@ -178,4 +244,4 @@ if command -v xdg-mime >/dev/null 2>&1; then
 fi
 
 date -Iseconds > "$MARKER_FILE"
-log "Aether OS macOS Tahoe Light Layout v4 initialisiert."
+log "Aether OS Matte Frosted Glass Layout v5 initialisiert."

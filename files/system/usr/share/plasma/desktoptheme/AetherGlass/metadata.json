@@ -5,18 +5,18 @@
         "Name": "Aether OS"
       }
     ],
-    "Description": "macOS-inspired Liquid Glass translucent Plasma theme for Aether OS",
+    "Description": "Refined Matte Frosted Glass Plasma 6 desktop theme for Aether OS",
     "Id": "AetherGlass",
     "License": "MIT",
-    "Name": "Aether Liquid Glass",
-    "Version": "2.0"
+    "Name": "Aether Matte Glass",
+    "Version": "3.0"
   },
-  "FallbackTheme": "breeze-dark",
+  "FallbackTheme": "breeze-light",
   "ContrastEffect": {
     "enabled": true,
-    "contrast": 0.22,
-    "intensity": 0.48,
-    "saturation": 1.55
+    "contrast": 0.16,
+    "intensity": 0.92,
+    "saturation": 1.35
   },
   "AdaptiveTransparency": {
     "enabled": true

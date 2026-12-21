@@ -6,11 +6,11 @@
       }
     ],
     "Category": "Global Themes (Plasma 6)",
-    "Description": "Ultra-minimalist matte monochrome desktop theme for Aether OS",
+    "Description": "Refined Matte Frosted Glass Global Theme for Aether OS",
     "Id": "org.aether.desktop",
     "License": "MIT",
-    "Name": "Aether Monochrome",
-    "Version": "1.0"
+    "Name": "Aether Matte Glass",
+    "Version": "2.0"
   },
   "KPackageStructure": "Plasma/LookAndFeel"
 }

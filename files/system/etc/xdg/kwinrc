@@ -3,16 +3,20 @@ LatencyPolicy=Low
 WindowsBlockCompositing=true
 
 [Effect-blur]
-BlurStrength=11
-NoiseStrength=2
+BlurStrength=12
+NoiseStrength=3
 
 [Effect-overview]
 BorderActivate=9
+
+[Effect-scale]
+Duration=160
 
 [Plugins]
 blurEnabled=true
 contrastEnabled=true
 fadeEnabled=true
+kwin4_effect_fadeEnabled=true
 kwin4_effect_scaleEnabled=true
 kwin4_effect_translucencyEnabled=true
 magiclampEnabled=true
@@ -30,3 +34,8 @@ ButtonsOnLeft=XIA
 ButtonsOnRight=
 CloseOnDoubleClickOnMenu=false
 ShowToolTips=false
+
+[TabBox]
+HighlightWindows=true
+LayoutName=thumbnail_grid
+ShowDesktopMode=0

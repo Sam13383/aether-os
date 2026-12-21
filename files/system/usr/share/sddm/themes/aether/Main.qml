@@ -162,8 +162,8 @@ Rectangle {
         anchors.bottom: powerRow.top
         anchors.bottomMargin: 34
         radius: 28
-        color: "#85FFFFFF"
-        border.color: "#CCFFFFFF"
+        color: "#DCF8FAFD"
+        border.color: "#B8FFFFFF"
         border.width: 1.5
         opacity: 0.0
         scale: 0.96
@@ -392,7 +392,7 @@ Rectangle {
                 width: 40; height: 40; radius: 20
                 anchors.horizontalCenter: parent.horizontalCenter
                 color: sleepMouse.containsMouse ? "#B8FFFFFF" : "#78FFFFFF"
-                border.color: "#CCFFFFFF"
+                border.color: "#B8FFFFFF"
                 border.width: 1.2
                 Text { anchors.centerIn: parent; text: "☾"; color: "#1D1D1F"; font.pixelSize: 16 }
                 MouseArea {
@@ -419,8 +419,8 @@ Rectangle {
             Rectangle {
                 width: 40; height: 40; radius: 20
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: rebootMouse.containsMouse ? "#B8FFFFFF" : "#78FFFFFF"
-                border.color: "#CCFFFFFF"
+                color: rebootMouse.containsMouse ? "#F0FFFFFF" : "#C8F8FAFD"
+                border.color: "#B8FFFFFF"
                 border.width: 1.2
                 Text { anchors.centerIn: parent; text: "↻"; color: "#1D1D1F"; font.pixelSize: 17 }
                 MouseArea {
@@ -447,8 +447,8 @@ Rectangle {
             Rectangle {
                 width: 40; height: 40; radius: 20
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: powerMouse.containsMouse ? "#B8FFFFFF" : "#78FFFFFF"
-                border.color: "#CCFFFFFF"
+                color: powerMouse.containsMouse ? "#F0FFFFFF" : "#C8F8FAFD"
+                border.color: "#B8FFFFFF"
                 border.width: 1.2
                 Text { anchors.centerIn: parent; text: "⏻"; color: "#1D1D1F"; font.pixelSize: 16 }
                 MouseArea {

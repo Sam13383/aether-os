@@ -10,7 +10,7 @@ if [[ -f /usr/lib/os-release ]]; then
 
   cat > /usr/lib/os-release <<EOF
 NAME="Aether OS"
-VERSION="1.0 (Tahoe Light)"
+VERSION="1.0 (Matte Glass)"
 ID=aether-os
 ID_LIKE="fedora"
 VERSION_ID=$VERSION_ID_VAL
@@ -86,6 +86,13 @@ ln -sf /etc/systemd/user/aether-agent-daemon.service /etc/systemd/user/default.t
 
 if command -v plymouth-set-default-theme >/dev/null 2>&1; then
   plymouth-set-default-theme aether-boot || true
+fi
+
+echo "=== [Aether OS] 4b. Enabling Native Wayland Rendering for Brave Browser ==="
+if [[ -f /usr/share/applications/brave-browser.desktop ]]; then
+  if ! grep -q "ozone-platform-hint=auto" /usr/share/applications/brave-browser.desktop; then
+    sed -i -E 's|^(Exec=/usr/bin/brave-browser[^[:space:]]*)|\1 --ozone-platform-hint=auto --enable-features=WaylandWindowDecorations|g' /usr/share/applications/brave-browser.desktop || true
+  fi
 fi
 
 echo "=== [Aether OS] 5. Updating Icon & Desktop Caches ==="

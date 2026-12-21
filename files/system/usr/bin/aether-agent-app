@@ -43,7 +43,7 @@ for BRAVE_BIN in brave-browser brave-browser-stable /opt/brave.com/brave/brave-b
       --name=aether-agent \
       --user-data-dir="$PROFILE_DIR" \
       --no-first-run \
-      --no-default-browser-check \
+      --no-default-browser-check --ozone-platform-hint=auto \
       --window-size=1360,860
   fi
 done

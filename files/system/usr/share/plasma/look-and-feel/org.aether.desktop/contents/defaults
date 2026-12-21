@@ -1,6 +1,6 @@
 [kdeglobals][KDE]
 widgetStyle=Breeze
-AnimationDurationFactor=0.8
+AnimationDurationFactor=0.75
 
 [kdeglobals][General]
 ColorScheme=AetherLight

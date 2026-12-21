@@ -1,0 +1,17 @@
+[Desktop Entry]
+DefaultProfile=AetherMatteLight.profile
+
+[KonsoleWindow]
+RememberWindowSize=true
+ShowMenuBarByDefault=false
+UseSingleInstance=true
+
+[MainWindow]
+MenuBar=Disabled
+ToolBarsMovable=Disabled
+
+[TabBar]
+CloseTabButton=OnEachTab
+NewTabButton=true
+TabBarPosition=Top
+TabBarVisibility=ShowTabBarWhenNeeded

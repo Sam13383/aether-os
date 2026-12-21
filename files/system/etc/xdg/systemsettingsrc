@@ -1,0 +1,6 @@
+[Main]
+ActiveView=systemsettings_sidebar_mode
+
+[MainWindow]
+MenuBar=Disabled
+ToolBarsMovable=Disabled

@@ -14,5 +14,13 @@
   "PasswordManagerEnabled": false,
   "AutofillCreditCardEnabled": false,
   "DnsOverHttpsMode": "automatic",
-  "DefaultBrowserSettingEnabled": false
+  "DefaultBrowserSettingEnabled": false,
+  "BookmarkBarEnabled": false,
+  "ShowHomeButton": false,
+  "PromotionalTabsEnabled": false,
+  "SideSearchEnabled": false,
+  "ShoppingListEnabled": false,
+  "BrowserLabsEnabled": false,
+  "FeedbackAllowed": false,
+  "SpellCheckServiceEnabled": false
 }

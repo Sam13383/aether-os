@@ -10,7 +10,7 @@ smallestReadableFont=Inter,8.5,-1,5,400,0,0,0,0,0
 toolBarFont=Inter,10,-1,5,400,0,0,0,0,0
 
 [KDE]
-AnimationDurationFactor=0.8
+AnimationDurationFactor=0.75
 LookAndFeelPackage=org.aether.desktop
 ShowDeleteCommand=false
 SingleClick=false

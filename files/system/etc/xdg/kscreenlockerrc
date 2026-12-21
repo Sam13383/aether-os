@@ -1,0 +1,6 @@
+[Greeter]
+WallpaperPlugin=org.kde.image
+
+[Greeter][Wallpaper][org.kde.image][General]
+Color=232,238,245
+Image=file:///usr/share/wallpapers/AetherMatte/contents/images/3840x2160.png

@@ -33,7 +33,7 @@ fi
 
 for BRAVE_BIN in brave-browser brave-browser-stable /opt/brave.com/brave/brave-browser; do
   if command -v "$BRAVE_BIN" >/dev/null 2>&1 || [[ -x "$BRAVE_BIN" ]]; then
-    exec "$BRAVE_BIN"       --app="$OVERLAY_URL"       --class=aether-agent-overlay       --name=aether-agent-overlay       --user-data-dir="$PROFILE_DIR"       --no-first-run       --no-default-browser-check       --window-size=820,480
+    exec "$BRAVE_BIN"       --app="$OVERLAY_URL"       --class=aether-agent-overlay       --name=aether-agent-overlay       --user-data-dir="$PROFILE_DIR"       --no-first-run       --no-default-browser-check --ozone-platform-hint=auto       --window-size=820,480
   fi
 done
 
