@@ -60,6 +60,6 @@ Das Frontend ist sofort über den laufenden Daemon (`http://127.0.0.1:11436/`) u
 ---
 
 ## Auf GitHub pushen & VM-Test-ISO bauen
-1. Neues Repo `aether-os` auf GitHub anlegen und Cosign-Schlüssel erzeugen (`bluebuild generate-signing-key`).
+1. Repository auf GitHub: `https://github.com/Sam13383/aether-os` (OCI-Image: `ghcr.io/sam13383/aether-os:latest`).
 2. `cosign.pub` committen, Inhalt von `cosign.key` als GitHub Secret `SIGNING_SECRET` hinterlegen.
 3. Pushen (`git push -u origin main`) – danach unter **Actions → Build Aether OS VM ISO → Run workflow** die bootbare Test-ISO erzeugen.

@@ -39,7 +39,7 @@ jobs:
 
       - name: Generate bootable ISO from ghcr.io image
         env:
-          IMAGE_REF: ghcr.io/${{ github.repository_owner }}/aether-os:${{ inputs.image_tag }}
+          IMAGE_REF: ghcr.io/sam13383/aether-os:${{ inputs.image_tag }}
           ISO_NAME: ${{ inputs.iso_name }}
         run: |
           mkdir -p out

@@ -1,6 +1,6 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-# Image wird veröffentlicht unter: ghcr.io/<github-user>/aether-os
+# Image wird veröffentlicht unter: ghcr.io/sam13383/aether-os
 name: aether-os
 description: Aether OS – Minimalistisches Bazzite-Derivat mit System-AI-Agent
 
