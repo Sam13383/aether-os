@@ -10,20 +10,37 @@ fn get_daemon_url() -> String {
 }
 
 #[tauri::command]
-fn toggle_overlay(window: WebviewWindow) -> Result<bool, String> {
-    let visible = window.is_visible().map_err(|e| e.to_string())?;
-    if visible {
-        window.hide().map_err(|e| e.to_string())?;
-        Ok(false)
+fn toggle_overlay(app: tauri::AppHandle) -> Result<bool, String> {
+    if let Some(win) = app.get_webview_window("overlay") {
+        let visible = win.is_visible().map_err(|e| e.to_string())?;
+        if visible {
+            win.hide().map_err(|e| e.to_string())?;
+            Ok(false)
+        } else {
+            win.show().map_err(|e| e.to_string())?;
+            win.set_focus().map_err(|e| e.to_string())?;
+            Ok(true)
+        }
     } else {
-        window.show().map_err(|e| e.to_string())?;
-        window.set_focus().map_err(|e| e.to_string())?;
-        Ok(true)
+        Ok(false)
     }
 }
 
 #[tauri::command]
+fn open_harness_app(app: tauri::AppHandle) -> Result<(), String> {
+    if let Some(win) = app.get_webview_window("harness") {
+        win.show().map_err(|e| e.to_string())?;
+        win.unminimize().map_err(|e| e.to_string())?;
+        win.set_focus().map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
 fn set_drawer_expanded(window: WebviewWindow, expanded: bool) -> Result<(), String> {
+    if window.label() != "overlay" {
+        return Ok(());
+    }
     let size = if expanded {
         LogicalSize::new(980.0, 620.0)
     } else {
@@ -32,41 +49,42 @@ fn set_drawer_expanded(window: WebviewWindow, expanded: bool) -> Result<(), Stri
     window.set_size(size).map_err(|e| e.to_string())
 }
 
-fn show_or_toggle(app: &tauri::AppHandle) {
-    if let Some(win) = app.get_webview_window("main") {
-        if win.is_visible().unwrap_or(false) {
-            let _ = win.hide();
-        } else {
-            let _ = win.show();
-            let _ = win.set_focus();
-        }
-    }
-}
-
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    let start_overlay = std::env::args().any(|a| a == "--overlay");
+
     tauri::Builder::default()
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             get_daemon_url,
             toggle_overlay,
+            open_harness_app,
             set_drawer_expanded
         ])
-        .setup(|app| {
-            let open_item = MenuItem::with_id(app, "open", "Overlay öffnen (Meta+Space)", true, None::<&str>)?;
-            let drawer_item = MenuItem::with_id(app, "drawer", "Side-Drawer umschalten", true, None::<&str>)?;
+        .setup(move |app| {
+            if start_overlay {
+                if let Some(h) = app.get_webview_window("harness") {
+                    let _ = h.hide();
+                }
+                if let Some(o) = app.get_webview_window("overlay") {
+                    let _ = o.show();
+                    let _ = o.set_focus();
+                }
+            }
+
+            let harness_item = MenuItem::with_id(app, "harness", "Aether Harness App öffnen", true, None::<&str>)?;
+            let overlay_item = MenuItem::with_id(app, "overlay", "Schnell-Overlay (Meta+Space)", true, None::<&str>)?;
             let quit_item = MenuItem::with_id(app, "quit", "Beenden", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&open_item, &drawer_item, &quit_item])?;
+            let menu = Menu::with_items(app, &[&harness_item, &overlay_item, &quit_item])?;
 
             TrayIconBuilder::new()
                 .menu(&menu)
                 .on_menu_event(|app, event| match event.id.as_ref() {
-                    "open" => show_or_toggle(app),
-                    "drawer" => {
-                        if let Some(win) = app.get_webview_window("main") {
-                            let _ = win.show();
-                            let _ = win.eval("document.getElementById('drawerToggle')?.click()");
-                        }
+                    "harness" => {
+                        let _ = open_harness_app(app.clone());
+                    }
+                    "overlay" => {
+                        let _ = toggle_overlay(app.clone());
                     }
                     "quit" => app.exit(0),
                     _ => {}

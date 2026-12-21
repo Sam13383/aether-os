@@ -33,6 +33,11 @@
 
 ---
 
+
+### Dual-Mode: Kompaktes Overlay (`Meta+Space`) & Aether Agent Harness App (Dock)
+- **Schnell-Overlay (`Meta+Space` / `/usr/local/bin/aether-agent-toggle`):** Kompaktes Spotlight-Overlay (`/?mode=overlay`) für blitzschnelle Befehle, Push-to-Talk und Live-Schritte.
+- **Eigenständige Harness Desktop-App (im Floating Dock angepinnt / `/usr/bin/aether-agent-app`):** Ruhige, Codex-inspirierte Monochrom-Workbench (`/?mode=app`) mit Multi-Session-Threads, aufklappbaren Inline-Tool-Step-Karten, Subagents/Background-Workern, MCP-Server-Manager (`stdio`/`http`/`sse`), Markdown-Skills, dauerhaftem Memory-Store, Audit-Log & Löschschutz, Hardware-/GPU-Cockpit (RTD3, `llama-server` On-Demand) und optionalem rechtem Inspektor-Drawer.
+
 ## Schnellstart: Agent-Daemon & UI lokal testen
 
 ```bash

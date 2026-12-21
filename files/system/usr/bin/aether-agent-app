@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Aether OS – Startet die eigenständige Aether Agent Harness Desktop-App
+set -euo pipefail
+
+APP_URL="http://127.0.0.1:11436/?mode=app"
+
+if command -v aether-agent-ui >/dev/null 2>&1; then
+  exec aether-agent-ui --app "$@"
+fi
+
+# Nahtloser Fallback auf Brave App-Modus (eigenes Desktop-Fenster ohne Browser-Leisten)
+if command -v flatpak >/dev/null 2>&1 && flatpak info com.brave.Browser >/dev/null 2>&1; then
+  exec flatpak run com.brave.Browser --app="$APP_URL" --window-size=1360,860 --class=aether-agent
+elif command -v brave-browser >/dev/null 2>&1; then
+  exec brave-browser --app="$APP_URL" --window-size=1360,860 --class=aether-agent
+else
+  exec xdg-open "$APP_URL"
+fi

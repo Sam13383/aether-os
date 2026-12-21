@@ -1,9 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=Aether Agent
-Comment=Autonomer System-AI-Agent für Aether OS
-Exec=/usr/local/bin/aether-agent-toggle
-Icon=utilities-terminal
+GenericName=System-AI-Agent Harness
+Comment=Autonomer System-AI-Agent & Desktop-Workbench für Aether OS
+Exec=/usr/bin/aether-agent-app
+Icon=aether-agent
 Terminal=false
-Categories=System;Utility;
-StartupNotify=false
+Categories=System;Utility;Development;
+StartupWMClass=aether-agent
+StartupNotify=true

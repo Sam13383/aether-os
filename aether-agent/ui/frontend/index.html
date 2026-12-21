@@ -6,212 +6,379 @@
   <title>Aether Agent</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <div id="app" class="app-shell">
-    <!-- Kompakte Overlay-Leiste -->
-    <main class="overlay-card" aria-label="Aether System-Agent">
+<body class="mode-app">
+  <!-- ===================== KOMPAKTES OVERLAY (Meta+Space) ===================== -->
+  <div id="overlayRoot" class="overlay-shell hidden">
+    <main class="overlay-card" aria-label="Aether Schnell-Overlay">
       <div class="overlay-top" data-tauri-drag-region>
         <div class="brand">
-          <span id="statusDot" class="status-dot" title="Verbunden"></span>
+          <span id="ovStatusDot" class="status-dot"></span>
           <span class="brand-name">AETHER</span>
           <span class="brand-sep">/</span>
-          <span id="stateLabel" class="state-label">Bereit</span>
+          <span id="ovStateLabel" class="state-label">Bereit</span>
         </div>
-
         <div class="overlay-controls">
-          <button id="modeToggle" class="pill-btn" type="button" title="Zwischen lokalem llama.cpp (RTX 3070) und Cloud-API wechseln">
-            <span id="modeLabel">Lokal · RTX 3070</span>
-          </button>
-          <button id="stopBtn" class="pill-btn stop-btn hidden" type="button" title="Aktiven Agenten-Lauf sofort abbrechen">
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1"/></svg>
-            <span>Stopp</span>
-          </button>
-          <button id="drawerToggle" class="icon-btn" type="button" title="Side-Drawer öffnen/schließen" aria-expanded="false">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
-              <rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/>
-              <line x1="10" y1="2.5" x2="10" y2="13.5"/>
-            </svg>
-          </button>
+          <button id="ovModeToggle" class="pill-btn" type="button">Lokal · RTX 3070</button>
+          <button id="ovStopBtn" class="pill-btn primary-btn hidden" type="button">Stopp</button>
+          <button id="ovOpenAppBtn" class="pill-btn" type="button" title="Vollständige Aether Harness App öffnen">App öffnen</button>
         </div>
       </div>
 
-      <form id="promptForm" class="prompt-row" autocomplete="off">
-        <button id="micBtn" class="icon-btn mic-btn" type="button" title="Push-to-Talk (lokales Whisper)">
+      <form id="ovPromptForm" class="overlay-prompt-row" autocomplete="off">
+        <button id="ovMicBtn" class="icon-btn" type="button" title="Push-to-Talk (lokales Whisper)">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
             <rect x="5.75" y="1.75" width="4.5" height="7.5" rx="2.25"/>
             <path d="M3.5 7.5a4.5 4.5 0 0 0 9 0"/>
             <line x1="8" y1="12" x2="8" y2="14.25"/>
-            <line x1="5.75" y1="14.25" x2="10.25" y2="14.25"/>
           </svg>
         </button>
-
-        <input
-          id="promptInput"
-          class="prompt-input"
-          type="text"
-          placeholder="Frag Aether oder steuere dein System..."
-          autofocus
-        />
-
-        <button id="sendBtn" class="send-btn" type="submit" title="Ausführen (Enter)">
+        <input id="ovPromptInput" class="overlay-input" type="text" placeholder="Frag Aether oder steuere dein System..." autofocus />
+        <button class="icon-btn" type="submit" title="Ausführen (Enter)">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
-            <line x1="3" y1="8" x2="13" y2="8"/>
-            <polyline points="8.5,3.5 13,8 8.5,12.5"/>
+            <line x1="3" y1="8" x2="13" y2="8"/><polyline points="8.5,3.5 13,8 8.5,12.5"/>
           </svg>
         </button>
       </form>
 
-      <!-- Live-Kontext-Mikrozeile -->
-      <div class="context-strip">
-        <span class="ctx-item">
-          <span class="ctx-key">Fenster</span>
-          <span id="ctxWindow" class="ctx-val">—</span>
-        </span>
-        <span class="ctx-divider">·</span>
-        <span class="ctx-item">
-          <span class="ctx-key">Ablage</span>
-          <span id="ctxClipboard" class="ctx-val">leer</span>
-        </span>
-        <span class="ctx-spacer"></span>
-        <span class="ctx-hint">Meta+Space</span>
+      <div class="overlay-ctx-strip">
+        <span class="ctx-key">Fenster</span>
+        <span id="ovCtxWindow" class="ctx-val">—</span>
+        <span class="ctx-sep">·</span>
+        <span class="ctx-key">Ablage</span>
+        <span id="ovCtxClipboard" class="ctx-val">leer</span>
+        <span class="spacer"></span>
+        <span class="kbd">Meta+Space</span>
       </div>
 
-      <!-- Inline-Bestätigungsleiste NUR bei unwiderruflichem Löschen -->
-      <div id="confirmBar" class="confirm-bar hidden" role="alertdialog" aria-live="assertive">
-        <div class="confirm-info">
-          <span class="confirm-tag">LÖSCHSCHUTZ</span>
-          <span id="confirmReason" class="confirm-text"></span>
+      <div id="ovConfirmBar" class="confirm-card hidden">
+        <div class="confirm-left">
+          <span class="tag-mono">LÖSCHSCHUTZ</span>
+          <span id="ovConfirmReason"></span>
         </div>
         <div class="confirm-actions">
-          <button id="confirmDeny" class="pill-btn" type="button">Abbrechen</button>
-          <button id="confirmApprove" class="pill-btn primary-btn" type="button">Unwiderruflich löschen</button>
+          <button id="ovConfirmDeny" class="pill-btn" type="button">Abbrechen</button>
+          <button id="ovConfirmApprove" class="pill-btn primary-btn" type="button">Unwiderruflich löschen</button>
         </div>
       </div>
 
-      <!-- Live-Schritt-Anzeige -->
-      <section id="stepsPanel" class="steps-panel hidden" aria-live="polite">
-        <ul id="stepsList" class="steps-list"></ul>
-        <div id="liveAnswer" class="live-answer hidden"></div>
+      <section id="ovStepsPanel" class="overlay-steps hidden">
+        <ul id="ovStepsList" class="steps-list"></ul>
+        <div id="ovLiveAnswer" class="live-answer hidden"></div>
       </section>
     </main>
+  </div>
 
-    <!-- Erweiterbarer Side-Drawer -->
-    <aside id="drawer" class="drawer hidden" aria-label="Aether Side-Drawer">
-      <nav class="drawer-tabs" role="tablist">
-        <button class="tab-btn active" data-tab="chat" role="tab" aria-selected="true">Chat</button>
-        <button class="tab-btn" data-tab="routines" role="tab" aria-selected="false">Routinen</button>
-        <button class="tab-btn" data-tab="context" role="tab" aria-selected="false">Kontext</button>
-        <button class="tab-btn" data-tab="settings" role="tab" aria-selected="false">Einstellungen</button>
+  <!-- ===================== FULL HARNESS DESKTOP APP (Codex-Style) ===================== -->
+  <div id="appRoot" class="harness-shell">
+    <!-- Schmale, ruhige linke Sidebar (~244px) -->
+    <aside class="sidebar" aria-label="Aether Navigation">
+      <div class="sidebar-head">
+        <div class="brand">
+          <span id="appStatusDot" class="status-dot"></span>
+          <span class="brand-name">AETHER</span>
+        </div>
+        <button id="newThreadBtn" class="new-thread-btn" type="button">+ Neuer Thread</button>
+      </div>
+
+      <div class="sidebar-section-label">Threads</div>
+      <ul id="threadList" class="thread-list"></ul>
+
+      <nav class="sidebar-nav" aria-label="Harness-Bereiche">
+        <button class="nav-item" data-view="routines" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6"/><polyline points="8,4.5 8,8 10.5,9.5"/></svg>
+          <span>Routinen</span>
+        </button>
+        <button class="nav-item" data-view="subagents" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2.5" width="5" height="4.5" rx="1"/><rect x="9" y="9" width="5" height="4.5" rx="1"/><path d="M7 4.75h2.5v4.25"/></svg>
+          <span>Subagents</span>
+        </button>
+        <button class="nav-item" data-view="skills" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 3h10v10H3z"/><line x1="5.5" y1="6" x2="10.5" y2="6"/><line x1="5.5" y1="9" x2="9" y2="9"/></svg>
+          <span>Skills</span>
+        </button>
+        <button class="nav-item" data-view="mcp" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="4" cy="8" r="2"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="11.5" r="2"/><line x1="6" y1="7.2" x2="10" y2="5.3"/><line x1="6" y1="8.8" x2="10" y2="10.7"/></svg>
+          <span>MCP</span>
+        </button>
+        <button class="nav-item" data-view="memory" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 4.5C3 3.4 5.2 2.5 8 2.5s5 .9 5 2v7c0 1.1-2.2 2-5 2s-5-.9-5-2z"/><path d="M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg>
+          <span>Memory</span>
+        </button>
+        <button class="nav-item" data-view="audit" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 2l5 2v4c0 3-2.2 5.2-5 6-2.8-.8-5-3-5-6V4z"/></svg>
+          <span>Audit</span>
+        </button>
+        <button class="nav-item" data-view="hardware" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="4" width="8" height="8" rx="1"/><line x1="6.5" y1="1.5" x2="6.5" y2="4"/><line x1="9.5" y1="1.5" x2="9.5" y2="4"/><line x1="6.5" y1="12" x2="6.5" y2="14.5"/><line x1="9.5" y1="12" x2="9.5" y2="14.5"/></svg>
+          <span>Modelle &amp; GPU</span>
+        </button>
       </nav>
 
-      <!-- Tab: Chat -->
-      <section id="tab-chat" class="tab-pane active">
-        <div id="chatHistory" class="chat-history">
-          <div class="empty-state">Noch keine Nachrichten. Starte oben einen Befehl – Aether zeigt jeden Schritt live an.</div>
+      <div class="sidebar-footer">
+        <span id="sidebarHwDot" class="mini-dot"></span>
+        <span id="sidebarHwText">Lokal · RTX 3070 · On-Demand</span>
+      </div>
+    </aside>
+
+    <!-- Großzügiger zentrierter Hauptbereich (Codex-Stil) -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="mainTitle" class="topbar-title">Workspace</h1>
+          <span id="topbarSub" class="topbar-sub"></span>
+        </div>
+        <div class="topbar-right">
+          <span id="topbarCtxPill" class="subtle-pill hidden"></span>
+          <button id="inspectorToggle" class="pill-btn" type="button" aria-expanded="false">Inspektor</button>
+        </div>
+      </header>
+
+      <!-- VIEW: Workspace (Thread-Konversation + Codex-Style Composer) -->
+      <section id="view-workspace" class="view-pane active">
+        <div id="threadScroll" class="thread-scroll">
+          <div id="threadCanvas" class="thread-canvas"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div id="skillPopover" class="skill-popover hidden"></div>
+          <div id="appConfirmBar" class="confirm-card hidden">
+            <div class="confirm-left">
+              <span class="tag-mono">LÖSCHSCHUTZ</span>
+              <span id="appConfirmReason"></span>
+            </div>
+            <div class="confirm-actions">
+              <button id="appConfirmDeny" class="pill-btn" type="button">Abbrechen</button>
+              <button id="appConfirmApprove" class="pill-btn primary-btn" type="button">Unwiderruflich löschen</button>
+            </div>
+          </div>
+
+          <form id="composerForm" class="composer-box">
+            <textarea
+              id="composerInput"
+              class="composer-textarea"
+              rows="2"
+              placeholder="Frag Aether oder steuere dein System..."
+            ></textarea>
+            <div class="composer-bar">
+              <div class="composer-left">
+                <button id="appMicBtn" class="ghost-btn" type="button" title="Push-to-Talk (lokales Whisper)">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <rect x="5.75" y="1.75" width="4.5" height="7.5" rx="2.25"/>
+                    <path d="M3.5 7.5a4.5 4.5 0 0 0 9 0"/>
+                    <line x1="8" y1="12" x2="8" y2="14.25"/>
+                  </svg>
+                </button>
+                <button id="appVisionBtn" class="ghost-btn" type="button" title="Screen-Vision (On-Demand Screenshot)">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <rect x="2" y="3" width="12" height="9" rx="1.5"/>
+                    <circle cx="8" cy="7.5" r="2"/>
+                  </svg>
+                  <span>Vision</span>
+                </button>
+                <button id="skillPickerBtn" class="ghost-btn" type="button" title="Skill einfügen">/skill</button>
+                <span id="composerCtxChip" class="composer-ctx"></span>
+              </div>
+              <div class="composer-right">
+                <button id="appModeToggle" class="pill-btn" type="button">Lokal · RTX 3070</button>
+                <button id="appStopBtn" class="pill-btn primary-btn hidden" type="button">Stopp</button>
+                <button id="composerSendBtn" class="send-circle" type="submit" title="Senden (Enter)">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <line x1="8" y1="12.5" x2="8" y2="3.5"/><polyline points="4,7.5 8,3.5 12,7.5"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
         </div>
       </section>
 
-      <!-- Tab: Routinen -->
-      <section id="tab-routines" class="tab-pane">
-        <div class="pane-header">
-          <span class="pane-title">Hintergrund-Routinen</span>
-          <button id="newRoutineToggle" class="pill-btn" type="button">+ Neu</button>
-        </div>
-
-        <form id="newRoutineForm" class="sub-card hidden">
-          <label class="field">
-            <span>Name</span>
-            <input id="rtName" type="text" placeholder="z. B. Downloads sortieren" required />
-          </label>
-          <label class="field">
-            <span>Aufgabe (Prompt)</span>
-            <textarea id="rtPrompt" rows="2" placeholder="Was soll Aether automatisch ausführen?" required></textarea>
-          </label>
-          <label class="field">
-            <span>Intervall (Minuten)</span>
-            <input id="rtInterval" type="number" min="1" value="60" required />
-          </label>
-          <div class="row-end">
-            <button id="cancelRoutineBtn" class="pill-btn" type="button">Abbrechen</button>
-            <button class="pill-btn primary-btn" type="submit">Speichern</button>
+      <!-- VIEW: Routinen -->
+      <section id="view-routines" class="view-pane section-scroll">
+        <div class="section-canvas">
+          <div class="section-head">
+            <div>
+              <h2>Hintergrund-Routinen</h2>
+              <p class="muted">Wiederkehrende Aufgaben, die Aether automatisch im Hintergrund ausführt.</p>
+            </div>
+            <button id="rtAddToggle" class="pill-btn primary-btn" type="button">+ Neue Routine</button>
           </div>
-        </form>
-
-        <ul id="routinesList" class="routines-list"></ul>
+          <form id="rtForm" class="card form-card hidden">
+            <label class="field"><span>Name</span><input id="rtName" required placeholder="z. B. Downloads sortieren" /></label>
+            <label class="field"><span>Aufgabe (Prompt)</span><textarea id="rtPrompt" rows="2" required placeholder="Was soll Aether tun?"></textarea></label>
+            <label class="field"><span>Intervall (Minuten)</span><input id="rtInterval" type="number" min="1" value="60" required /></label>
+            <div class="row-end"><button id="rtCancel" class="pill-btn" type="button">Abbrechen</button><button class="pill-btn primary-btn" type="submit">Speichern</button></div>
+          </form>
+          <ul id="rtList" class="item-list"></ul>
+        </div>
       </section>
 
-      <!-- Tab: Kontext -->
-      <section id="tab-context" class="tab-pane">
-        <div class="pane-header">
-          <span class="pane-title">Live-Kontext</span>
-          <button id="visionBtn" class="pill-btn" type="button">Screen-Vision aufnehmen</button>
+      <!-- VIEW: Subagents -->
+      <section id="view-subagents" class="view-pane section-scroll">
+        <div class="section-canvas">
+          <div class="section-head">
+            <div>
+              <h2>Subagents &amp; Hintergrund-Worker</h2>
+              <p class="muted">Parallele Aufgaben unabhängig vom aktuellen Thread starten und überwachen.</p>
+            </div>
+            <button id="subAddToggle" class="pill-btn primary-btn" type="button">+ Worker starten</button>
+          </div>
+          <form id="subForm" class="card form-card hidden">
+            <label class="field"><span>Worker-Name</span><input id="subName" required placeholder="z. B. Log-Analyse" /></label>
+            <label class="field"><span>Auftrag</span><textarea id="subPrompt" rows="2" required placeholder="Aufgabe für den Subagenten..."></textarea></label>
+            <div class="row-end"><button id="subCancel" class="pill-btn" type="button">Abbrechen</button><button class="pill-btn primary-btn" type="submit">Starten</button></div>
+          </form>
+          <ul id="subList" class="item-list"></ul>
         </div>
-        <div class="sub-card">
-          <div class="kv-row">
-            <span class="kv-key">Aktives Fenster</span>
-            <span id="ctxWindowFull" class="kv-val">—</span>
-          </div>
-          <div class="kv-row">
-            <span class="kv-key">Zwischenablage</span>
-            <span id="ctxClipboardFull" class="kv-val">leer</span>
-          </div>
-          <div class="kv-row">
-            <span class="kv-key">Screen-Vision</span>
-            <span class="kv-val">Nur auf Abruf (0 GPU-Last im Leerlauf)</span>
-          </div>
-        </div>
-        <div id="visionPreview" class="vision-preview hidden"></div>
       </section>
 
-      <!-- Tab: Einstellungen -->
-      <section id="tab-settings" class="tab-pane">
-        <div class="pane-header">
-          <span class="pane-title">Einstellungen</span>
-          <span id="settingsSaved" class="saved-badge hidden">Gespeichert</span>
-        </div>
-        <form id="settingsForm" class="settings-form">
-          <label class="field">
-            <span>Standard-Modus</span>
-            <select id="cfgMode">
-              <option value="local">Lokal · RTX 3070 (llama.cpp On-Demand)</option>
-              <option value="cloud">Cloud · OpenAI-kompatible API</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Lokale llama.cpp URL</span>
-            <input id="cfgLocalUrl" type="text" placeholder="http://127.0.0.1:11435/v1" />
-          </label>
-          <label class="field">
-            <span>Lokales Modell</span>
-            <input id="cfgLocalModel" type="text" placeholder="local-model" />
-          </label>
-          <hr class="hairline" />
-          <label class="field">
-            <span>Cloud Base-URL (OpenAI-kompatibel)</span>
-            <input id="cfgCloudUrl" type="text" placeholder="https://api.openai.com/v1" />
-          </label>
-          <label class="field">
-            <span>Cloud API-Key</span>
-            <input id="cfgCloudKey" type="password" placeholder="sk-..." autocomplete="off" />
-          </label>
-          <label class="field">
-            <span>Cloud Modell</span>
-            <input id="cfgCloudModel" type="text" placeholder="gpt-4o-mini" />
-          </label>
-          <hr class="hairline" />
-          <label class="field">
-            <span>Autonomie-Stufe</span>
-            <select id="cfgAutonomy">
-              <option value="autonomous_confirm_delete">Voll autonom (nur bei unwiderruflichem Löschen fragen)</option>
-            </select>
-          </label>
-          <div class="row-end">
-            <button class="pill-btn primary-btn" type="submit">Einstellungen speichern</button>
+      <!-- VIEW: Skills -->
+      <section id="view-skills" class="view-pane section-scroll">
+        <div class="section-canvas">
+          <div class="section-head">
+            <div>
+              <h2>Skills &amp; Workflows</h2>
+              <p class="muted">Wiederverwendbare Markdown-Vorlagen unter <code>~/.config/aether-agent/skills/</code>.</p>
+            </div>
+            <button id="skAddToggle" class="pill-btn primary-btn" type="button">+ Neuer Skill</button>
           </div>
-        </form>
+          <form id="skForm" class="card form-card hidden">
+            <label class="field"><span>Name</span><input id="skName" required placeholder="z. B. Backup prüfen" /></label>
+            <label class="field"><span>Kurzbeschreibung</span><input id="skDesc" placeholder="Wofür ist dieser Skill?" /></label>
+            <label class="field"><span>Prompt-Vorlage</span><textarea id="skPrompt" rows="3" required></textarea></label>
+            <div class="row-end"><button id="skCancel" class="pill-btn" type="button">Abbrechen</button><button class="pill-btn primary-btn" type="submit">Speichern</button></div>
+          </form>
+          <ul id="skList" class="item-list"></ul>
+        </div>
       </section>
+
+      <!-- VIEW: MCP -->
+      <section id="view-mcp" class="view-pane section-scroll">
+        <div class="section-canvas">
+          <div class="section-head">
+            <div>
+              <h2>MCP-Server</h2>
+              <p class="muted">Lokale stdio- und HTTP/SSE-Werkzeugserver verwalten und testen.</p>
+            </div>
+            <button id="mcpAddToggle" class="pill-btn primary-btn" type="button">+ Server hinzufügen</button>
+          </div>
+          <form id="mcpForm" class="card form-card hidden">
+            <label class="field"><span>Name</span><input id="mcpName" required placeholder="z. B. github" /></label>
+            <label class="field"><span>Transport</span>
+              <select id="mcpTransport"><option value="stdio">stdio</option><option value="http">http</option><option value="sse">sse</option></select>
+            </label>
+            <label class="field"><span>Befehl (bei stdio)</span><input id="mcpCmd" placeholder="npx oder uvx" /></label>
+            <label class="field"><span>Argumente (leerzeichengetrennt)</span><input id="mcpArgs" placeholder="-y @modelcontextprotocol/..." /></label>
+            <label class="field"><span>URL (bei http/sse)</span><input id="mcpUrl" placeholder="http://127.0.0.1:..." /></label>
+            <div class="row-end"><button id="mcpCancel" class="pill-btn" type="button">Abbrechen</button><button class="pill-btn primary-btn" type="submit">Speichern</button></div>
+          </form>
+          <ul id="mcpList" class="item-list"></ul>
+        </div>
+      </section>
+
+      <!-- VIEW: Memory -->
+      <section id="view-memory" class="view-pane section-scroll">
+        <div class="section-canvas">
+          <div class="section-head">
+            <div>
+              <h2>Memory</h2>
+              <p class="muted">Dauerhaft gespeicherte Fakten, Regeln und Projekt-Kontext für alle Threads.</p>
+            </div>
+            <button id="memAddToggle" class="pill-btn primary-btn" type="button">+ Eintrag merken</button>
+          </div>
+          <form id="memForm" class="card form-card hidden">
+            <label class="field"><span>Kategorie</span>
+              <select id="memCat">
+                <option value="user">user</option>
+                <option value="system">system</option>
+                <option value="rules">rules</option>
+                <option value="projects">projects</option>
+              </select>
+            </label>
+            <label class="field"><span>Fakt / Regel</span><textarea id="memText" rows="2" required placeholder="z. B. Bevorzuge kompakte Antworten auf Deutsch"></textarea></label>
+            <div class="row-end"><button id="memCancel" class="pill-btn" type="button">Abbrechen</button><button class="pill-btn primary-btn" type="submit">Speichern</button></div>
+          </form>
+          <ul id="memList" class="item-list"></ul>
+        </div>
+      </section>
+
+      <!-- VIEW: Audit -->
+      <section id="view-audit" class="view-pane section-scroll">
+        <div class="section-canvas">
+          <div class="section-head">
+            <div>
+              <h2>Audit-Log &amp; Löschschutz</h2>
+              <p class="muted">Lückenloses Protokoll aller ausgeführten Tools und bestätigten/abgelehnten Löschvorgänge.</p>
+            </div>
+            <button id="auditRefreshBtn" class="pill-btn" type="button">Aktualisieren</button>
+          </div>
+          <ul id="auditList" class="item-list"></ul>
+        </div>
+      </section>
+
+      <!-- VIEW: Modelle & GPU -->
+      <section id="view-hardware" class="view-pane section-scroll">
+        <div class="section-canvas">
+          <div class="section-head">
+            <div>
+              <h2>Modelle &amp; Hardware-Cockpit</h2>
+              <p class="muted">NVIDIA RTX 3070 RTD3-Status, On-Demand <code>llama-server</code> und Cloud-API-Profile.</p>
+            </div>
+            <div class="row-gap">
+              <button id="llamaStartBtn" class="pill-btn" type="button">llama-server starten</button>
+              <button id="llamaStopBtn" class="pill-btn" type="button">llama-server stoppen</button>
+            </div>
+          </div>
+
+          <div id="hwCards" class="hw-grid"></div>
+
+          <form id="cfgForm" class="card form-card">
+            <div class="card-title-row">
+              <strong>Modell- &amp; API-Konfiguration</strong>
+              <span id="cfgSavedBadge" class="tag-mono hidden">Gespeichert</span>
+            </div>
+            <label class="field"><span>Standard-Modus</span>
+              <select id="cfgMode">
+                <option value="local">Lokal · RTX 3070 (llama.cpp On-Demand)</option>
+                <option value="cloud">Cloud · OpenAI-kompatible API</option>
+              </select>
+            </label>
+            <div class="two-col">
+              <label class="field"><span>Lokale llama.cpp URL</span><input id="cfgLocalUrl" /></label>
+              <label class="field"><span>Lokales Modell</span><input id="cfgLocalModel" /></label>
+            </div>
+            <div class="two-col">
+              <label class="field"><span>Cloud Base-URL</span><input id="cfgCloudUrl" /></label>
+              <label class="field"><span>Cloud Modell</span><input id="cfgCloudModel" /></label>
+            </div>
+            <label class="field"><span>Cloud API-Key</span><input id="cfgCloudKey" type="password" placeholder="sk-..." autocomplete="off" /></label>
+            <div class="row-end"><button class="pill-btn primary-btn" type="submit">Einstellungen speichern</button></div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- Optionaler rechter Inspektor-Drawer (standardmäßig eingeklappt) -->
+    <aside id="inspectorDrawer" class="inspector hidden" aria-label="Tool-Inspektor & Live-Kontext">
+      <div class="inspector-head">
+        <span>Inspektor</span>
+        <button id="inspectorClose" class="ghost-btn" type="button" title="Schließen">×</button>
+      </div>
+      <div class="inspector-body">
+        <div class="insp-section">
+          <div class="insp-label">Live-Kontext</div>
+          <div class="kv-line"><span>Fenster</span><strong id="inspWindow">—</strong></div>
+          <div class="kv-line"><span>Ablage</span><strong id="inspClipboard">leer</strong></div>
+          <div class="kv-line"><span>MCP aktiv</span><strong id="inspMcpCount">0</strong></div>
+          <div class="kv-line"><span>GPU / Strom</span><strong id="inspPower">RTD3 · On-Demand</strong></div>
+        </div>
+        <div class="insp-section">
+          <div class="insp-label">Tool-Traces (Thread)</div>
+          <div id="inspTraces" class="insp-traces"></div>
+        </div>
+      </div>
     </aside>
   </div>
+
   <script src="app.js"></script>
 </body>
 </html>

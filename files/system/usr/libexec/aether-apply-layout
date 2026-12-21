@@ -26,8 +26,8 @@ fi
 
 # Meta+Space Shortcut für Aether Agent Overlay registrieren
 if command -v kwriteconfig6 >/dev/null 2>&1; then
-  kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent.desktop" --key "_k_friendly_name" "Aether Agent" || true
-  kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent.desktop" --key "_launch" "Meta+Space,Meta+Space,Aether Agent öffnen" || true
+  kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent-overlay.desktop" --key "_k_friendly_name" "Aether Agent Overlay" || true
+  kwriteconfig6 --file kglobalshortcutsrc --group "aether-agent-overlay.desktop" --key "_launch" "Meta+Space,Meta+Space,Aether Agent Overlay öffnen" || true
 fi
 
 # Prüfen, ob PlasmaShell im aktuellen Session-Bus läuft (graceful fallback für VMs/Headless)
