@@ -35,7 +35,7 @@ jobs:
       - name: Install BlueBuild CLI
         run: |
           curl -fsSL https://raw.githubusercontent.com/blue-build/cli/main/install.sh | bash
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          which bluebuild || ls -l /usr/local/bin/bluebuild
 
       - name: Generate bootable ISO from ghcr.io image
         env:
@@ -43,9 +43,8 @@ jobs:
           ISO_NAME: ${{ inputs.iso_name }}
         run: |
           mkdir -p out
-          sudo "$HOME/.local/bin/bluebuild" generate-iso \
-            --iso-name "out/${ISO_NAME}" \
-            image "${IMAGE_REF}"
+          BLUEBUILD_BIN="$(command -v bluebuild || echo /usr/local/bin/bluebuild)"
+          (cd out && sudo "$BLUEBUILD_BIN" generate-iso --iso-name "${ISO_NAME}" image "${IMAGE_REF}")
           sha256sum "out/${ISO_NAME}" > "out/${ISO_NAME}.sha256"
           ls -lh out/
 
