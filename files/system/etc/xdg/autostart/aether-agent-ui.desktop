@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Aether Agent UI
-Comment=Startet das Aether Agent System-Tray & Overlay im Hintergrund
-Exec=/usr/local/bin/aether-agent-toggle --autostart
-OnlyShowIn=KDE;
-NoDisplay=true
-X-KDE-autostart-phase=2

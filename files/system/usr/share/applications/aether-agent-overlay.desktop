@@ -2,7 +2,7 @@
 Type=Application
 Name=Aether Agent Overlay
 Comment=Kompaktes Meta+Space Schnell-Overlay für Aether OS
-Exec=/usr/local/bin/aether-agent-toggle
+Exec=/usr/bin/aether-agent-toggle
 Icon=aether-agent
 Terminal=false
 NoDisplay=true

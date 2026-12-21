@@ -35,7 +35,7 @@
 
 
 ### Dual-Mode: Kompaktes Overlay (`Meta+Space`) & Aether Agent Harness App (Dock)
-- **Schnell-Overlay (`Meta+Space` / `/usr/local/bin/aether-agent-toggle`):** Kompaktes Spotlight-Overlay (`/?mode=overlay`) für blitzschnelle Befehle, Push-to-Talk und Live-Schritte.
+- **Schnell-Overlay (`Meta+Space` / `/usr/bin/aether-agent-toggle`):** Kompaktes Spotlight-Overlay (`/?mode=overlay`) für blitzschnelle Befehle, Push-to-Talk und Live-Schritte.
 - **Eigenständige Harness Desktop-App (im Floating Dock angepinnt / `/usr/bin/aether-agent-app`):** Ruhige, Codex-inspirierte Monochrom-Workbench (`/?mode=app`) mit Multi-Session-Threads, aufklappbaren Inline-Tool-Step-Karten, Subagents/Background-Workern, MCP-Server-Manager (`stdio`/`http`/`sse`), Markdown-Skills, dauerhaftem Memory-Store, Audit-Log & Löschschutz, Hardware-/GPU-Cockpit (RTD3, `llama-server` On-Demand) und optionalem rechtem Inspektor-Drawer.
 
 
@@ -55,7 +55,7 @@ uv run --with aiohttp python3 server.py
 ```
 
 ## Hinweis zum Tauri-Binary in GitHub Actions
-Das Frontend ist sofort über den laufenden Daemon (`http://127.0.0.1:11436/`) und `/usr/local/bin/aether-agent-toggle` (mit automatischem Brave-App-Fallback) nutzbar. Um das native Rust/Tauri-Binary `aether-agent-ui` direkt ins OCI-Image zu backen, kann im BlueBuild-Workflow ein vorgeschalteter `build-agent-ui`-Job (Ubuntu + `cargo tauri build` mit `libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`) das fertige Binary nach `files/system/usr/local/bin/aether-agent-ui` legen.
+Das Frontend ist sofort über den laufenden Daemon (`http://127.0.0.1:11436/`) und `/usr/bin/aether-agent-toggle` (mit automatischem Brave-App-Fallback) nutzbar. Um das native Rust/Tauri-Binary `aether-agent-ui` direkt ins OCI-Image zu backen, kann im BlueBuild-Workflow ein vorgeschalteter `build-agent-ui`-Job (Ubuntu + `cargo tauri build` mit `libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`) das fertige Binary nach `files/system/usr/bin/aether-agent-ui` legen.
 
 ---
 
